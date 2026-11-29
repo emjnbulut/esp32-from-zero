@@ -30,3 +30,13 @@
 
 **Known gaps (Claude's own list):** cable x-ray shot composition, laptop shot still weak, HC-SR04 model simple,
 MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
+
+### Stop point (usage limit, ~05:30)
+- Thumbnails A/B x 5 languages: `node uno/video/ep01/make_thumbs.mjs` (Chromium, Devanagari shaped correctly) from
+  hero frames `uno/video/ep01/b3d/thumb.py` -> uno/video/ep01/build/thumbs/. Not reviewed yet (check the Hindi lines).
+- EN draft narration was still running in background (uno/video/ep01/build/tts.log, audio/ — tts.py resumes skipped
+  segments). Next: `cbx_retake.py en`, `build.py uno/video/ep01 schedule`, then full 3D render.
+- Sonnet MC subagent STOPPED mid-way: uncommitted `video/mc/src/lib/uno*.tsx`, `video/mc/src/scenes/uno01_*`,
+  `video/mc/src/project.ts` changes — review/render each scene before committing.
+- Gemini A (ep02 sketches) and B (ep02 sources) were still working; read Documents/PinByPin-agents/bridge/gemini-to-claude.md,
+  verify (run tests / open URLs) before merging their branches uno/ep02-sketch, uno/ep02-sources.
