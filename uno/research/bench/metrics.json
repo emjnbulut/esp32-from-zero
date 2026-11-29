@@ -1,0 +1,58 @@
+{
+ "1WnGv-DPexc": {
+  "dur": 911,
+  "cuts": 62,
+  "asl": 14.5,
+  "cuts_first60": 9,
+  "wpm": 150,
+  "first15": "this is a Servo motor it's used in Precision Engineering applications and it uses internal Electronics as well as mechanical gears to achieve precise control so we're going to learn how they work and also how to program one in this"
+ },
+ "KGwtit2bFyo": {
+  "dur": 248,
+  "cuts": 64,
+  "asl": 3.8,
+  "cuts_first60": 6,
+  "wpm": 167,
+  "first15": "This is how to use an ultrasonic sensor with an Arduino. It's a pretty popular module which uses sound waves to measure the distance of solid objects. In this video, you'll learn how it works, how to connect it to an Arduino, and a bonus project that you can make. So, how does this measure distance?"
+ },
+ "d86ws7mQYIg": {
+  "dur": 1032,
+  "cuts": 0,
+  "asl": 1032.4,
+  "cuts_first60": 0,
+  "wpm": 146,
+  "first15": "throughout this video we're going to do a desktop computer dissection using 3D animation kind of like a dissection lab and biology class but instead we'll Journey Through the inside of this computer and disassemble every piece of"
+ },
+ "eyqwLiowZiU": {
+  "dur": 352,
+  "cuts": 1,
+  "asl": 176.2,
+  "cuts_first60": 0,
+  "wpm": 131,
+  "first15": "How does a robotic arm in a manufacturing facility repeat the exact same movements over and over? How does an automated milling machine move with such precision? It's all because of the stepper motor."
+ },
+ "hg3TIFIxWCo": {
+  "dur": 173,
+  "cuts": 3,
+  "asl": 43.2,
+  "cuts_first60": 1,
+  "wpm": null,
+  "first15": ""
+ },
+ "ours_ep11": {
+  "dur": 330,
+  "cuts": 32,
+  "asl": 10.0,
+  "cuts_first60": 10,
+  "wpm": 120,
+  "first15": "My desk has a guard now. I arm it, and I have ten seconds to leave. Then a hand sneaks toward the cookie jar... and it gets caught instantly. And when I come back, it even tells me when it happened: two minutes ago."
+ },
+ "tiGw9PQbvrg": {
+  "dur": 564,
+  "cuts": 72,
+  "asl": 7.7,
+  "cuts_first60": 18,
+  "wpm": null,
+  "first15": ""
+ }
+}
