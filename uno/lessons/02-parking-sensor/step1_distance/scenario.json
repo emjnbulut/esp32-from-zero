@@ -1,0 +1,15 @@
+{ "ms": 2000,
+  "devices": [
+    { "type": "hcsr04", "trig": "D9", "echo": "D10",
+      "distance": [ {"t": 0, "cm": 80}, {"t": 500, "cm": 80},
+                    {"t": 501, "cm": 35}, {"t": 1000, "cm": 35},
+                    {"t": 1001, "cm": 10}, {"t": 1400, "cm": 10},
+                    {"t": 1401, "cm": 450}, {"t": 2000, "cm": 450} ] }
+  ],
+  "checks": [
+    { "serialIncludes": "Distance: 79 cm" },
+    { "serialIncludes": "Distance: 34 cm" },
+    { "serialIncludes": "Distance: 10 cm" },
+    { "serialIncludes": "Out of range" },
+    { "from": 0, "to": 2000, "pin": "D9", "pulseCount": 10, "tol": 1 }
+  ] }
