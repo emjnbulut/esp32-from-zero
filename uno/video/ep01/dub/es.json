@@ -43,7 +43,7 @@
   "s38": "Y la placa dice: Hello! I am your Arduino. Seconds awake: uno, dos, tres.",
   "s39": "Por fin, los cuatro fallos que casi todos ven, y cómo arreglarlos.",
   "s40": "Uno: sin puerto. Usa cable de datos, prueba otro puerto USB, conecta directo sin hub, y en un clon, instala el driver.",
-  "s41": "Dos: error not in sync. Revisa placa y puerto en Tools. Cierra otros programas usando el puerto, pulsa reset y desconecta los pines cero y uno. Esos dos pines llevan la carga.",
+  "s41": "Dos: error not in sync. Revisa placa y puerto en Tools. Cierra otros programas usando el puerto, pulsa reset y quita lo que esté en los pines cero y uno. Por ahí pasa la subida.",
   "s42": "Tres: acceso denegado o puerto ocupado. Otra ventana, suele ser un Serial Monitor, ocupa el puerto. Ciérrala o reinicia la PC.",
   "s43": "Cuatro, en Linux: permission denied. Suma tu usuario al grupo dialout, cierra sesión y vuelve.",
   "s44": "Ahora puedes instalar Arduino IDE, conectar un Uno original o clon, subir un sketch y leer lo que dice la placa.",

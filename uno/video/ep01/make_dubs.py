@@ -297,7 +297,7 @@ ES = [
     # s40
     "Uno: sin puerto. Usa cable de datos, prueba otro puerto USB, conecta directo sin hub, y en un clon, instala el driver.",
     # s41
-    "Dos: error not in sync. Revisa placa y puerto en Tools. Cierra otros programas usando el puerto, pulsa reset y desconecta los pines cero y uno. Esos dos pines llevan la carga.",
+    "Dos: error not in sync. Revisa placa y puerto en Tools. Cierra otros programas usando el puerto, pulsa reset y quita lo que esté en los pines cero y uno. Por ahí pasa la subida.",
     # s42
     "Tres: acceso denegado o puerto ocupado. Otra ventana, suele ser un Serial Monitor, ocupa el puerto. Ciérrala o reinicia la PC.",
     # s43
