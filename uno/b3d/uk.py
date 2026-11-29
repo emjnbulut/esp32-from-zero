@@ -1,0 +1,307 @@
+"""Uno Kit: Arduino Made Simple 3D set (Blender 5.x). Builds on video/b3d/pbl.py (scene, materials, AgX).
+
+Coordinates: millimetres under the kit root (scaled 0.001). The UNO R3 board origin is its lower-left corner,
+x along the 68.6 mm length (USB/power jack on the left, x<0 overhang), y along the 53.4 mm width (digital header
+at the top edge, power/analog at the bottom). Board outline, header and hole positions follow the published
+UNO R3 dimensions (68.6 x 53.4 mm, holes at (14.0,2.5) (15.3,50.7) (66.1,7.6) (66.1,35.5), the 160 mil gap
+between D7 and D8). No Arduino logo or wordmark: only pin labels.
+
+    import uk; k = uk.UnoKit(tone="navy"); k.mat_desk(); uno = k.uno_r3(); k.studio_lights(); k.camera(...)
+"""
+import math
+import os
+import sys
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "video", "b3d"))
+import pbl  # noqa: E402
+from pbl import lin  # noqa: E402
+
+UNO_L, UNO_W, PCB_T = 68.6, 53.34, 1.6
+HOLES = [(14.0, 2.54), (15.24, 50.8), (66.04, 7.62), (66.04, 35.56)]
+TOP_Y, BOT_Y = 50.8, 2.54
+# digital header: 10 pins SCL..D8 then (160 mil gap) 8 pins D7..D0
+TOP10 = ["SCL", "SDA", "AREF", "GND", "13", "12", "~11", "~10", "~9", "8"]
+TOP8 = ["7", "~6", "~5", "4", "~3", "2", "TX→1", "RX←0"]
+POW8 = ["", "IOREF", "RESET", "3.3V", "5V", "GND", "GND", "Vin"]
+ANA6 = ["A0", "A1", "A2", "A3", "A4", "A5"]
+X_TOP10, X_TOP8, X_POW8, X_ANA6 = 18.796, 45.72, 27.94, 50.8
+
+TONES = {  # mat base, grid line, major line
+    "classic": ("#2a5fbf", "#9fb9ea", "#c9d8f5"),
+    "navy": ("#1e2a40", "#5d7396", "#8ea3c4"),
+}
+
+
+class UnoKit(pbl.Kit):
+    def __init__(self, tone="navy", **kw):
+        super().__init__(**kw)
+        self.tone = tone
+        self.scene.view_settings.exposure = 0.0
+
+    # ------------------------------------------------------------------ helpers
+    def box_at(self, name, size, center, material, parent=None, bevel=0.0):
+        return self.box(name, size, center, material, parent, bevel)
+
+    def silk(self, name, body, size, loc, parent, rot_z=0.0, align="CENTER", bold=True):
+        ob = self.text(name, body, size, loc, self.mat("silk", "#f4f6f8", 0.6), parent, rot_z, align, bold)
+        ob.data.extrude = 0.02
+        return ob
+
+    # ------------------------------------------------------------------ desk: blue grid mat
+    def mat_desk(self, size=(330.0, 230.0), center=(30.0, 25.0)):
+        base, line, major = TONES[self.tone]
+        m = bpy.data.materials.new("gridmat")
+        m.use_nodes = True
+        nt = m.node_tree
+        b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.78
+        if "Specular IOR Level" in b.inputs:
+            b.inputs["Specular IOR Level"].default_value = 0.25
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+
+        def grid(period, width):
+            """1 where a grid line of `width` (object units = mm) repeats every `period`."""
+            out = None
+            for ax in ("X", "Y"):
+                d = nt.nodes.new("ShaderNodeMath"); d.operation = "DIVIDE"; d.inputs[1].default_value = period
+                nt.links.new(sep.outputs[ax], d.inputs[0])
+                fr = nt.nodes.new("ShaderNodeMath"); fr.operation = "FRACT"
+                nt.links.new(d.outputs[0], fr.inputs[0])
+                sub = nt.nodes.new("ShaderNodeMath"); sub.operation = "SUBTRACT"; sub.inputs[1].default_value = 0.5
+                nt.links.new(fr.outputs[0], sub.inputs[0])
+                ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"
+                nt.links.new(sub.outputs[0], ab.inputs[0])
+                gt = nt.nodes.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.5 - width / period / 2
+                nt.links.new(ab.outputs[0], gt.inputs[0])
+                if out is None:
+                    out = gt
+                else:
+                    mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MAXIMUM"
+                    nt.links.new(out.outputs[0], mx.inputs[0]); nt.links.new(gt.outputs[0], mx.inputs[1])
+                    out = mx
+            return out
+
+        minor, majorg = grid(10.0, 0.25), grid(50.0, 0.5)
+        mix1 = nt.nodes.new("ShaderNodeMix"); mix1.data_type = "RGBA"
+        mix1.inputs[6].default_value = (*lin(base), 1); mix1.inputs[7].default_value = (*lin(line), 1)
+        f1 = nt.nodes.new("ShaderNodeMath"); f1.operation = "MULTIPLY"; f1.inputs[1].default_value = 0.6
+        nt.links.new(minor.outputs[0], f1.inputs[0]); nt.links.new(f1.outputs[0], mix1.inputs[0])
+        mix2 = nt.nodes.new("ShaderNodeMix"); mix2.data_type = "RGBA"
+        nt.links.new(mix1.outputs[2], mix2.inputs[6]); mix2.inputs[7].default_value = (*lin(major), 1)
+        f2 = nt.nodes.new("ShaderNodeMath"); f2.operation = "MULTIPLY"; f2.inputs[1].default_value = 0.75
+        nt.links.new(majorg.outputs[0], f2.inputs[0]); nt.links.new(f2.outputs[0], mix2.inputs[0])
+        nt.links.new(mix2.outputs[2], b.inputs["Base Color"])
+        # silicone micro texture
+        noise = nt.nodes.new("ShaderNodeTexNoise"); noise.inputs["Scale"].default_value = 0.9
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.04
+        nt.links.new(noise.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        sx, sy = size
+        ob = self.box("gridmat", (sx, sy, 2.0), (center[0], center[1], -1.0), m, bevel=3.0)
+        # ruler ticks along the near edge (every 10 mm, numbered every 50 mm)
+        tick = self.mat("tick", line, 0.7)
+        x0 = center[0] - sx / 2 + 10
+        for i in range(int((sx - 20) // 10) + 1):
+            x = x0 + i * 10
+            long = (i % 5 == 0)
+            self.box(f"tick{i}", (0.5, 6.0 if long else 3.0, 0.05), (x, center[1] - sy / 2 + 6 + (1.5 if long else 0), 0.03), tick)
+            if long:
+                t = self.text(f"tickn{i}", str(i * 10 // 10), 3.2, (x, center[1] - sy / 2 + 13, 0.03), tick, bold=False)
+                t.data.extrude = 0.01
+        # the dark studio floor around the mat
+        floor = self.mat("floor", "#0b0f17", 0.85)
+        self.box("floor", (2000, 2000, 1), (center[0], center[1], -2.6), floor)
+        return ob
+
+    # ------------------------------------------------------------------ UNO R3
+    def uno_r3(self, loc=(0, 0, 0)):
+        g = self.empty("uno", loc)
+        pcb_m = self.mat("unopcb", "#0e6fa3", 0.42, coat=0.35, spec=0.6)
+        z = PCB_T
+        # PCB outline: rectangle with the angled upper-right corner of the UNO
+        bm = bmesh.new()
+        pts = [(0, 0), (UNO_L - 2.5, 0), (UNO_L - 2.5, 3.0), (UNO_L, 5.5), (UNO_L, 37.0), (UNO_L - 2.5, 39.5),
+               (UNO_L - 2.5, 50.0), (UNO_L - 5.0, UNO_W), (0, UNO_W)]
+        vs = [bm.verts.new((x, y, 0)) for x, y in pts]
+        f = bm.faces.new(vs)
+        bmesh.ops.extrude_face_region(bm, geom=[f])
+        for v in bm.verts:
+            if v.co.z == 0 and v not in vs:
+                pass
+        bm.verts.ensure_lookup_table()
+        for v in bm.verts[len(pts):]:
+            v.co.z = PCB_T
+        bm.normal_update()
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        pcb = self.mesh("uno_pcb", bm, pcb_m, (0, 0, 0), g, bevel=0.25)
+        # mounting holes: copper ring + dark hole
+        ring = self.mat("tin", "#cfd4da", 0.28, metal=1.0)
+        hole = self.mat("hole", "#05070a", 0.9)
+        for i, (x, y) in enumerate(HOLES):
+            self.cyl(f"uno_ring{i}", 2.6, 0.06, (x, y, z + 0.03), ring, g, segs=40)
+            self.cyl(f"uno_hole{i}", 1.6, 0.08, (x, y, z + 0.05), hole, g, segs=32)
+
+        black = self.mat("hdrblack", "#121418", 0.55)
+        gold = self.mat("pinmetal", "#c9b27a", 0.25, metal=1.0)
+
+        def female_header(name, x0, y, n):
+            L = n * 2.54
+            self.box(f"{name}_body", (L, 2.54, 8.5), (x0 - 1.27 + L / 2, y, z + 4.25), black, g, bevel=0.25)
+            for i in range(n):
+                self.box(f"{name}_sock{i}", (1.0, 1.0, 0.2), (x0 + i * 2.54, y, z + 8.45), hole, g)
+        female_header("hdr_top10", X_TOP10, TOP_Y, 10)
+        female_header("hdr_top8", X_TOP8, TOP_Y, 8)
+        female_header("hdr_pow8", X_POW8, BOT_Y, 8)
+        female_header("hdr_ana6", X_ANA6, BOT_Y, 6)
+
+        def male_2x3(name, cx, cy, vertical=True):
+            self.box(f"{name}_base", (5.08, 7.62, 2.5) if vertical else (7.62, 5.08, 2.5), (cx, cy, z + 1.25), black, g, bevel=0.2)
+            for i in range(3):
+                for j in range(2):
+                    dx, dy = ((j - 0.5) * 2.54, (i - 1) * 2.54) if vertical else ((i - 1) * 2.54, (j - 0.5) * 2.54)
+                    self.box(f"{name}_p{i}{j}", (0.64, 0.64, 6.0), (cx + dx, cy + dy, z + 3.0), gold, g, bevel=0.1)
+        male_2x3("icsp", 64.8, 27.94)
+        male_2x3("icsp2", 17.9, 44.6, vertical=False)
+
+        # USB-B receptacle (overhangs the left edge)
+        steel = self.mat("usbsteel", "#d7dde4", 0.18, metal=1.0)
+        self.box("usb_shell", (16.0, 12.0, 10.9), (-6.35 + 8.0, 37.7, z + 5.45), steel, g, bevel=0.5)
+        self.box("usb_mouth", (0.6, 8.3, 7.4), (-6.35 - 0.05, 37.7, z + 5.6), hole, g, bevel=0.3)
+        self.box("usb_tongue", (0.8, 4.6, 3.2), (-6.0, 37.7, z + 5.6), self.mat("usbwhite", "#e8e8e3", 0.5), g, bevel=0.2)
+        # DC barrel jack
+        jack = self.mat("jack", "#141518", 0.45, coat=0.2)
+        self.box("dc_body", (14.0, 9.0, 11.0), (-1.9 + 7.0, 7.6, z + 5.5), jack, g, bevel=0.6)
+        self.cyl("dc_mouth", 3.1, 1.0, (-2.0, 7.6, z + 6.2), hole, g, segs=40).rotation_euler = (0, math.radians(90), 0)
+        self.cyl("dc_pin", 1.0, 2.5, (-1.4, 7.6, z + 6.2), steel, g, segs=24).rotation_euler = (0, math.radians(90), 0)
+
+        # ATmega328P in a DIP-28 socket
+        sock = self.mat("socket", "#1a1c20", 0.6)
+        chip = self.mat("chip", "#17181b", 0.38, coat=0.1, spec=0.4)
+        leg = self.mat("leg", "#c6ccd3", 0.25, metal=1.0)
+        cx, cy = 48.5, 17.0
+        self.box("dip_socket", (36.4, 10.2, 3.2), (cx, cy, z + 1.6), sock, g, bevel=0.3)
+        self.box("dip_chip", (35.0, 7.4, 3.4), (cx, cy, z + 3.2 + 1.7), chip, g, bevel=0.35)
+        self.cyl("dip_notch", 1.1, 0.3, (cx - 16.6, cy, z + 6.75), sock, g, segs=24)
+        for i in range(14):
+            for s in (-1, 1):
+                self.box(f"dip_leg{i}{s}", (0.5, 1.4, 1.6), (cx - 16.51 + i * 2.54, cy + s * 4.1, z + 3.6), leg, g, bevel=0.08)
+        chiptext = self.mat("chipink", "#8b9096", 0.6)
+        self.text("dip_mark", "ATMEGA328P-PU", 2.2, (cx + 1.0, cy + 0.6, z + 6.62), chiptext, g, bold=True).data.extrude = 0.01
+        self.text("dip_mark2", "AU 2547", 1.6, (cx + 1.0, cy - 1.8, z + 6.62), chiptext, g, bold=False).data.extrude = 0.01
+
+        # USB-serial chip (ATmega16U2, QFN-32) + 16 MHz crystal
+        self.box("u16u2", (5.0, 5.0, 0.9), (22.5, 36.0, z + 0.45), chip, g, bevel=0.15)
+        self.box("xtal_can", (11.0, 4.6, 3.6), (12.0, 29.0, z + 1.8), steel, g, bevel=1.4)
+        self.box("reson", (7.0, 2.2, 3.4), (40.0, 27.0, z + 1.7), self.mat("reson", "#3d6f9a", 0.4), g, bevel=0.7)
+        # regulator, electrolytic caps, small SMD parts
+        self.box("reg_body", (6.5, 3.5, 1.6), (15.0, 12.0, z + 0.8), chip, g, bevel=0.2)
+        self.box("reg_tab", (3.0, 1.0, 0.25), (15.0, 14.2, z + 0.13), leg, g)
+        cap = self.mat("ecap", "#1f2328", 0.35, coat=0.3)
+        captop = self.mat("ecaptop", "#c4cad1", 0.25, metal=1.0)
+        for i, (x, y) in enumerate([(20.5, 7.0), (27.0, 7.0)]):
+            self.cyl(f"ecap{i}", 3.15, 6.5, (x, y, z + 3.25), cap, g, segs=48, bevel=0.4)
+            self.cyl(f"ecapt{i}", 2.9, 0.15, (x, y, z + 6.55), captop, g, segs=48)
+            self.box(f"ecapstripe{i}", (0.3, 2.2, 6.0), (x - 3.1, y, z + 3.2), self.mat("capstripe", "#9aa3ad", 0.4), g)
+        smd_b = self.mat("smd", "#2a2620", 0.5)
+        smd_e = self.mat("smdend", "#cfd4da", 0.3, metal=1.0)
+        import random
+        rnd = random.Random(7)
+        spots = [(30, 30), (32, 33), (34, 30), (27, 25), (29, 22), (55, 30), (58, 33), (52, 34), (20, 20), (24, 24),
+                 (10, 22), (8, 26), (36, 38), (40, 40), (44, 36), (60, 40), (58, 26), (25, 44), (31, 44), (12, 40)]
+        for i, (x, y) in enumerate(spots):
+            rot = rnd.choice([0, 90])
+            w, h = (1.6, 0.8) if rot == 0 else (0.8, 1.6)
+            self.box(f"smd{i}", (w, h, 0.5), (x, y, z + 0.25), smd_b, g, bevel=0.05)
+            for s in (-1, 1):
+                ex, ey = ((s * 0.65, 0) if rot == 0 else (0, s * 0.65))
+                self.box(f"smde{i}{s}", (0.32 if rot == 0 else 0.82, 0.82 if rot == 0 else 0.32, 0.52), (x + ex, y + ey, z + 0.26), smd_e, g)
+        # reset button
+        self.box("rst_base", (6.0, 6.0, 1.8), (6.5, 48.0, z + 0.9), self.mat("rstmetal", "#b9c0c8", 0.3, metal=1.0), g, bevel=0.2)
+        self.cyl("rst_cap", 1.8, 1.4, (6.5, 48.0, z + 2.4), self.mat("rstcap", "#d62f2f", 0.4), g, segs=32, bevel=0.3)
+        # LEDs: ON (green) and L / TX / RX (amber)
+        self.leds = {}
+        for name, (x, y), col in [("ON", (61.0, 31.0), "#3cff7a"), ("L", (27.5, 41.5), "#ffb02e"),
+                                  ("TX", (27.5, 39.2), "#ffb02e"), ("RX", (27.5, 37.0), "#ffb02e")]:
+            mm = self.mat(f"led_{name}", "#f0e6c8", 0.2, emit=col, strength=0.0)
+            self.box(f"led_{name}", (1.6, 0.8, 0.6), (x, y, z + 0.3), mm, g, bevel=0.1)
+            self.leds[name] = mm
+            self.silk(f"silk_led_{name}", name, 1.3, (x + 2.0, y, z + 0.02), g, align="LEFT")
+
+        # silkscreen labels (pin names along the headers, section titles)
+        for i, lab in enumerate(TOP10):
+            self.silk(f"s_t10_{i}", lab, 1.15, (X_TOP10 + i * 2.54, TOP_Y - 3.0, z + 0.02), g, rot_z=math.radians(90), align="RIGHT")
+        for i, lab in enumerate(TOP8):
+            self.silk(f"s_t8_{i}", lab, 1.15, (X_TOP8 + i * 2.54, TOP_Y - 3.0, z + 0.02), g, rot_z=math.radians(90), align="RIGHT")
+        for i, lab in enumerate(POW8):
+            if lab:
+                self.silk(f"s_p8_{i}", lab, 1.15, (X_POW8 + i * 2.54, BOT_Y + 3.0, z + 0.02), g, rot_z=math.radians(90), align="LEFT")
+        for i, lab in enumerate(ANA6):
+            self.silk(f"s_a6_{i}", lab, 1.15, (X_ANA6 + i * 2.54, BOT_Y + 3.0, z + 0.02), g, rot_z=math.radians(90), align="LEFT")
+        self.silk("s_digital", "DIGITAL (PWM~)", 1.6, (52.0, TOP_Y - 11.8, z + 0.02), g)
+        self.silk("s_power", "POWER", 1.5, (36.8, BOT_Y + 10.6, z + 0.02), g)
+        self.silk("s_analog", "ANALOG IN", 1.5, (57.2, BOT_Y + 10.6, z + 0.02), g)
+        self.silk("s_name", "UNO R3", 4.2, (50.0, 32.5, z + 0.02), g)
+        self.silk("s_reset", "RESET", 1.2, (6.5, 44.0, z + 0.02), g)
+        self.silk("s_icsp", "ICSP", 1.2, (64.8, 22.6, z + 0.02), g, rot_z=math.radians(90))
+        # under-board shadow catcher feet (the board sits on 4 tiny standoffs)
+        foot = self.mat("foot", "#0a0c10", 0.9)
+        for i, (x, y) in enumerate(HOLES):
+            self.cyl(f"uno_foot{i}", 2.2, 1.2, (x, y, -0.6), foot, g, segs=24)
+        g.location = (loc[0], loc[1], loc[2] + 1.2)
+        return g
+
+    def led(self, name, on, strength=6.0):
+        m = self.leds[name]
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = strength if on else 0.0
+
+    # ------------------------------------------------------------------ light + camera
+    def studio_lights(self, target=(0.034, 0.027, 0.004), key=3.0):
+        c = Vector(target)
+
+        def area(name, offset, power, size, color, shape="RECTANGLE"):
+            d = bpy.data.lights.new(name, "AREA")
+            d.energy, d.color = power, lin(color)
+            d.shape = shape
+            d.size = size
+            if shape == "RECTANGLE":
+                d.size_y = size * 0.6
+            o = bpy.data.objects.new(name, d)
+            self.scene.collection.objects.link(o)
+            o.location = c + Vector(offset)
+            o.rotation_euler = (c - o.location).to_track_quat("-Z", "Y").to_euler()
+            return o
+        area("key", (-0.22, -0.26, 0.34), key, 0.45, "#fff3e6")          # big soft key, front-left
+        area("rim", (0.16, 0.30, 0.12), key * 1.4, 0.16, "#cfe6ff")      # hard rim from behind-right
+        area("fill", (0.30, -0.16, 0.08), key * 0.18, 0.5, "#b7c8ff")    # low fill
+        area("top", (0.0, 0.0, 0.5), key * 0.3, 0.6, "#ffffff")         # soft top for the silkscreen
+        w = self.scene.world.node_tree.nodes["Background"]
+        w.inputs["Color"].default_value = (*lin("#0b111c"), 1)
+        w.inputs["Strength"].default_value = 0.12
+
+    def camera(self, loc, target, lens=50.0, fstop=2.8, focus=None, name="cam"):
+        cd = bpy.data.cameras.new(name)
+        cd.lens = lens
+        cd.sensor_width = 36
+        cd.clip_start = 0.002
+        cd.dof.use_dof = True
+        cd.dof.aperture_fstop = fstop
+        cd.dof.focus_distance = (Vector(focus or target) - Vector(loc)).length
+        o = bpy.data.objects.new(name, cd)
+        self.scene.collection.objects.link(o)
+        o.location = loc
+        o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        self.scene.camera = o
+        return o
+
+    def render_still(self, path, samples=64):
+        sc = self.scene
+        if hasattr(sc.eevee, "taa_render_samples"):
+            sc.eevee.taa_render_samples = samples
+        sc.render.filepath = path
+        sc.render.image_settings.file_format = "PNG"
+        bpy.ops.render.render(write_still=True)
