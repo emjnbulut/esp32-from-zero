@@ -1,5 +1,4 @@
 { "ms": 3500,
-  "checks": [ {"serialIncludes": "Hello! I am your Arduino.\r\n"}, {"serialIncludes": "Seconds awake: 1
-"},
-              {"serialIncludes": "Seconds awake: 3
-"} ] }
+  "checks": [ {"serialIncludes": "Hello! I am your Arduino.\r\n"},
+              {"serialIncludes": "Seconds awake: 1\r\n"},
+              {"serialIncludes": "Seconds awake: 3\r\n"} ] }
