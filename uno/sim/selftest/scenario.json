@@ -1,0 +1,7 @@
+{ "ms": 3000,
+  "inputs": [ {"t": 0, "pin": "D2", "value": 1}, {"t": 1200, "pin": "D2", "value": 0}, {"t": 1600, "pin": "D2", "value": 1},
+              {"t": 1500, "analog": "A0", "volts": 2.5} ],
+  "checks": [ {"serialIncludes": "Hello Uno"}, {"at": 750, "pin": "D13", "is": 1}, {"at": 1250, "pin": "D13", "is": 0},
+              {"from": 500, "to": 2500, "pin": "D9", "duty": 0.5, "tol": 0.03},
+              {"at": 1400, "pin": "D12", "is": 1}, {"at": 1800, "pin": "D12", "is": 0},
+              {"serialIncludes": "A0=512"} ] }
