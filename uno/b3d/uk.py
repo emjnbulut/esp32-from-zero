@@ -227,8 +227,9 @@ class UnoKit(pbl.Kit):
         return m
 
     # ------------------------------------------------------------------ UNO R3
-    def uno_r3(self, loc=(0, 0, 0)):
-        g = self.empty("uno", loc)
+    def uno_r3(self, loc=(0, 0, 0), variant="original", name="uno"):
+        """variant: "original" (ATmega16U2 USB chip, DIP ATmega328P) or "clone" (CH340G + 12 MHz crystal, TQFP 328P)."""
+        g = self.empty(name, loc)
         pcb_m = self.pcb_material()
         z = PCB_T
         # PCB outline: rectangle with the angled upper-right corner of the UNO
@@ -287,24 +288,52 @@ class UnoKit(pbl.Kit):
         self.cyl("dc_mouth", 3.1, 1.0, (-2.0, 7.6, z + 6.2), hole, g, segs=40).rotation_euler = (0, math.radians(90), 0)
         self.cyl("dc_pin", 1.0, 2.5, (-1.4, 7.6, z + 6.2), steel, g, segs=24).rotation_euler = (0, math.radians(90), 0)
 
-        # ATmega328P in a DIP-28 socket
         sock = self.mat("socket", "#1a1c20", 0.6)
         chip = self.mat("chip", "#17181b", 0.38, coat=0.1, spec=0.4)
         leg = self.mat("leg", "#c6ccd3", 0.25, metal=1.0)
-        cx, cy = 48.5, 17.0
-        self.box("dip_socket", (36.4, 10.2, 3.2), (cx, cy, z + 1.6), sock, g, bevel=0.3)
-        self.box("dip_chip", (35.0, 7.4, 3.4), (cx, cy, z + 3.2 + 1.7), chip, g, bevel=0.35)
-        self.cyl("dip_notch", 1.1, 0.3, (cx - 16.6, cy, z + 6.75), sock, g, segs=24)
-        for i in range(14):
-            for s in (-1, 1):
-                self.box(f"dip_leg{i}{s}", (0.5, 1.4, 1.6), (cx - 16.51 + i * 2.54, cy + s * 4.1, z + 3.6), leg, g, bevel=0.08)
         chiptext = self.mat("chipink", "#8b9096", 0.6)
-        self.text("dip_mark", "ATMEGA328P-PU", 2.2, (cx + 1.0, cy + 0.6, z + 6.62), chiptext, g, bold=True).data.extrude = 0.01
-        self.text("dip_mark2", "AU 2547", 1.6, (cx + 1.0, cy - 1.8, z + 6.62), chiptext, g, bold=False).data.extrude = 0.01
+        cx, cy = 48.5, 17.0
+        if variant == "original":
+            self.box("dip_socket", (36.4, 10.2, 3.2), (cx, cy, z + 1.6), sock, g, bevel=0.3)
+            self.box("dip_chip", (35.0, 7.4, 3.4), (cx, cy, z + 3.2 + 1.7), chip, g, bevel=0.35)
+            self.cyl("dip_notch", 1.1, 0.3, (cx - 16.6, cy, z + 6.75), sock, g, segs=24)
+            for i in range(14):
+                for s in (-1, 1):
+                    self.box(f"dip_leg{i}{s}", (0.5, 1.4, 1.6), (cx - 16.51 + i * 2.54, cy + s * 4.1, z + 3.6), leg, g, bevel=0.08)
+            self.text("dip_mark", "ATMEGA328P-PU", 2.2, (cx + 1.0, cy + 0.6, z + 6.62), chiptext, g, bold=True).data.extrude = 0.01
+            self.text("dip_mark2", "AU 2547", 1.6, (cx + 1.0, cy - 1.8, z + 6.62), chiptext, g, bold=False).data.extrude = 0.01
 
+        else:  # clone: ATmega328P-AU (TQFP-32, 7x7 mm) soldered flat, empty DIP footprint holes left
+            self.box("tqfp_body", (7.0, 7.0, 1.0), (cx, cy, z + 0.5), chip, g, bevel=0.12)
+            for side in range(4):
+                for i in range(8):
+                    o = -2.8 + i * 0.8
+                    if side == 0: p, sz = (cx + o, cy - 3.9), (0.3, 0.9)
+                    elif side == 1: p, sz = (cx + o, cy + 3.9), (0.3, 0.9)
+                    elif side == 2: p, sz = (cx - 3.9, cy + o), (0.9, 0.3)
+                    else: p, sz = (cx + 3.9, cy + o), (0.9, 0.3)
+                    self.box(f"tqfp_leg{side}_{i}", (*sz, 0.18), (p[0], p[1], z + 0.09), leg, g)
+            self.text("tqfp_mark", "MEGA328P", 1.0, (cx, cy + 0.6, z + 1.01), chiptext, g).data.extrude = 0.01
+            self.text("tqfp_mark2", "U-TH", 0.8, (cx, cy - 0.9, z + 1.01), chiptext, g, bold=False).data.extrude = 0.01
+            self.cyl("tqfp_dot", 0.35, 0.05, (cx - 2.6, cy - 2.6, z + 1.02), self.mat("dotmark", "#2a2c30", 0.7), g, segs=16)
+            ring = self.mat("tin", "#cfd4da", 0.28, metal=1.0)
+            for i in range(14):
+                for sgn in (-1, 1):
+                    self.cyl(f"dipfp{i}{sgn}", 0.75, 0.05, (cx - 16.51 + i * 2.54, cy + sgn * 3.81, z + 0.03), ring, g, segs=16)
+                    self.cyl(f"dipfph{i}{sgn}", 0.4, 0.07, (cx - 16.51 + i * 2.54, cy + sgn * 3.81, z + 0.04), self.mat("hole", "#05070a", 0.9), g, segs=12)
         # USB-serial chip (ATmega16U2, QFN-32) + 16 MHz crystal
-        self.box("u16u2", (5.0, 5.0, 0.9), (22.5, 36.0, z + 0.45), chip, g, bevel=0.15)
-        self.box("xtal_can", (11.0, 4.6, 3.6), (12.0, 29.0, z + 1.8), steel, g, bevel=1.4)
+        if variant == "original":
+            self.box("u16u2", (5.0, 5.0, 0.9), (22.5, 36.0, z + 0.45), chip, g, bevel=0.15)
+            self.text("u16u2_mark", "16U2", 0.9, (22.5, 36.0, z + 0.91), chiptext, g).data.extrude = 0.01
+            self.box("xtal_can", (11.0, 4.6, 3.6), (12.0, 29.0, z + 1.8), steel, g, bevel=1.4)
+        else:  # CH340G, SOIC-16 (10 x 4 mm body) + its 12 MHz crystal
+            self.box("ch340_body", (10.0, 4.0, 1.5), (21.0, 35.5, z + 0.75), chip, g, bevel=0.15)
+            for i in range(8):
+                for sgn in (-1, 1):
+                    self.box(f"ch340_leg{i}{sgn}", (0.42, 1.1, 0.3), (21.0 - 4.445 + i * 1.27, 35.5 + sgn * 2.4, z + 0.3), leg, g)
+            self.text("ch340_mark", "CH340G", 1.25, (21.0, 35.5, z + 1.51), chiptext, g).data.extrude = 0.01
+            self.box("xtal_can", (11.0, 4.6, 3.6), (12.0, 29.0, z + 1.8), steel, g, bevel=1.4)
+            self.text("xtal_mark", "12.000", 1.2, (12.0, 29.0, z + 3.61), chiptext, g, bold=False).data.extrude = 0.01
         self.box("reson", (7.0, 2.2, 3.4), (40.0, 27.0, z + 1.7), self.mat("reson", "#3d6f9a", 0.4), g, bevel=0.7)
         # regulator, electrolytic caps, small SMD parts
         self.box("reg_body", (6.5, 3.5, 1.6), (15.0, 12.0, z + 0.8), chip, g, bevel=0.2)
@@ -332,13 +361,13 @@ class UnoKit(pbl.Kit):
         self.box("rst_base", (6.0, 6.0, 1.8), (6.5, 48.0, z + 0.9), self.mat("rstmetal", "#b9c0c8", 0.3, metal=1.0), g, bevel=0.2)
         self.cyl("rst_cap", 1.8, 1.4, (6.5, 48.0, z + 2.4), self.mat("rstcap", "#d62f2f", 0.4), g, segs=32, bevel=0.3)
         # LEDs: ON (green) and L / TX / RX (amber)
-        self.leds = {}
-        for name, (x, y), col in [("ON", (61.0, 31.0), "#3cff7a"), ("L", (27.5, 41.5), "#ffb02e"),
+        self.leds = leds = {}
+        for name_, (x, y), col in [("ON", (61.0, 31.0), "#3cff7a"), ("L", (27.5, 41.5), "#ffb02e"),
                                   ("TX", (27.5, 39.2), "#ffb02e"), ("RX", (27.5, 37.0), "#ffb02e")]:
-            mm = self.mat(f"led_{name}", "#f0e6c8", 0.2, emit=col, strength=0.0)
-            self.box(f"led_{name}", (1.6, 0.8, 0.6), (x, y, z + 0.3), mm, g, bevel=0.1)
-            self.leds[name] = mm
-            self.silk(f"silk_led_{name}", name, 1.3, (x + 2.0, y, z + 0.02), g, align="LEFT")
+            mm = self.mat(f"led_{name}_{name_}", "#f0e6c8", 0.2, emit=col, strength=0.0)
+            self.box(f"led_{name_}", (1.6, 0.8, 0.6), (x, y, z + 0.3), mm, g, bevel=0.1)
+            leds[name_] = mm
+            self.silk(f"silk_led_{name_}", name_, 1.3, (x + 2.0, y, z + 0.02), g, align="LEFT")
 
         # silkscreen labels (pin names along the headers, section titles)
         for i, lab in enumerate(TOP10):
@@ -361,10 +390,43 @@ class UnoKit(pbl.Kit):
         for i, (x, y) in enumerate(HOLES):
             self.cyl(f"uno_foot{i}", 2.2, 1.2, (x, y, -0.6), foot, g, segs=24)
         g.location = (loc[0], loc[1], loc[2] + 1.2)
+        g["leds"] = list(leds)
+        self.board_leds = getattr(self, "board_leds", {})
+        self.board_leds[name] = leds
         return g
 
-    def led(self, name, on, strength=6.0):
-        m = self.leds[name]
+    def usb_b_cable(self, board, out=0.0, color="#1b1d22", length=180.0, name="usbcab"):
+        """USB-B plug + cable for `board` (group from uno_r3). out = mm the plug is pulled back (0 = fully in).
+        Returns the plug group; animate plug.location.x (board-local mm) for the insertion."""
+        mx, my, mz = -6.35, 37.7, PCB_T + 5.6          # receptacle mouth, board-local
+        p = self.empty(name + "_plug", (mx - out, my, mz), board)
+        mold = self.mat(name + "_mold", color, 0.5, coat=0.15)
+        steel = self.mat("usbsteel", "#d7dde4", 0.18, metal=1.0)
+        # metal shell that goes into the receptacle (8.0 x 7.3 mm USB-B plug face, 9 mm deep)
+        self.box(name + "_shell", (9.0, 8.0, 7.3), (4.5, 0, 0), steel, p, bevel=0.6)
+        self.box(name + "_face", (0.3, 5.0, 3.6), (9.0, 0, 0.1), self.mat("hole", "#05070a", 0.9), p, bevel=0.2)
+        # overmould body + strain relief
+        self.box(name + "_body", (22.0, 15.5, 12.0), (-11.0, 0, 0), mold, p, bevel=2.2)
+        self.box(name + "_grip", (0.6, 15.6, 12.1), (-6.0, 0, 0), self.mat(name + "_grip", "#2a2d34", 0.7), p)
+        relief = self.cyl(name + "_relief", 3.6, 12.0, (-27.5, 0, 0), mold, p, segs=32, r2=2.4)
+        relief.rotation_euler = (0, math.radians(-90), 0)
+        # cable: smooth curve leaving to the left and down onto the mat
+        cu = bpy.data.curves.new(name + "_wire", "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth, cu.bevel_resolution = 2.1, 6
+        sp = cu.splines.new("BEZIER")
+        pts = [(-33.5, 0, 0), (-60, -4, -mz - 1.2 + 2.1), (-length, -40, -mz - 1.2 + 2.1)]
+        sp.bezier_points.add(len(pts) - 1)
+        for bp, co in zip(sp.bezier_points, pts):
+            bp.co = co
+            bp.handle_left_type = bp.handle_right_type = "AUTO"
+        ob = bpy.data.objects.new(name + "_wire", cu)
+        cu.materials.append(mold)
+        self._link(ob, p)
+        return p
+
+    def led(self, name, on, strength=6.0, board=None):
+        m = (self.board_leds[board] if board else self.leds)[name]
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = strength if on else 0.0
 
     # ------------------------------------------------------------------ light + camera
