@@ -1,0 +1,10 @@
+{ "ms": 200,
+  "devices": [
+    { "type": "hcsr04", "trig": "D9", "echo": "D10",
+      "distance": [ {"t": 0, "cm": 500} ] }
+  ],
+  "checks": [
+    { "from": 0, "to": 60, "pin": "D10", "pulseCount": 0, "tol": 0 },
+    { "from": 60, "to": 200, "pin": "D10", "pulseCount": 1, "tol": 0 },
+    { "from": 60, "to": 200, "pin": "D10", "servoUs": 38000, "tol": 100 }
+  ] }

@@ -1,0 +1,7 @@
+{ "ms": 1000,
+  "checks": [
+    { "from": 100, "to": 500, "pin": "D8", "freqHz": 1000, "tol": 5 },
+    { "from": 100, "to": 500, "pin": "D8", "pulseCount": 400, "tol": 2 },
+    { "from": 650, "to": 950, "pin": "D8", "freqHz": 0, "tol": 0 },
+    { "from": 650, "to": 950, "pin": "D8", "pulseCount": 0, "tol": 0 }
+  ] }

@@ -5,9 +5,15 @@
 // scenario.json (all optional):
 //   { "ms": 3000,
 //     "inputs": [ {"t": 500, "pin": "D2", "value": 0}, {"t": 800, "analog": "A0", "volts": 2.5} ],
+//     "devices": [ {"type": "hcsr04", "trig": "D9", "echo": "D10",
+//                   "distance": [{"t": 0, "cm": 50}, {"t": 2000, "cm": 10}]} ],
 //     "checks": [ {"at": 1500, "pin": "D13", "is": 1},
 //                 {"from": 1000, "to": 2000, "pin": "D9", "duty": 0.5, "tol": 0.08},
 //                 {"from": 0, "to": 3000, "pin": "D13", "toggles": 3, "tol": 1},
+//                 {"from": 50, "to": 450, "pin": "D9", "servoUs": 1500, "tol": 30},
+//                 {"from": 50, "to": 450, "pin": "D9", "servoAngle": 90, "tol": 4},
+//                 {"from": 100, "to": 600, "pin": "D8", "pulseCount": 500, "tol": 2},
+//                 {"from": 100, "to": 600, "pin": "D8", "freqHz": 1000, "tol": 5},
 //                 {"serialIncludes": "Hello"} ] }
 //
 // Unconnected input pins read LOW unless the sketch enables INPUT_PULLUP (then HIGH) or a scenario drives them.
@@ -21,6 +27,9 @@ import {
 } from 'avr8js';
 
 const HZ = 16e6;
+const US_CYCLES = HZ / 1e6;
+const SERVO_MIN_US = 544;
+const SERVO_MAX_US = 2400;
 const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const sketchDir = path.resolve(args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--'))));
@@ -30,8 +39,16 @@ const totalMs = Number(opt('--ms', scenario.ms ?? 3000));
 // ---- compile -------------------------------------------------------------------------------
 const buildDir = path.join(sketchDir, 'build-uno');
 if (!args.includes('--no-compile')) {
+  const env = { ...process.env };
+  if (!env.ARDUINO_DIRECTORIES_BUILTIN_LIBRARIES) {
+    try {
+      const dataDir = execFileSync('arduino-cli', ['config', 'get', 'directories.data'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      const builtinLibs = path.join(dataDir, 'libraries');
+      if (fs.existsSync(builtinLibs)) env.ARDUINO_DIRECTORIES_BUILTIN_LIBRARIES = builtinLibs;
+    } catch {}
+  }
   execFileSync('arduino-cli', ['compile', '--fqbn', 'arduino:avr:uno', '--output-dir', buildDir, sketchDir],
-    { stdio: ['ignore', 'pipe', 'inherit'] });
+    { stdio: ['ignore', 'pipe', 'inherit'], env });
 }
 const hexFile = fs.readdirSync(buildDir).find((f) => f.endsWith('.ino.hex') && !f.includes('bootloader'));
 const flash = new Uint8Array(0x8000);
@@ -56,22 +73,83 @@ for (let i = 0; i < 8; i++) PIN['D' + i] = ['D', i];
 for (let i = 8; i < 14; i++) PIN['D' + i] = ['B', i - 8];
 for (let i = 0; i < 6; i++) PIN['A' + i] = ['C', i];
 const names = Object.keys(PIN);
+const pinRef = (n) => { if (!PIN[n]) throw new Error(`Unknown pin: ${n}`); return PIN[n]; };
 const ms = () => (cpu.cycles / HZ) * 1000;
 
 // edge log: per pin, [timeMs, level]
 const edges = Object.fromEntries(names.map((n) => [n, []]));
-const level = (n) => { const [p, b] = PIN[n]; const s = ports[p].pinState(b); return s === PinState.High || s === PinState.InputPullUp ? 1 : 0; };
+const extPins = new Set();
+const level = (n) => { const [p, b] = pinRef(n); const s = ports[p].pinState(b); return s === PinState.High || s === PinState.InputPullUp ? 1 : 0; };
 const last = Object.fromEntries(names.map((n) => [n, 0]));
+const recordEdge = (n, v) => { if (v !== last[n]) { last[n] = v; edges[n].push([ms(), v]); } };
 for (const p of ['B', 'C', 'D']) ports[p].addListener(() => {
-  for (const n of names) if (PIN[n][0] === p) { const v = level(n); if (v !== last[n]) { last[n] = v; edges[n].push([ms(), v]); } }
+  for (const n of names) if (PIN[n][0] === p && !extPins.has(n)) recordEdge(n, level(n));
 });
 
-// ---- inputs --------------------------------------------------------------------------------
+// ---- inputs & virtual devices --------------------------------------------------------------
 const inputs = [...(scenario.inputs ?? [])].sort((a, b) => a.t - b.t);
 let nextIn = 0;
 function applyInput(e) {
-  if (e.pin) { const [p, b] = PIN[e.pin]; ports[p].setPin(b, !!e.value); }
+  if (e.pin) { const [p, b] = pinRef(e.pin); ports[p].setPin(b, !!e.value); }
   if (e.analog) adc.channelValues[Number(e.analog.slice(1))] = e.volts;
+}
+
+function interpKeyframes(spec, tMs) {
+  if (typeof spec === 'number') return spec;
+  if (!Array.isArray(spec) || !spec.length) return 500;
+  if (tMs <= spec[0].t) return spec[0].cm;
+  for (let i = 1; i < spec.length; i++) {
+    const a = spec[i - 1], b = spec[i];
+    if (tMs <= b.t) {
+      const dt = b.t - a.t;
+      return dt <= 0 ? b.cm : a.cm + ((tMs - a.t) / dt) * (b.cm - a.cm);
+    }
+  }
+  return spec[spec.length - 1].cm;
+}
+
+function attachHcsr04(dev) {
+  const [tp] = pinRef(dev.trig);
+  const [ep, eb] = pinRef(dev.echo);
+  const keyframes = Array.isArray(dev.distance) ? [...dev.distance].sort((a, b) => a.t - b.t) : dev.distance;
+  const minTrigCycles = 10 * US_CYCLES;
+  const delayCycles = Math.round(500 * US_CYCLES);
+  let lastTrig = level(dev.trig);
+  let trigRiseCycle = null;
+  let busy = false;
+  extPins.add(dev.echo);
+  ports[ep].setPin(eb, false);
+
+  ports[tp].addListener(() => {
+    const v = level(dev.trig);
+    if (v === lastTrig) return;
+    lastTrig = v;
+    if (v === 1) {
+      if (!busy) trigRiseCycle = cpu.cycles;
+    } else if (!busy && trigRiseCycle !== null && cpu.cycles - trigRiseCycle >= minTrigCycles) {
+      trigRiseCycle = null;
+      busy = true;
+      cpu.addClockEvent(() => {
+        const cm = interpKeyframes(keyframes, ms());
+        const pulseUs = cm > 400 ? 38000 : Math.max(0, cm) * 58.0;
+        const pulseCycles = Math.max(1, Math.round(pulseUs * US_CYCLES));
+        ports[ep].setPin(eb, true);
+        recordEdge(dev.echo, 1);
+        cpu.addClockEvent(() => {
+          ports[ep].setPin(eb, false);
+          recordEdge(dev.echo, 0);
+          busy = false;
+        }, pulseCycles);
+      }, delayCycles);
+    } else {
+      trigRiseCycle = null;
+    }
+  });
+}
+
+for (const dev of scenario.devices ?? []) {
+  if (dev.type === 'hcsr04') attachHcsr04(dev);
+  else throw new Error(`Unknown device type: ${dev.type}`);
 }
 
 // ---- run -----------------------------------------------------------------------------------
@@ -79,27 +157,69 @@ const endCycles = (totalMs / 1000) * HZ;
 const t0 = Date.now();
 while (cpu.cycles < endCycles) {
   while (nextIn < inputs.length && ms() >= inputs[nextIn].t) applyInput(inputs[nextIn++]);
-  for (let i = 0; i < 1000; i++) { avrInstruction(cpu); cpu.tick(); }
+  const stop = Math.min(endCycles, nextIn < inputs.length ? (inputs[nextIn].t / 1000) * HZ : endCycles);
+  for (let i = 0; i < 1000 && cpu.cycles < stop; i++) { avrInstruction(cpu); cpu.tick(); }
 }
 const wall = (Date.now() - t0) / 1000;
 
 // ---- analysis helpers ----------------------------------------------------------------------
-function levelAt(n, t) { let v = 0; for (const [tt, vv] of edges[n]) { if (tt > t) break; v = vv; } return v; }
+function levelAt(n, t) { pinRef(n); let v = 0; for (const [tt, vv] of edges[n]) { if (tt > t) break; v = vv; } return v; }
 function duty(n, a, b) {
+  pinRef(n);
   let hi = 0, v = levelAt(n, a), t = a;
   for (const [tt, vv] of edges[n]) { if (tt <= a) continue; if (tt >= b) break; if (v) hi += tt - t; t = tt; v = vv; }
   if (v) hi += b - t; return hi / (b - a);
 }
-function toggles(n, a, b) { return edges[n].filter(([t]) => t > a && t <= b).length; }
+function toggles(n, a, b) { pinRef(n); return edges[n].filter(([t]) => t > a && t <= b).length; }
+function highPulses(n, a, b) {
+  pinRef(n);
+  const out = [];
+  let start = null;
+  for (const [t, v] of edges[n]) {
+    if (v === 1) start = t >= a && t <= b ? t : null;
+    else if (start !== null) { if (t <= b) out.push((t - start) * 1000); start = null; }
+  }
+  return out;
+}
+function median(arr) {
+  if (!arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+function freqHz(n, a, b) {
+  pinRef(n);
+  const rises = edges[n].filter(([t, v]) => v === 1 && t >= a && t <= b).map(([t]) => t);
+  if (rises.length < 2) return 0;
+  const dt = rises[rises.length - 1] - rises[0];
+  return dt > 0 ? ((rises.length - 1) * 1000) / dt : 0;
+}
 
 // ---- report --------------------------------------------------------------------------------
 const results = [];
 for (const c of scenario.checks ?? []) {
-  let ok, got;
+  let ok = false, got;
   if (c.serialIncludes !== undefined) { ok = serial.includes(c.serialIncludes); got = ok ? 'found' : 'missing'; }
   else if (c.is !== undefined) { got = levelAt(c.pin, c.at); ok = got === c.is; }
   else if (c.duty !== undefined) { got = +duty(c.pin, c.from, c.to).toFixed(3); ok = Math.abs(got - c.duty) <= (c.tol ?? 0.05); }
   else if (c.toggles !== undefined) { got = toggles(c.pin, c.from, c.to); ok = Math.abs(got - c.toggles) <= (c.tol ?? 0); }
+  else if (c.servoUs !== undefined) {
+    const med = median(highPulses(c.pin, c.from, c.to));
+    got = med === null ? null : +med.toFixed(1);
+    ok = got !== null && Math.abs(got - c.servoUs) <= (c.tol ?? 30);
+  } else if (c.servoAngle !== undefined) {
+    const med = median(highPulses(c.pin, c.from, c.to));
+    got = med === null ? null : +(((med - SERVO_MIN_US) * 180) / (SERVO_MAX_US - SERVO_MIN_US)).toFixed(1);
+    ok = got !== null && Math.abs(got - c.servoAngle) <= (c.tol ?? 4);
+  } else if (c.pulseCount !== undefined) {
+    got = highPulses(c.pin, c.from, c.to).length;
+    ok = Math.abs(got - c.pulseCount) <= (c.tol ?? 0);
+  } else if (c.freqHz !== undefined) {
+    got = +freqHz(c.pin, c.from, c.to).toFixed(2);
+    ok = Math.abs(got - c.freqHz) <= (c.tol ?? 5);
+  } else {
+    throw new Error(`Unknown check: ${JSON.stringify(c)}`);
+  }
   results.push({ ...c, got, ok });
 }
 const active = names.filter((n) => edges[n].length);
