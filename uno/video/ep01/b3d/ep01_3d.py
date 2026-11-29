@@ -141,7 +141,7 @@ for _b, _x0 in (("orig", 0.0), ("clone", 90.0)):
 def led(board, name, on, s=7.0):
     m = k.board_leds[board][name]
     m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = (s * 5.0) if on else 0.0
-    LED_LIGHT[(board, name)].energy = (0.0022 * s) if on else 0.0
+    LED_LIGHT[(board, name)].energy = ((0.0005 if name == "ON" else 0.0012) * s) if on else 0.0
 
 
 def heartbeat(t):
@@ -195,10 +195,23 @@ def cut_cable(name, at, wires):
     jk = k.cyl(name + "_jk", 5.0, 140.0, (0, 0, 0), jm, g, segs=48)
     jk.rotation_euler = (0, math.radians(90), 0)
     offs = [(-1.6, 1.6), (1.6, 1.6), (-1.6, -1.6), (1.6, -1.6)]
+    fan = [(-3.2, 3.0), (3.2, 3.0), (-3.2, -3.0), (3.2, -3.0)]   # stripped ends spread apart
+    copper = k.mat("copper", "#c87533", 0.25, metal=1.0)
     ws = []
-    for (col, nm), (dy, dz) in zip(wires, offs):
-        w = k.cyl(f"{name}_{nm}", 1.05, 150.0, (0, dy, dz), k.mat("wire_" + nm, col, 0.4, coat=0.2), g, segs=24)
+    for (col, nm), (dy, dz), (fy, fz) in zip(wires, offs, fan):
+        wm = k.mat("wire_" + nm, col, 0.4, coat=0.2)
+        w = k.cyl(f"{name}_{nm}", 1.05, 138.0, (0, dy, dz), wm, g, segs=24)
         w.rotation_euler = (0, math.radians(90), 0)
+        # the insulated wire leaves the jacket at x=+70 and bends out to its fanned position
+        cu = bpy.data.curves.new(f"{name}_{nm}_tail", "CURVE")
+        cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", 1.05, 4
+        sp = cu.splines.new("BEZIER"); sp.bezier_points.add(1)
+        for bp, co in zip(sp.bezier_points, [(69, dy, dz), (86, fy, fz)]):
+            bp.co = co; bp.handle_left_type = bp.handle_right_type = "AUTO"
+        cu.materials.append(wm)
+        tail = bpy.data.objects.new(f"{name}_{nm}_tail", cu); k._link(tail, g)
+        tip = k.cyl(f"{name}_{nm}_cu", 0.55, 5.0, (88.5, fy, fz), copper, g, segs=16)
+        tip.rotation_euler = (0, math.radians(90), 0)
         ws.append(w)
     XR[name] = {"group": g, "jacket": b, "wires": ws}
     return g
@@ -209,7 +222,7 @@ cut_cable("xr_charge", (0, -95, 6), [("#e5484d", "VBUS2"), ("#202227", "GND2")])
 
 
 def xray(name, a):
-    XR[name]["jacket"].inputs["Alpha"].default_value = 1.0 - 0.85 * a
+    XR[name]["jacket"].inputs["Alpha"].default_value = 1.0 - 0.7 * a
 
 
 # ---- HC-SR04 teaser (next episode)
@@ -277,8 +290,8 @@ def tag(name, text, at, color="#ffb547", lift=12.0):
 tag("original", "ORIGINAL", (34, 27, PCBZ + 9), "#e9edf2", lift=22)
 tag("clone", "CLONE", (124, 27, PCBZ + 9), "#ffb547", lift=22)
 tag("usbb", "USB-B", (40, -70, 14), "#7fe8de", lift=16)
-tag("data4", "DATA CABLE: 4 WIRES", (60, -60, 12), "#2fbf71", lift=14)
-tag("charge2", "CHARGE ONLY: 2 WIRES", (60, -95, 12), "#ff6b6b", lift=14)
+tag("data4", "DATA CABLE: 4 WIRES", (86, -60, 6), "#2fbf71", lift=16)
+tag("charge2", "CHARGE ONLY: 2 WIRES", (86, -95, 6), "#ff6b6b", lift=16)
 tag("on", "ON = POWER", (61.0, 31.0, PCBZ + 0.6), "#3cff7a", lift=12)
 tag("translator_o", "TRANSLATOR CHIP", (22.5, 36.0, PCBZ + 1.0), "#ffb547", lift=14)
 tag("ch340", "CH340", (111.0, 35.5, PCBZ + 1.5), "#ffb547", lift=14)
@@ -408,8 +421,8 @@ def shot_spec(sh):
         return camf, st, sfx
 
     if sid == "need_cable_xray":  # jackets turn transparent: 4 wires vs 2 wires
-        c = V((60, -78, 6))
-        camf = cam_path([(0, c + V((-40, -120, 90)), c), (dur, c + V((10, -100, 70)), c)])
+        c = V((76, -78, 6))
+        camf = cam_path([(0, c + V((60, -110, 70)), c + V((-6, 0, 0))), (dur, c + V((48, -86, 52)), c + V((4, 0, 0)))])
         tx = wt("Inside") if any(_norm(w["w"]).startswith("inside") for s in sh["segs"] for w in SEGS[s]["words"]) else dur * 0.4
 
         def st(t):
