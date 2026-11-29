@@ -1,0 +1,11 @@
+{ "ms": 2500,
+  "devices": [
+    { "type": "hcsr04", "trig": "D9", "echo": "D10",
+      "distance": [ {"t": 0, "cm": 50}, {"t": 2000, "cm": 10} ] }
+  ],
+  "checks": [
+    { "serialIncludes": "50" },
+    { "serialIncludes": "30" },
+    { "serialIncludes": "10" },
+    { "from": 0, "to": 2500, "pin": "D10", "pulseCount": 10, "tol": 1 }
+  ] }

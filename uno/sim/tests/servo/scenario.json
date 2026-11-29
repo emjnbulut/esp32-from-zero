@@ -1,0 +1,9 @@
+{ "ms": 1600,
+  "checks": [
+    { "from": 50, "to": 450, "pin": "D9", "servoAngle": 0, "tol": 4 },
+    { "from": 50, "to": 450, "pin": "D9", "servoUs": 544, "tol": 30 },
+    { "from": 550, "to": 950, "pin": "D9", "servoAngle": 90, "tol": 4 },
+    { "from": 550, "to": 950, "pin": "D9", "servoUs": 1472, "tol": 30 },
+    { "from": 1050, "to": 1450, "pin": "D9", "servoAngle": 180, "tol": 4 },
+    { "from": 1050, "to": 1450, "pin": "D9", "servoUs": 2400, "tol": 30 }
+  ] }
