@@ -1,0 +1,359 @@
+{
+ "episode": "uno01",
+ "series": "Arduino Made Simple",
+ "title": "Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code | Arduino Made Simple #1",
+ "version": 1,
+ "draft": true,
+ "lead_in": 0.4,
+ "sting_after": null,
+ "scene_gap": 0.6,
+ "dub_stretch": false,
+ "segments": [
+  {
+   "id": "s01",
+   "vis": "b3d:cold_heartbeat",
+   "text": "This little board is beating like a heart. And ten minutes from now, yours will too.",
+   "tr": "Bu küçük kart bir kalp gibi atıyor. On dakika sonra sizinki de atacak.",
+   "dub": "Bu küçük kart bir kalp gibi atıyor. On dakika sonra sizinki de atacak.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s02",
+   "vis": "b3d:cold_talk",
+   "text": "It will even talk back to your computer. No experience needed: just the board, a cable, and a computer.",
+   "tr": "Üstelik bilgisayarınızla konuşacak. Deneyim gerekmiyor: sadece kart, bir kablo ve bir bilgisayar.",
+   "dub": "Üstelik bilgisayarınızla konuşacak. Deneyim gerekmiyor: sadece kart, bir kablo ve bir bilgisayar.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s03",
+   "vis": "b3d:cold_title",
+   "text": "Let's set it up, step by step.",
+   "tr": "Hadi adım adım kuralım.",
+   "dub": "Hadi adım adım kuralım.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s04",
+   "vis": "b3d:need_uno",
+   "text": "Here is everything you need. First, an Arduino Uno. You might have the original, or a clone from a starter kit. Both work.",
+   "tr": "İhtiyacınız olan her şey burada. Önce bir Arduino Uno. Elinizde orijinali de olabilir, başlangıç setinden çıkan bir klon da. İkisi de çalışır.",
+   "dub": "İhtiyacınız olan her şey burada. Önce bir Arduino Uno. Elinizde orijinali de olabilir, başlangıç setinden çıkan bir klon da. İkisi de çalışır.",
+   "chapter": "What you need"
+  },
+  {
+   "id": "s05",
+   "vis": "b3d:need_cable",
+   "text": "Second, a USB cable. The Uno uses the square USB-B plug, the same one many printers use.",
+   "tr": "İkincisi, bir USB kablosu. Uno kare biçimli USB-B fişini kullanıyor, birçok yazıcıdaki fişin aynısı.",
+   "dub": "İkincisi, bir USB kablosu. Uno kare biçimli USB Be fişini kullanıyor, birçok yazıcıdaki fişin aynısı."
+  },
+  {
+   "id": "s06",
+   "vis": "b3d:need_cable_xray",
+   "text": "One detail matters: the cable must carry data. Some cables only charge. The board still gets power, but your computer can't talk to it.",
+   "tr": "Bir ayrıntı önemli: kablo veri taşımalı. Bazı kablolar sadece şarj eder. Kart yine elektrik alır, ama bilgisayarınız onunla konuşamaz.",
+   "dub": "Bir ayrıntı önemli: kablo veri taşımalı. Bazı kablolar sadece şarj eder. Kart yine elektrik alır, ama bilgisayarınız onunla konuşamaz."
+  },
+  {
+   "id": "s07",
+   "vis": "b3d:need_cable_xray2",
+   "text": "Inside a data cable there are four wires: two for power, two for data. A charge-only cable leaves out the two data wires.",
+   "tr": "Veri kablosunun içinde dört tel var: ikisi elektrik, ikisi veri için. Sadece şarj eden kabloda o iki veri teli yok.",
+   "dub": "Veri kablosunun içinde dört tel var: ikisi elektrik, ikisi veri için. Sadece şarj eden kabloda o iki veri teli yok."
+  },
+  {
+   "id": "s08",
+   "vis": "b3d:need_pc",
+   "text": "Third, a computer: Windows 10 or newer, a Mac with macOS Catalina or newer, or Linux. All sixty-four bit.",
+   "tr": "Üçüncüsü, bir bilgisayar: Windows 10 ya da daha yenisi, macOS Catalina ya da daha yenisi olan bir Mac, veya Linux. Hepsi altmış dört bit.",
+   "dub": "Üçüncüsü, bir bilgisayar: Windows 10 ya da daha yenisi, macOS Catalina ya da daha yenisi olan bir Mac, veya Linux. Hepsi altmış dört bit."
+  },
+  {
+   "id": "s09",
+   "vis": "ide:site",
+   "text": "Now the software. Think of it as the workshop where you write instructions for the board. It's called the Arduino IDE, and it's free.",
+   "tr": "Şimdi yazılım. Onu, kart için talimat yazdığınız bir atölye gibi düşünün. Adı Arduino IDE ve ücretsiz.",
+   "dub": "Şimdi yazılım. Onu, kart için talimat yazdığınız bir atölye gibi düşünün. Adı Arduino İ Di İ ve ücretsiz.",
+   "chapter": "Install the Arduino IDE"
+  },
+  {
+   "id": "s10",
+   "vis": "ide:download",
+   "text": "Go to arduino dot cc slash software, and download the latest Arduino IDE 2 for your system.",
+   "tr": "arduino nokta cc eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino IDE 2'yi indirin.",
+   "dub": "arduino nokta si si eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino İ Di İ ikiyi indirin."
+  },
+  {
+   "id": "s11",
+   "vis": "ide:install_win",
+   "text": "On Windows, run the file and follow the installer. It can take a few minutes.",
+   "tr": "Windows'ta dosyayı çalıştırın ve kurulum adımlarını izleyin. Birkaç dakika sürebilir.",
+   "dub": "Windows'ta dosyayı çalıştırın ve kurulum adımlarını izleyin. Birkaç dakika sürebilir."
+  },
+  {
+   "id": "s12",
+   "vis": "ide:install_mac",
+   "text": "On a Mac, drag the app into your Applications folder. On Linux, make the AppImage file executable, and run it. Linux has one extra step for the port; it's in the description.",
+   "tr": "Mac'te uygulamayı Uygulamalar klasörüne sürükleyin. Linux'ta AppImage dosyasını çalıştırılabilir yapın ve açın. Linux'ta port için bir ek adım daha var; açıklamada.",
+   "dub": "Mac'te uygulamayı Uygulamalar klasörüne sürükleyin. Linux'ta AppImage dosyasını çalıştırılabilir yapın ve açın. Linux'ta port için bir ek adım daha var; açıklamada."
+  },
+  {
+   "id": "s13",
+   "vis": "ide:first_look",
+   "text": "Open it. On the left, a check mark and an arrow. Next to them, a box for choosing your board. The big white page is where your code goes.",
+   "tr": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Büyük beyaz sayfa ise kodunuzun yazılacağı yer.",
+   "dub": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Büyük beyaz sayfa ise kodunuzun yazılacağı yer."
+  },
+  {
+   "id": "s14",
+   "vis": "b3d:plug_in",
+   "text": "Now plug the board in. A green light turns on, marked ON. That's the power light: the board is getting power.",
+   "tr": "Şimdi kartı takın. Üstünde ON yazan yeşil bir ışık yanıyor. Bu güç ışığı: kart elektrik alıyor.",
+   "dub": "Şimdi kartı takın. Üstünde ON yazan yeşil bir ışık yanıyor. Bu güç ışığı: kart elektrik alıyor.",
+   "chapter": "Plug in the board"
+  },
+  {
+   "id": "s15",
+   "vis": "ide:board_known",
+   "text": "With an original Uno, the IDE recognizes it by itself. You'll see Arduino Uno and a port, like COM3, in bold.",
+   "tr": "Orijinal Uno'yu IDE kendisi tanır. Arduino Uno yazısını ve COM3 gibi bir portu kalın harflerle görürsünüz.",
+   "dub": "Orijinal Uno'yu İ Di İ kendisi tanır. Arduino Uno yazısını ve kom üç gibi bir portu kalın harflerle görürsünüz."
+  },
+  {
+   "id": "s16",
+   "vis": "b3d:clone_vs_orig",
+   "text": "Clones are a little different. To talk over USB, every Uno has a small translator chip. The original uses one programmed by the Arduino team. Most clones use a cheaper chip called C H three forty.",
+   "sub": "Clones are a little different. To talk over USB, every Uno has a small translator chip. The original uses one programmed by the Arduino team. Most clones use a cheaper chip called CH340.",
+   "tr": "Klonlar biraz farklı. USB üzerinden konuşmak için her Uno'da küçük bir tercüman çip var. Orijinalinde Arduino ekibinin programladığı bir çip var. Çoğu klonda ise CH340 adlı daha ucuz bir çip kullanılıyor.",
+   "dub": "Klonlar biraz farklı. USB üzerinden konuşmak için her Uno'da küçük bir tercüman çip var. Orijinalinde Arduino ekibinin programladığı bir çip var. Çoğu klonda ise Ce Ha üç yüz kırk adlı daha ucuz bir çip kullanılıyor."
+  },
+  {
+   "id": "s17",
+   "vis": "ide:board_unknown",
+   "text": "That's why a clone often shows up as Unknown. Nothing is broken. Click Select other board and port, type Uno, choose Arduino Uno, pick the port, and press OK.",
+   "tr": "Bu yüzden klon çoğu zaman Unknown, yani bilinmeyen olarak görünür. Bozuk bir şey yok. Select other board and port'a tıklayın, Uno yazın, Arduino Uno'yu seçin, portu seçin ve OK'ye basın.",
+   "dub": "Bu yüzden klon çoğu zaman Unknown, yani bilinmeyen olarak görünür. Bozuk bir şey yok. Select other board and port'a tıklayın, Uno yazın, Arduino Uno'yu seçin, portu seçin ve OK'ye basın."
+  },
+  {
+   "id": "s18",
+   "vis": "ide:find_port",
+   "text": "Not sure which port is yours? Unplug the board and watch which one disappears. Plug it back in. That's the one.",
+   "tr": "Hangi portun sizinki olduğundan emin değil misiniz? Kartı çıkarın, listeden hangisinin kaybolduğuna bakın. Geri takın. İşte o.",
+   "dub": "Hangi portun sizinki olduğundan emin değil misiniz? Kartı çıkarın, listeden hangisinin kaybolduğuna bakın. Geri takın. İşte o."
+  },
+  {
+   "id": "s19",
+   "vis": "ide:driver",
+   "text": "And if a clone shows no new port at all, its driver is missing. Download it from the chip maker, W C H. The link is in the description. Install it, plug the board in again, and check the port list.",
+   "sub": "And if a clone shows no new port at all, its driver is missing. Download it from the chip maker, WCH. The link is in the description. Install it, plug the board in again, and check the port list.",
+   "tr": "Klon hiç yeni port göstermiyorsa sürücüsü eksiktir. Çipi üreten firmanın, WCH'nin sitesinden indirin. Bağlantı açıklamada. Kurun, kartı yeniden takın ve port listesine bakın.",
+   "dub": "Klon hiç yeni port göstermiyorsa sürücüsü eksiktir. Çipi üreten firmanın, Dabılyu Ce Ha'nın sitesinden indirin. Bağlantı açıklamada. Kurun, kartı yeniden takın ve port listesine bakın."
+  },
+  {
+   "id": "s20",
+   "vis": "mc:quiz1",
+   "text": "Quick question: the green light is on, but no port appears. What two things would you try? Pause the video and think.",
+   "tr": "Küçük bir soru: yeşil ışık yanıyor ama hiç port görünmüyor. Hangi iki şeyi denersiniz? Videoyu durdurun ve düşünün.",
+   "dub": "Küçük bir soru: yeşil ışık yanıyor ama hiç port görünmüyor. Hangi iki şeyi denersiniz? Videoyu durdurun ve düşünün.",
+   "pad": 3.0
+  },
+  {
+   "id": "s21",
+   "vis": "mc:quiz1_answer",
+   "text": "A data cable instead of a charge-only one. And on a clone, the C H three forty driver.",
+   "sub": "A data cable instead of a charge-only one. And on a clone, the CH340 driver.",
+   "tr": "Sadece şarj eden kablo yerine bir veri kablosu. Klonsa da CH340 sürücüsü.",
+   "dub": "Sadece şarj eden kablo yerine bir veri kablosu. Klonsa da Ce Ha üç yüz kırk sürücüsü."
+  },
+  {
+   "id": "s22",
+   "vis": "ide:open_blink",
+   "text": "Time for your first program. In the IDE, open File, Examples, Basics, Blink. Arduino calls a program a sketch.",
+   "tr": "İlk programınızın zamanı geldi. IDE'de File, Examples, Basics, Blink'i açın. Arduino bir programa sketch, yani taslak diyor.",
+   "dub": "İlk programınızın zamanı geldi. İ Di İ'de File, Examples, Basics, Blink'i açın. Arduino bir programa sketch, yani taslak diyor.",
+   "chapter": "Your first program"
+  },
+  {
+   "id": "s23",
+   "vis": "ide:blink_parts",
+   "text": "Every sketch has two parts. Think of a morning routine you do once, and then a day that repeats. setup runs once, when the board starts. loop runs again and again, forever.",
+   "tr": "Her taslağın iki parçası var. Bir kez yaptığınız sabah rutinini, sonra da tekrar tekrar dönen bir günü düşünün. setup, kart açıldığında bir kez çalışır. loop ise sonsuza kadar tekrar tekrar çalışır.",
+   "dub": "Her taslağın iki parçası var. Bir kez yaptığınız sabah rutinini, sonra da tekrar tekrar dönen bir günü düşünün. setup, kart açıldığında bir kez çalışır. loop ise sonsuza kadar tekrar tekrar çalışır."
+  },
+  {
+   "id": "s24",
+   "vis": "ide:blink_setup",
+   "text": "Inside setup, pinMode makes pin thirteen an output, so the board can send power out of it. Pin thirteen is connected to a small LED on the board, marked L.",
+   "tr": "setup'ın içinde pinMode, on üç numaralı pini çıkış yapar; böylece kart o pinden elektrik verebilir. On üç numaralı pin, kartın üstünde L yazan küçük bir LED'e bağlı.",
+   "dub": "setup'ın içinde pinMode, on üç numaralı pini çıkış yapar; böylece kart o pinden elektrik verebilir. On üç numaralı pin, kartın üstünde L yazan küçük bir LED'e bağlı."
+  },
+  {
+   "id": "s25",
+   "vis": "ide:blink_loop",
+   "text": "The loop part has four steps. First, digitalWrite with HIGH lights the little LED. Then delay one thousand waits one second. LOW switches it off, and another second passes. During a delay, the board does nothing else.",
+   "tr": "loop kısmında dört adım var. Önce digitalWrite ile HIGH küçük LED'i yakar. Sonra delay bin, bir saniye bekler. LOW onu söndürür ve bir saniye daha geçer. delay sırasında kart başka hiçbir şey yapmaz.",
+   "dub": "loop kısmında dört adım var. Önce digitalWrite ile HIGH küçük LED'i yakar. Sonra delay bin, bir saniye bekler. LOW onu söndürür ve bir saniye daha geçer. delay sırasında kart başka hiçbir şey yapmaz."
+  },
+  {
+   "id": "s26",
+   "vis": "mc:predict",
+   "text": "Before we upload: what do you think the LED will do? Pause and guess.",
+   "tr": "Yüklemeden önce: sizce LED ne yapacak? Durdurun ve tahmin edin.",
+   "dub": "Yüklemeden önce: sizce LED ne yapacak? Durdurun ve tahmin edin.",
+   "pad": 3.0
+  },
+  {
+   "id": "s27",
+   "vis": "ide:verify_upload",
+   "text": "Click the check mark first. That's Verify: it checks your code and translates it for the board. Then click the arrow: Upload.",
+   "tr": "Önce onay işaretine tıklayın. Bu Verify, yani doğrula: kodunuzu kontrol eder ve kart için çevirir. Sonra oka tıklayın: Upload, yani yükle.",
+   "dub": "Önce onay işaretine tıklayın. Bu Verify, yani doğrula: kodunuzu kontrol eder ve kart için çevirir. Sonra oka tıklayın: Upload, yani yükle."
+  },
+  {
+   "id": "s28",
+   "vis": "b3d:upload_xray",
+   "text": "Here's what happens inside. Your code travels down the cable, through the translator chip, into the main chip, the ATmega three twenty-eight P. The TX and RX lights flicker while the data flows.",
+   "sub": "Here's what happens inside. Your code travels down the cable, through the translator chip, into the main chip, the ATmega328P. The TX and RX lights flicker while the data flows.",
+   "tr": "İçeride olan şu. Kodunuz kablodan geçip tercüman çipe, oradan da ana çipe, yani ATmega328P'ye gidiyor. Veri akarken TX ve RX ışıkları yanıp sönüyor.",
+   "dub": "İçeride olan şu. Kodunuz kablodan geçip tercüman çipe, oradan da ana çipe, yani Atmega üç yüz yirmi sekiz Pe'ye gidiyor. Veri akarken Te İks ve Ar İks ışıkları yanıp sönüyor."
+  },
+  {
+   "id": "s29",
+   "vis": "b3d:blink_result",
+   "text": "And there it is. On for a second, off for a second. A small message in the corner says the upload is done. You just programmed a chip.",
+   "tr": "İşte oldu. Bir saniye yanık, bir saniye sönük. Köşedeki küçük mesaj yüklemenin bittiğini söylüyor. Az önce bir çipi programladınız.",
+   "dub": "İşte oldu. Bir saniye yanık, bir saniye sönük. Köşedeki küçük mesaj yüklemenin bittiğini söylüyor. Az önce bir çipi programladınız."
+  },
+  {
+   "id": "s30",
+   "vis": "ide:heartbeat_code",
+   "text": "Now let's make it yours, by changing only numbers. On for one hundred milliseconds, off for one fifty, on again for one hundred, then rest for six fifty.",
+   "tr": "Şimdi sadece sayıları değiştirerek onu size özel yapalım. Yüz milisaniye yanık, yüz elli sönük, yine yüz yanık, sonra altı yüz elli dinlenme.",
+   "dub": "Şimdi sadece sayıları değiştirerek onu size özel yapalım. Yüz milisaniye yanık, yüz elli sönük, yine yüz yanık, sonra altı yüz elli dinlenme.",
+   "chapter": "Make it yours"
+  },
+  {
+   "id": "s31",
+   "vis": "mc:predict2",
+   "text": "Add them up: exactly one second. What will it look like? Pause and picture it.",
+   "tr": "Toplayın: tam bir saniye. Sizce nasıl görünecek? Durdurun ve gözünüzde canlandırın.",
+   "dub": "Toplayın: tam bir saniye. Sizce nasıl görünecek? Durdurun ve gözünüzde canlandırın.",
+   "pad": 3.0
+  },
+  {
+   "id": "s32",
+   "vis": "b3d:heartbeat",
+   "text": "A heartbeat. Same board, same lines of code. Only the numbers changed.",
+   "tr": "Bir kalp atışı. Aynı kart, aynı kod satırları. Sadece sayılar değişti.",
+   "dub": "Bir kalp atışı. Aynı kart, aynı kod satırları. Sadece sayılar değişti."
+  },
+  {
+   "id": "s33",
+   "vis": "mc:explain",
+   "text": "Pause and say it in your own words: in the first sketch, why does the LED stay on for a whole second?",
+   "tr": "Durdurun ve kendi cümlelerinizle söyleyin: ilk taslakta LED neden tam bir saniye yanık kalıyor?",
+   "dub": "Durdurun ve kendi cümlelerinizle söyleyin: ilk taslakta LED neden tam bir saniye yanık kalıyor?",
+   "pad": 3.0
+  },
+  {
+   "id": "s34",
+   "vis": "mc:explain_answer",
+   "text": "Because after HIGH comes delay one thousand, and during that second nothing else runs.",
+   "tr": "Çünkü HIGH'tan sonra delay bin geliyor ve o bir saniye boyunca başka hiçbir şey çalışmıyor.",
+   "dub": "Çünkü HIGH'tan sonra delay bin geliyor ve o bir saniye boyunca başka hiçbir şey çalışmıyor."
+  },
+  {
+   "id": "s35",
+   "vis": "ide:serial_code",
+   "text": "One more thing: the board can talk back. Serial dot begin nine thousand six hundred opens a conversation with your computer, at a set speed.",
+   "tr": "Bir şey daha: kart size cevap verebilir. Serial nokta begin dokuz bin altı yüz, bilgisayarınızla belli bir hızda bir konuşma başlatır.",
+   "dub": "Bir şey daha: kart size cevap verebilir. Serial nokta begin dokuz bin altı yüz, bilgisayarınızla belli bir hızda bir konuşma başlatır.",
+   "chapter": "The board talks back"
+  },
+  {
+   "id": "s36",
+   "vis": "ide:serial_code2",
+   "text": "Serial dot println sends one line of text. In loop, we count the seconds and send the number every time.",
+   "tr": "Serial nokta println bir satır yazı gönderir. loop'ta saniyeleri sayıyor ve her seferinde sayıyı gönderiyoruz.",
+   "dub": "Serial nokta println bir satır yazı gönderir. loop'ta saniyeleri sayıyor ve her seferinde sayıyı gönderiyoruz."
+  },
+  {
+   "id": "s37",
+   "vis": "ide:serial_monitor",
+   "text": "Upload it, then click the Serial Monitor button at the top right. At the bottom, set the speed to nine thousand six hundred, the same number as in the code.",
+   "tr": "Yükleyin, sonra sağ üstteki Serial Monitor düğmesine tıklayın. Altta hızı dokuz bin altı yüz yapın, koddaki sayının aynısı.",
+   "dub": "Yükleyin, sonra sağ üstteki Serial Monitor düğmesine tıklayın. Altta hızı dokuz bin altı yüz yapın, koddaki sayının aynısı."
+  },
+  {
+   "id": "s38",
+   "vis": "ide:serial_output",
+   "text": "And the board says: Hello! I am your Arduino. Seconds awake: one, two, three.",
+   "tr": "Ve kart diyor ki: Hello! I am your Arduino. Seconds awake: bir, iki, üç.",
+   "dub": "Ve kart diyor ki: Hello! I am your Arduino. Seconds awake: bir, iki, üç."
+  },
+  {
+   "id": "s39",
+   "vis": "mc:trouble_title",
+   "text": "Finally, the four problems almost everyone meets, and how to fix them.",
+   "tr": "Son olarak, neredeyse herkesin karşılaştığı dört sorun ve çözümleri.",
+   "dub": "Son olarak, neredeyse herkesin karşılaştığı dört sorun ve çözümleri.",
+   "chapter": "When the upload fails"
+  },
+  {
+   "id": "s40",
+   "vis": "mc:trouble_noport",
+   "text": "One: no port. Use a data cable, try another USB port, plug in directly instead of through a hub, and on a clone, install the driver.",
+   "tr": "Bir: port yok. Veri kablosu kullanın, başka bir USB girişi deneyin, çoklayıcı yerine doğrudan bilgisayara takın, klonsa sürücüyü kurun.",
+   "dub": "Bir: port yok. Veri kablosu kullanın, başka bir USB girişi deneyin, çoklayıcı yerine doğrudan bilgisayara takın, klonsa sürücüyü kurun."
+  },
+  {
+   "id": "s41",
+   "vis": "mc:trouble_sync",
+   "text": "Two: an error that says not in sync. Check the board and port in the Tools menu. Close other programs using the port, press the reset button, and unplug anything on pins zero and one. Those two pins carry the upload.",
+   "tr": "İki: not in sync, yani senkron değil diyen bir hata. Tools menüsünden kartı ve portu kontrol edin. Portu kullanan diğer programları kapatın, reset düğmesine basın ve sıfır ile bir numaralı pinlere bağlı ne varsa çıkarın. Yükleme o iki pinden geçiyor.",
+   "dub": "İki: not in sync, yani senkron değil diyen bir hata. Tools menüsünden kartı ve portu kontrol edin. Portu kullanan diğer programları kapatın, reset düğmesine basın ve sıfır ile bir numaralı pinlere bağlı ne varsa çıkarın. Yükleme o iki pinden geçiyor."
+  },
+  {
+   "id": "s42",
+   "vis": "mc:trouble_busy",
+   "text": "Three: access is denied, or the port is busy. Another window, often a Serial Monitor, is holding the port. Close it, or restart the computer.",
+   "tr": "Üç: erişim engellendi ya da port meşgul. Başka bir pencere, çoğu zaman bir Serial Monitor, portu tutuyor. Onu kapatın ya da bilgisayarı yeniden başlatın.",
+   "dub": "Üç: erişim engellendi ya da port meşgul. Başka bir pencere, çoğu zaman bir Serial Monitor, portu tutuyor. Onu kapatın ya da bilgisayarı yeniden başlatın."
+  },
+  {
+   "id": "s43",
+   "vis": "mc:trouble_linux",
+   "text": "Four, on Linux: permission denied. Add your user to the dialout group, then log out and back in.",
+   "tr": "Dört, Linux'ta: permission denied, yani izin reddedildi. Kullanıcınızı dialout grubuna ekleyin, sonra çıkış yapıp tekrar girin.",
+   "dub": "Dört, Linux'ta: permission denied, yani izin reddedildi. Kullanıcınızı dialout grubuna ekleyin, sonra çıkış yapıp tekrar girin."
+  },
+  {
+   "id": "s44",
+   "vis": "mc:recap",
+   "text": "Now you can install the Arduino IDE, connect an original or a clone Uno, upload a sketch, and read what the board tells you.",
+   "tr": "Artık Arduino IDE'yi kurabilir, orijinal ya da klon bir Uno'yu bağlayabilir, bir taslak yükleyebilir ve kartın size söylediklerini okuyabilirsiniz.",
+   "dub": "Artık Arduino İ Di İ'yi kurabilir, orijinal ya da klon bir Uno'yu bağlayabilir, bir taslak yükleyebilir ve kartın size söylediklerini okuyabilirsiniz.",
+   "chapter": "What's next"
+  },
+  {
+   "id": "s45",
+   "vis": "b3d:next_teaser",
+   "text": "Next time, this board measures distance with sound, and beeps faster as you get closer. A parking sensor.",
+   "tr": "Bir sonraki bölümde bu kart sesle mesafe ölçüyor ve yaklaştıkça daha hızlı bipliyor. Bir park sensörü.",
+   "dub": "Bir sonraki bölümde bu kart sesle mesafe ölçüyor ve yaklaştıkça daha hızlı bipliyor. Bir park sensörü.",
+   "music": "results"
+  },
+  {
+   "id": "s46",
+   "vis": "b3d:outro",
+   "text": "The code and every link are in the description. Which step took you the longest? Tell me in the comments.",
+   "tr": "Kodlar ve bütün bağlantılar açıklamada. Sizi en çok hangi adım uğraştırdı? Yorumlarda yazın.",
+   "dub": "Kodlar ve bütün bağlantılar açıklamada. Sizi en çok hangi adım uğraştırdı? Yorumlarda yazın.",
+   "music": "results"
+  }
+ ]
+}
