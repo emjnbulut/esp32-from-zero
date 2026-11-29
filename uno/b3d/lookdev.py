@@ -25,7 +25,7 @@ shots = {
     # wide 3/4 hero, 50 mm
     "wide": dict(loc=(-0.080, -0.125, 0.120), target=(0.034, 0.025, 0.004), lens=50, fstop=11.0),
     # macro on the digital header labels, 100 mm, shallow focus
-    "macro": dict(loc=(0.046, 0.022, 0.062), target=(0.046, 0.0455, 0.0029), lens=100, fstop=16.0),
+    "macro": dict(loc=(0.040, 0.004, 0.075), target=(0.042, 0.040, 0.0029), lens=100, fstop=16.0),
     # low angle on the USB / power side, 35 mm
     "usb": dict(loc=(-0.095, -0.010, 0.035), target=(0.002, 0.024, 0.006), lens=40, fstop=8.0),
 }

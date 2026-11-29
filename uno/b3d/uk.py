@@ -118,10 +118,118 @@ class UnoKit(pbl.Kit):
         self.box("floor", (2000, 2000, 1), (center[0], center[1], -2.6), floor)
         return ob
 
+    # ------------------------------------------------------------------ PCB artwork (traces, vias, pads)
+    def pcb_material(self, ppm=24, seed=11):
+        """Solder-mask material with copper traces under the mask, tinned vias and pads (procedural image)."""
+        import random
+        import numpy as np
+        W, H = int(UNO_L * ppm), int(UNO_W * ppm)
+        val = np.zeros((H, W), np.uint8)   # 0 mask, 1 trace, 2 tin ring/pad, 3 hole
+
+        def px(x, y):
+            return int(x * ppm), int(y * ppm)
+
+        def seg(a, b, w, v=1):
+            (x0, y0), (x1, y1) = px(*a), px(*b)
+            r = max(1, int(w * ppm / 2))
+            if x0 == x1:
+                ya, yb = sorted((y0, y1)); val[max(0, ya - r):yb + r, max(0, x0 - r):x0 + r] = np.maximum(val[max(0, ya - r):yb + r, max(0, x0 - r):x0 + r], v)
+            elif y0 == y1:
+                xa, xb = sorted((x0, x1)); val[max(0, y0 - r):y0 + r, max(0, xa - r):xb + r] = np.maximum(val[max(0, y0 - r):y0 + r, max(0, xa - r):xb + r], v)
+            else:  # 45 degree segment
+                n = max(abs(x1 - x0), abs(y1 - y0))
+                for i in range(n + 1):
+                    x = x0 + (x1 - x0) * i // n; y = y0 + (y1 - y0) * i // n
+                    val[max(0, y - r):y + r, max(0, x - r):x + r] = np.maximum(val[max(0, y - r):y + r, max(0, x - r):x + r], v)
+
+        def route(pts, w=0.3):
+            for a, b in zip(pts, pts[1:]):
+                seg(a, b, w)
+
+        def disc(x, y, rad, v):
+            cx, cy = px(x, y); r = int(rad * ppm)
+            yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+            m = xx * xx + yy * yy <= r * r
+            ys, xs = slice(max(0, cy - r), cy + r + 1), slice(max(0, cx - r), cx + r + 1)
+            sub = val[ys, xs]; mm = m[:sub.shape[0], :sub.shape[1]]
+            sub[mm] = np.maximum(sub[mm], v) if v != 3 else v
+
+        def via(x, y):
+            disc(x, y, 0.45, 2); disc(x, y, 0.18, 3)
+
+        rnd = random.Random(seed)
+        cx, cy = 48.5, 17.0
+        legs_top = [cx - 16.51 + i * 2.54 for i in range(14)]
+        # digital header pins -> ATmega top legs (a bus that jogs down with a 45-degree bend)
+        hdr = [X_TOP10 + i * 2.54 for i in range(4, 10)] + [X_TOP8 + i * 2.54 for i in range(8)]
+        # monotonic pin->leg mapping, and pins further right turn higher: the L-shaped routes nest, none cross
+        for i, hx in enumerate(hdr[:14]):
+            lx = legs_top[i]
+            ylane = 30.5 + i * 0.75
+            route([(hx, TOP_Y - 1.5), (hx, ylane + 1.0), (hx - 1.0 if lx < hx else hx + 1.0, ylane), (lx, ylane), (lx, cy + 5.2)], 0.28)
+        # analog header -> bottom legs
+        for i in range(6):
+            ax = X_ANA6 + i * 2.54; lx = legs_top[8 + i]
+            route([(ax, BOT_Y + 1.5), (ax, 9.0 + i * 0.6), (lx, 9.0 + i * 0.6), (lx, cy - 5.2)], 0.28)
+        # power rails (wide)
+        route([(X_POW8 + 4 * 2.54, BOT_Y + 1.5), (X_POW8 + 4 * 2.54, 6.0), (13.0, 6.0), (13.0, 12.0)], 0.9)
+        route([(X_POW8 + 5 * 2.54, BOT_Y + 1.5), (X_POW8 + 5 * 2.54, 4.6), (30.0, 4.6)], 0.9)
+        route([(2.0, 7.6), (9.0, 7.6), (9.0, 12.0), (13.0, 12.0)], 0.9)
+        # USB data -> 16U2 -> TX/RX -> ATmega
+        route([(3.0, 36.9), (17.0, 36.9), (20.0, 36.0)], 0.3); route([(3.0, 38.5), (17.5, 38.5), (20.0, 37.0)], 0.3)
+        route([(25.0, 36.0), (26.5, 34.5), (26.5, 24.0), (legs_top[0], 24.0), (legs_top[0], cy + 5.2)], 0.28)
+        route([(25.0, 37.2), (27.8, 34.4), (27.8, 25.2), (legs_top[1], 25.2), (legs_top[1], cy + 5.2)], 0.28)
+        # random short local traces + vias
+        for _ in range(28):
+            x, y = rnd.uniform(8, 64), rnd.uniform(8, 46)
+            if 30 < x < 67 and 11 < y < 23:
+                continue
+            dx = rnd.choice([-1, 1]) * rnd.uniform(2, 7); dy = rnd.choice([-1, 1]) * rnd.uniform(2, 6)
+            route([(x, y), (x + dx, y), (x + dx, y + dy)], rnd.choice([0.25, 0.3, 0.4]))
+            via(x, y); via(x + dx, y + dy)
+        for _ in range(24):
+            via(rnd.uniform(5, 65), rnd.uniform(5, 48))
+        # header pads (visible ring between the socket holes is hidden by plastic; pads where SMD parts sit)
+        rgb = np.zeros((H, W, 4), np.float32)
+        cols = {0: (0.055, 0.43, 0.64), 1: (0.11, 0.53, 0.74), 2: (0.80, 0.82, 0.84), 3: (0.02, 0.025, 0.03)}
+        for k, c in cols.items():
+            rgb[val == k] = (*c, 1.0)
+        img = bpy.data.images.new("uno_pcb_art", W, H, alpha=False)
+        img.pixels.foreach_set(rgb.ravel())
+        img.pack()
+        hgt = bpy.data.images.new("uno_pcb_height", W, H, alpha=False)
+        hmap = np.zeros((H, W, 4), np.float32); hv = (val == 1) * 0.5 + (val == 2) * 1.0
+        hmap[..., 0] = hmap[..., 1] = hmap[..., 2] = hv; hmap[..., 3] = 1
+        hgt.pixels.foreach_set(hmap.ravel()); hgt.pack()
+        hgt.colorspace_settings.name = "Non-Color"
+
+        m = bpy.data.materials.new("unopcb_art")
+        m.use_nodes = True
+        nt = m.node_tree
+        b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.38
+        b.inputs["Coat Weight"].default_value = 0.35
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1 / UNO_L, 1 / UNO_W, 1)
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img; tx.interpolation = "Cubic"
+        nt.links.new(mp.outputs["Vector"], tx.inputs["Vector"])
+        nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
+        th = nt.nodes.new("ShaderNodeTexImage"); th.image = hgt; th.interpolation = "Cubic"
+        nt.links.new(mp.outputs["Vector"], th.inputs["Vector"])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.25; bump.inputs["Distance"].default_value = 0.05
+        nt.links.new(th.outputs["Color"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        # tinned pads/vias are metallic
+        sep = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(th.outputs["Color"], sep.inputs["Color"])
+        gt = nt.nodes.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.75
+        nt.links.new(sep.outputs[0], gt.inputs[0]); nt.links.new(gt.outputs[0], b.inputs["Metallic"])
+        return m
+
     # ------------------------------------------------------------------ UNO R3
     def uno_r3(self, loc=(0, 0, 0)):
         g = self.empty("uno", loc)
-        pcb_m = self.mat("unopcb", "#0e6fa3", 0.42, coat=0.35, spec=0.6)
+        pcb_m = self.pcb_material()
         z = PCB_T
         # PCB outline: rectangle with the angled upper-right corner of the UNO
         bm = bmesh.new()
