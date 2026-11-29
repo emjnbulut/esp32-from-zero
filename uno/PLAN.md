@@ -45,6 +45,10 @@ Süre 7–10 dk. Yapı (ESP32'deki "önce sonuç" kuralının sıkılaştırılm
 | son 1 dk | **Kendine uyarla:** tek değişiklikle farklı bir şey (meydan okuma) + sonraki projenin 5 sn'lik fragmanı. |
 
 Kurallar:
+- **İlk 30 saniyede ölü an yok:** jenerik, sting, sessizlik, kanal tanıtımı, "bu X. bölüm" yok (ESP32 Ep01 ve Ep10
+  verisi: bunlar izleyicinin yarısını kaybettiriyor). Seri imzası en erken 0:30'dan sonra.
+- Paketleme öğrenme niyetiyle uyumlu: başlık/küçük resim ne vaat ediyorsa ilk 10 sn onu gösterir.
+- Her adım ayrı bölüm (chapter).
 - Her 4 sn'de görüntü değişir; hiçbir sabit kare 6 sn'yi geçmez.
 - Bir bölümde en fazla **2 yeni kavram**. Kod satırı ekranda tam görünür ama anlatılan yalnız önemli 3–6 satır
   (tam kod sonda okunur sayfalarla + sitede).
@@ -81,7 +85,8 @@ kütüphane seviyesinde sahte cihaz).
 
 | # | Proje | Yeni kavram(lar) | Parçalar |
 |---|---|---|---|
-| 1 | **Arduino'yu 12 dakikada öğren** (giriş kapısı) | kart, IDE, çıkış, giriş, analog | LED, buton, pot, buzzer |
+| 1 | **Kurulum + ilk kod (10–12 dk), "START HERE"** — ayrıntı: research/SETUP_ANALYSIS.md | IDE 2, sürücü/port, yükleme, Serial | yalnız Uno + USB kablosu |
+| 1b | Arduino'yu 12 dakikada öğren (2. giriş kapısı, kurulumu 1. bölüme bırakır) | çıkış, giriş, analog | LED, buton, pot, buzzer |
 | 2 | Park sensörü | mesafe ölçme, if/else | HC-SR04, buzzer, 3 LED |
 | 3 | Otomatik bariyer | servo açısı | SG90, HC-SR04 |
 | 4 | Radar ekranı (bilgisayarda yeşil radar) | seri port ile bilgisayara veri | SG90, HC-SR04 |
@@ -95,6 +100,21 @@ kütüphane seviyesinde sahte cihaz).
 
 Her bölüme 1 TR Short + 1 EN Short: projenin en etkileyici 30–45 sn'si (TR'de Türkçe ekran yazısı), ilgili video = bölüm.
 
+## 5b. Malzeme ve maliyet: izleyiciyle görsel iletişim (kullanıcı isteği, 29 Kasım)
+
+İzleyici her an "ne lazım, kaça, nereden" sorusunun cevabını görsün. Veri de bunu destekliyor: Türkçe set inceleme
+videoları 760–790 bin, Robonyx "Workbench Essentials When Starting Arduino" 1,5 milyon izlenmiş.
+- **Ana mesaj: tek set = bütün sezon.** 1–10. bölümler tek bir "tam/complete" Uno başlangıç setiyle yapılır; yalnız
+  finaldeki araba için şase + L298N ek alınır.
+- **Videoda (görüntü tüm dillerde ortak):** malzeme şeridinde her parçanın 3D kartı + "sette var / ek alım" etiketi +
+  yaklaşık fiyat **USD** olarak; köşede **sezon sayacı** ("bu sezon şimdiye kadar: setin içinden, ek 0 $").
+- **Açıklamada ve sitede (dile göre yerel para):** TR ₺, HI ₹, PT R$, EN $ — her dilin açıklamasında yerel fiyat
+  aralığı ve "satın almadan önce sette olup olmadığına bak" kontrol listesi. Fiyatlar tarihli ve "yaklaşık"; mağaza
+  ya da marka taklidi yok, tek bir satıcıya bağlı değil (ileride affiliate istenirse ayrı karar).
+- **Bonus video (1. bölümden sonra):** "Hangi Arduino setini almalıyım? Bütün sezona yeten tek set" — setin
+  parçalarını bölümlere eşleyen 3D açılış + kontrol listesi. TR + EN Short'u da olur.
+- Görsel sezon haritası (bölüm → proje → parçalar → maliyet): uno/season-map.html, yayında https://claude.ai/artifact/6CX8QQ7bMCsddibnn8opUU (özel).
+
 ## 6. Takvim ve risk
 
 - ESP32 kuyruğu (Ep11–17) yavaşlamaz. Uno önce **tek pilot**: Bölüm 1 + TR Short. Yayından 7 ve 28 gün sonra ESP32
@@ -104,8 +124,5 @@ Her bölüme 1 TR Short + 1 EN Short: projenin en etkileyici 30–45 sn'si (TR'd
 
 ## 7. Senin onayını bekleyen kararlar
 
-1. Seri adı (çok dilli kitle için İngilizce ana ad). Öneri: **"Arduino Made Simple"** (başlık sonu
-   "| Arduino Made Simple #N"; TR yerelleştirme "Arduino Basit"). Alternatif: "Arduino From Zero" (ESP32 ile kardeş
-   isim, ama "ayrı ve daha profesyonel" hissi zayıf).
-2. ~~Türkçe öncelikli~~ → karar verildi: EN ana anlatım + TR/HI/PT(+ES) dublaj, Shorts TR + EN.
-3. Ses: ESP32'deki klon ses mi, yoksa bu seriye ayrı bir ses tonu mu (yine senin klonun, farklı referans kayıt)?
+Karar verildi (29 Kasım): seri adı **"Arduino Made Simple"** (TR yerelleştirme "Arduino Basit"); ses ESP32 ile aynı
+klon ses; EN ana anlatım + TR/HI/PT(+ES) dublaj, Shorts TR + EN; 1. bölüm kurulumu mutlaka içerir.
