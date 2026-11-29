@@ -25,8 +25,12 @@ Bulgular:
 4. Arduino'nun kendisi yeni kartları itiyor (UNO Q, Uno R4). Kitlerde en yaygın kart hâlâ Uno R3 → seri R3
    üzerine, R4'te de aynı çalışan kodlarla (R4'e özel bir şey kullanmayacağız).
 
-**Karar önerisi: Türkçe öncelikli seri** (TR anlatım ana sürüm, EN dublaj ikinci). İngilizce aramada devlerle
-yarışmak yerine Türkçe'de "en iyi Arduino serisi" olmak gerçekçi; TR Shorts'larımız da zaten EN'yi geçiyor.
+**Hedef kitle (kullanıcı kararı, 29 Kasım): Türkiye, ABD, Hindistan, İngiltere, Brezilya — yalnız Türkiye değil.**
+Bu yüzden uzun videolar **tek video + çok dilli ses**: EN ana anlatım, TR / HI / PT (+ES) dublaj ses izleri, 12 dilde
+altyazı, her dilde yerelleştirilmiş başlık/açıklama/küçük resim (ESP32'deki düzen). Veri bunu destekliyor: İngilizce
+aramada devler var ama aynı video Türkçe/Hintçe/Portekizce aramada çok daha az rakiple yarışır (Türkçe sorguların
+medyanı İngilizcenin ~1/15'i). **Shorts yalnız TR + EN** (TR'de Türkçe ekran yazısı).
+Senaryo kuralı: anlatım her dile sığacak kadar sade cümle, kelime oyunu/deyim yok, ekranda metin az ve yerelleştirilebilir.
 
 ## 2. Format: her bölüm = bir proje, teori yalnız gerektiği kadar
 
@@ -73,7 +77,7 @@ zamanlar, kontroller (pin seviyesi, PWM oranı, sayaç, seri çıktı) geçmezse
 4×4 tuş takımı, LCD1602 I2C (PCF8574 çözümleme), MAX7219 matris, IR kumanda (NEC), RC522 (en zoru; gerekirse
 kütüphane seviyesinde sahte cihaz).
 
-## 5. Müfredat taslağı (Türkçe başlıklar; Türkiye'deki standart Uno başlangıç seti parçaları)
+## 5. Müfredat taslağı (çalışma başlıkları Türkçe; parçalar dünya genelindeki standart Uno başlangıç setlerinde var)
 
 | # | Proje | Yeni kavram(lar) | Parçalar |
 |---|---|---|---|
@@ -89,7 +93,7 @@ kütüphane seviyesinde sahte cihaz).
 | 10 | Otomatik perde | step motor | 28BYJ-48 + ULN2003, LDR |
 | 11 | Sezon finali: engelden kaçan araba | motor sürücü | araba şasesi, L298N, HC-SR04, servo |
 
-Her bölüme 1 TR Short (+1 EN): projenin en etkileyici 30–45 sn'si, Türkçe ekran yazısı, ilgili video = bölüm.
+Her bölüme 1 TR Short + 1 EN Short: projenin en etkileyici 30–45 sn'si (TR'de Türkçe ekran yazısı), ilgili video = bölüm.
 
 ## 6. Takvim ve risk
 
@@ -100,7 +104,8 @@ Her bölüme 1 TR Short (+1 EN): projenin en etkileyici 30–45 sn'si, Türkçe 
 
 ## 7. Senin onayını bekleyen kararlar
 
-1. Seri adı. Öneri: TR **"Arduino Basit"** (başlık sonu "| Arduino Basit #N"), EN "Arduino, Simple". Alternatif:
-   "Arduino From Zero" (ESP32 ile kardeş isim, ama "daha profesyonel/ayrı" hissi zayıf).
-2. Türkçe öncelikli seri (TR ana anlatım, EN dublaj) — öneri: evet.
+1. Seri adı (çok dilli kitle için İngilizce ana ad). Öneri: **"Arduino Made Simple"** (başlık sonu
+   "| Arduino Made Simple #N"; TR yerelleştirme "Arduino Basit"). Alternatif: "Arduino From Zero" (ESP32 ile kardeş
+   isim, ama "ayrı ve daha profesyonel" hissi zayıf).
+2. ~~Türkçe öncelikli~~ → karar verildi: EN ana anlatım + TR/HI/PT(+ES) dublaj, Shorts TR + EN.
 3. Ses: ESP32'deki klon ses mi, yoksa bu seriye ayrı bir ses tonu mu (yine senin klonun, farklı referans kayıt)?
