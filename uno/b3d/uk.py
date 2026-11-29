@@ -395,7 +395,7 @@ class UnoKit(pbl.Kit):
         self.board_leds[name] = leds
         return g
 
-    def usb_b_cable(self, board, out=0.0, color="#1b1d22", length=180.0, name="usbcab"):
+    def usb_b_cable(self, board, out=0.0, color="#1b1d22", length=180.0, name="usbcab", end=None):
         """USB-B plug + cable for `board` (group from uno_r3). out = mm the plug is pulled back (0 = fully in).
         Returns the plug group; animate plug.location.x (board-local mm) for the insertion."""
         mx, my, mz = -6.35, 37.7, PCB_T + 5.6          # receptacle mouth, board-local
@@ -415,7 +415,8 @@ class UnoKit(pbl.Kit):
         cu.dimensions = "3D"
         cu.bevel_depth, cu.bevel_resolution = 2.1, 6
         sp = cu.splines.new("BEZIER")
-        pts = [(-33.5, 0, 0), (-60, -4, -mz - 1.2 + 2.1), (-length, -40, -mz - 1.2 + 2.1)]
+        zf = -mz - 1.2 + 2.1                            # cable lying on the mat
+        pts = [(-33.5, 0, 0), (-60, -4, zf), (-length, -40, zf)] if end is None else               [(-33.5, 0, 0), (-55, -2, zf), (end[0] * 0.6, end[1] * 0.35, zf), (end[0], end[1], zf + 4)]
         sp.bezier_points.add(len(pts) - 1)
         for bp, co in zip(sp.bezier_points, pts):
             bp.co = co

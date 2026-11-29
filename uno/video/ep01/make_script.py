@@ -50,7 +50,7 @@ s("s06", "b3d:need_cable_xray", "One detail matters: the cable must carry data. 
   "still gets power, but your computer can't talk to it.",
   "Bir ayrıntı önemli: kablo veri taşımalı. Bazı kablolar sadece şarj eder. Kart yine elektrik alır, ama bilgisayarınız "
   "onunla konuşamaz.")
-s("s07", "b3d:need_cable_xray2", "Inside a data cable there are four wires: two for power, two for data. A "
+s("s07", "b3d:need_cable_xray", "Inside a data cable there are four wires: two for power, two for data. A "
   "charge-only cable leaves out the two data wires.",
   "Veri kablosunun içinde dört tel var: ikisi elektrik, ikisi veri için. Sadece şarj eden kabloda o iki veri teli yok.")
 s("s08", "b3d:need_pc", "Third, a computer: Windows 10 or newer, a Mac with macOS Catalina or newer, or Linux. All "
