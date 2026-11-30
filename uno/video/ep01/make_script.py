@@ -225,6 +225,37 @@ s("s46", "b3d:outro", "The code and every link are in the description. Which ste
   "the comments.",
   "Kodlar ve bütün bağlantılar açıklamada. Sizi en çok hangi adım uğraştırdı? Yorumlarda yazın.", music="results")
 
+# Turkish fit pass (30 Nov): these lines ran 12-55 % longer than the English slot in the first TR dub
+# (dub.py report); dubs are never sped up, so the Turkish (subtitle = dub) is shortened instead. (tr, dub)
+TR_FIT = {
+    "s05": ("İkincisi, bir USB kablosu. Uno, yazıcılardaki gibi kare USB-B fişi kullanıyor.",
+            "İkincisi, bir USB kablosu. Uno, yazıcılardaki gibi kare USB Be fişi kullanıyor."),
+    "s06": ("Önemli bir ayrıntı: kablo veri taşımalı. Bazıları sadece şarj eder; kart çalışır ama bilgisayar onunla "
+            "konuşamaz.", None),
+    "s08": ("Üçüncüsü bilgisayar: Windows 10 ve üstü, macOS Catalina ve üstü ya da Linux, 64 bit.",
+            "Üçüncüsü bilgisayar: Windows 10 ve üstü, macOS Catalina ve üstü ya da Linux, altmış dört bit."),
+    "s11": ("Windows'ta dosyayı açın ve kurulumu izleyin.", None),
+    "s14": ("Şimdi kartı takın. ON yazan yeşil ışık yanıyor: kart elektrik alıyor.", None),
+    "s16": ("Klonlar biraz farklı. Her Uno'da USB için küçük bir tercüman çip var. Orijinalde Arduino ekibinin çipi, "
+            "çoğu klonda ise daha ucuz CH340 var.",
+            "Klonlar biraz farklı. Her Uno'da USB için küçük bir tercüman çip var. Orijinalde Arduino ekibinin çipi, "
+            "çoğu klonda ise daha ucuz Ce Ha üç yüz kırk var."),
+    "s18": ("Hangi port sizin? Kartı çıkarın, hangisi kaybolursa odur. Geri takın.", None),
+    "s22": ("İlk programın zamanı. IDE'de File, Examples, Basics, Blink'i açın. Arduino programa sketch der.",
+            "İlk programın zamanı. İ Di İ'de File, Examples, Basics, Blink'i açın. Arduino programa sketch der."),
+    "s24": ("setup'ta pinMode, on üç numaralı pini çıkış yapar; kart oradan elektrik verebilir. Bu pin, kartta L yazan "
+            "küçük LED'e bağlı.", None),
+    "s27": ("Önce onay işareti: Verify, kodu kontrol edip kart için çevirir. Sonra ok: Upload, yükler.", None),
+    "s29": ("İşte! Bir saniye yanık, bir saniye sönük. Yükleme bitti: bir çipi programladınız.", None),
+    "s30": ("Şimdi sadece sayıları değiştirelim. Yüz yanık, yüz elli sönük, yüz yanık, altı yüz elli dinlenme.", None),
+    "s43": ("Dört, Linux'ta izin hatası: kullanıcınızı dialout grubuna ekleyin, çıkıp yeniden girin.", None),
+    "s45": ("Sonraki bölümde bu kart sesle mesafe ölçüp yaklaştıkça hızlı bipliyor: bir park sensörü.", None),
+}
+for _d in S:
+    if _d["id"] in TR_FIT:
+        _tr, _dub = TR_FIT[_d["id"]]
+        _d["tr"], _d["dub"] = _tr, _dub or _tr
+
 script = {"episode": "uno01", "series": "Arduino Made Simple", "mc_prefix": "uno01",
           "title": "Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code | Arduino Made Simple #1",
           "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "bumpers": False, "scene_gap": 0.6, "dub_stretch": False,

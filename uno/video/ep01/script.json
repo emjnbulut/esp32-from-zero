@@ -50,15 +50,15 @@
    "id": "s05",
    "vis": "b3d:need_cable",
    "text": "Second, a USB cable. The Uno uses the square USB-B plug, the same one many printers use.",
-   "tr": "İkincisi, bir USB kablosu. Uno kare biçimli USB-B fişini kullanıyor, birçok yazıcıdaki fişin aynısı.",
-   "dub": "İkincisi, bir USB kablosu. Uno kare biçimli USB Be fişini kullanıyor, birçok yazıcıdaki fişin aynısı."
+   "tr": "İkincisi, bir USB kablosu. Uno, yazıcılardaki gibi kare USB-B fişi kullanıyor.",
+   "dub": "İkincisi, bir USB kablosu. Uno, yazıcılardaki gibi kare USB Be fişi kullanıyor."
   },
   {
    "id": "s06",
    "vis": "b3d:need_cable_xray",
    "text": "One detail matters: the cable must carry data. Some cables only charge. The board still gets power, but your computer can't talk to it.",
-   "tr": "Bir ayrıntı önemli: kablo veri taşımalı. Bazı kablolar sadece şarj eder. Kart yine elektrik alır, ama bilgisayarınız onunla konuşamaz.",
-   "dub": "Bir ayrıntı önemli: kablo veri taşımalı. Bazı kablolar sadece şarj eder. Kart yine elektrik alır, ama bilgisayarınız onunla konuşamaz."
+   "tr": "Önemli bir ayrıntı: kablo veri taşımalı. Bazıları sadece şarj eder; kart çalışır ama bilgisayar onunla konuşamaz.",
+   "dub": "Önemli bir ayrıntı: kablo veri taşımalı. Bazıları sadece şarj eder; kart çalışır ama bilgisayar onunla konuşamaz."
   },
   {
    "id": "s07",
@@ -71,8 +71,8 @@
    "id": "s08",
    "vis": "b3d:need_pc",
    "text": "Third, a computer: Windows 10 or newer, a Mac with macOS Catalina or newer, or Linux. All sixty-four bit.",
-   "tr": "Üçüncüsü, bir bilgisayar: Windows 10 ya da daha yenisi, macOS Catalina ya da daha yenisi olan bir Mac, veya Linux. Hepsi altmış dört bit.",
-   "dub": "Üçüncüsü, bir bilgisayar: Windows 10 ya da daha yenisi, macOS Catalina ya da daha yenisi olan bir Mac, veya Linux. Hepsi altmış dört bit."
+   "tr": "Üçüncüsü bilgisayar: Windows 10 ve üstü, macOS Catalina ve üstü ya da Linux, 64 bit.",
+   "dub": "Üçüncüsü bilgisayar: Windows 10 ve üstü, macOS Catalina ve üstü ya da Linux, altmış dört bit."
   },
   {
    "id": "s09",
@@ -93,8 +93,8 @@
    "id": "s11",
    "vis": "ide:install_win",
    "text": "On Windows, run the file and follow the installer. It can take a few minutes.",
-   "tr": "Windows'ta dosyayı çalıştırın ve kurulum adımlarını izleyin. Birkaç dakika sürebilir.",
-   "dub": "Windows'ta dosyayı çalıştırın ve kurulum adımlarını izleyin. Birkaç dakika sürebilir."
+   "tr": "Windows'ta dosyayı açın ve kurulumu izleyin.",
+   "dub": "Windows'ta dosyayı açın ve kurulumu izleyin."
   },
   {
    "id": "s12",
@@ -114,8 +114,8 @@
    "id": "s14",
    "vis": "b3d:plug_in",
    "text": "Now plug the board in. A green light turns on, marked ON. That's the power light: the board is getting power.",
-   "tr": "Şimdi kartı takın. Üstünde ON yazan yeşil bir ışık yanıyor. Bu güç ışığı: kart elektrik alıyor.",
-   "dub": "Şimdi kartı takın. Üstünde ON yazan yeşil bir ışık yanıyor. Bu güç ışığı: kart elektrik alıyor.",
+   "tr": "Şimdi kartı takın. ON yazan yeşil ışık yanıyor: kart elektrik alıyor.",
+   "dub": "Şimdi kartı takın. ON yazan yeşil ışık yanıyor: kart elektrik alıyor.",
    "chapter": "Plug in the board"
   },
   {
@@ -130,8 +130,8 @@
    "vis": "b3d:clone_vs_orig",
    "text": "Clones are a little different. To talk over USB, every Uno has a small translator chip. The original uses one programmed by the Arduino team. Most clones use a cheaper chip called C H three forty.",
    "sub": "Clones are a little different. To talk over USB, every Uno has a small translator chip. The original uses one programmed by the Arduino team. Most clones use a cheaper chip called CH340.",
-   "tr": "Klonlar biraz farklı. USB üzerinden konuşmak için her Uno'da küçük bir tercüman çip var. Orijinalinde Arduino ekibinin programladığı bir çip var. Çoğu klonda ise CH340 adlı daha ucuz bir çip kullanılıyor.",
-   "dub": "Klonlar biraz farklı. USB üzerinden konuşmak için her Uno'da küçük bir tercüman çip var. Orijinalinde Arduino ekibinin programladığı bir çip var. Çoğu klonda ise Ce Ha üç yüz kırk adlı daha ucuz bir çip kullanılıyor."
+   "tr": "Klonlar biraz farklı. Her Uno'da USB için küçük bir tercüman çip var. Orijinalde Arduino ekibinin çipi, çoğu klonda ise daha ucuz CH340 var.",
+   "dub": "Klonlar biraz farklı. Her Uno'da USB için küçük bir tercüman çip var. Orijinalde Arduino ekibinin çipi, çoğu klonda ise daha ucuz Ce Ha üç yüz kırk var."
   },
   {
    "id": "s17",
@@ -144,8 +144,8 @@
    "id": "s18",
    "vis": "ide:find_port",
    "text": "Not sure which port is yours? Unplug the board and watch which one disappears. Plug it back in. That's the one.",
-   "tr": "Hangi portun sizinki olduğundan emin değil misiniz? Kartı çıkarın, listeden hangisinin kaybolduğuna bakın. Geri takın. İşte o.",
-   "dub": "Hangi portun sizinki olduğundan emin değil misiniz? Kartı çıkarın, listeden hangisinin kaybolduğuna bakın. Geri takın. İşte o."
+   "tr": "Hangi port sizin? Kartı çıkarın, hangisi kaybolursa odur. Geri takın.",
+   "dub": "Hangi port sizin? Kartı çıkarın, hangisi kaybolursa odur. Geri takın."
   },
   {
    "id": "s19",
@@ -175,8 +175,8 @@
    "id": "s22",
    "vis": "ide:open_blink",
    "text": "Time for your first program. In the IDE, open File, Examples, Basics, Blink. Arduino calls a program a sketch.",
-   "tr": "İlk programınızın zamanı geldi. IDE'de File, Examples, Basics, Blink'i açın. Arduino bir programa sketch, yani taslak diyor.",
-   "dub": "İlk programınızın zamanı geldi. İ Di İ'de File, Examples, Basics, Blink'i açın. Arduino bir programa sketch, yani taslak diyor.",
+   "tr": "İlk programın zamanı. IDE'de File, Examples, Basics, Blink'i açın. Arduino programa sketch der.",
+   "dub": "İlk programın zamanı. İ Di İ'de File, Examples, Basics, Blink'i açın. Arduino programa sketch der.",
    "chapter": "Your first program"
   },
   {
@@ -190,8 +190,8 @@
    "id": "s24",
    "vis": "ide:blink_setup",
    "text": "Inside setup, pinMode makes pin thirteen an output, so the board can send power out of it. Pin thirteen is connected to a small LED on the board, marked L.",
-   "tr": "setup'ın içinde pinMode, on üç numaralı pini çıkış yapar; böylece kart o pinden elektrik verebilir. On üç numaralı pin, kartın üstünde L yazan küçük bir LED'e bağlı.",
-   "dub": "setup'ın içinde pinMode, on üç numaralı pini çıkış yapar; böylece kart o pinden elektrik verebilir. On üç numaralı pin, kartın üstünde L yazan küçük bir LED'e bağlı."
+   "tr": "setup'ta pinMode, on üç numaralı pini çıkış yapar; kart oradan elektrik verebilir. Bu pin, kartta L yazan küçük LED'e bağlı.",
+   "dub": "setup'ta pinMode, on üç numaralı pini çıkış yapar; kart oradan elektrik verebilir. Bu pin, kartta L yazan küçük LED'e bağlı."
   },
   {
    "id": "s25",
@@ -212,8 +212,8 @@
    "id": "s27",
    "vis": "ide:verify_upload",
    "text": "Click the check mark first. That's Verify: it checks your code and translates it for the board. Then click the arrow: Upload.",
-   "tr": "Önce onay işaretine tıklayın. Bu Verify, yani doğrula: kodunuzu kontrol eder ve kart için çevirir. Sonra oka tıklayın: Upload, yani yükle.",
-   "dub": "Önce onay işaretine tıklayın. Bu Verify, yani doğrula: kodunuzu kontrol eder ve kart için çevirir. Sonra oka tıklayın: Upload, yani yükle."
+   "tr": "Önce onay işareti: Verify, kodu kontrol edip kart için çevirir. Sonra ok: Upload, yükler.",
+   "dub": "Önce onay işareti: Verify, kodu kontrol edip kart için çevirir. Sonra ok: Upload, yükler."
   },
   {
    "id": "s28",
@@ -227,15 +227,15 @@
    "id": "s29",
    "vis": "b3d:blink_result",
    "text": "And there it is. On for a second, off for a second. A small message in the corner says the upload is done. You just programmed a chip.",
-   "tr": "İşte oldu. Bir saniye yanık, bir saniye sönük. Köşedeki küçük mesaj yüklemenin bittiğini söylüyor. Az önce bir çipi programladınız.",
-   "dub": "İşte oldu. Bir saniye yanık, bir saniye sönük. Köşedeki küçük mesaj yüklemenin bittiğini söylüyor. Az önce bir çipi programladınız."
+   "tr": "İşte! Bir saniye yanık, bir saniye sönük. Yükleme bitti: bir çipi programladınız.",
+   "dub": "İşte! Bir saniye yanık, bir saniye sönük. Yükleme bitti: bir çipi programladınız."
   },
   {
    "id": "s30",
    "vis": "ide:heartbeat_code",
    "text": "Now let's make it yours, by changing only numbers. On for one hundred milliseconds, off for one fifty, on again for one hundred, then rest for six fifty.",
-   "tr": "Şimdi sadece sayıları değiştirerek onu size özel yapalım. Yüz milisaniye yanık, yüz elli sönük, yine yüz yanık, sonra altı yüz elli dinlenme.",
-   "dub": "Şimdi sadece sayıları değiştirerek onu size özel yapalım. Yüz milisaniye yanık, yüz elli sönük, yine yüz yanık, sonra altı yüz elli dinlenme.",
+   "tr": "Şimdi sadece sayıları değiştirelim. Yüz yanık, yüz elli sönük, yüz yanık, altı yüz elli dinlenme.",
+   "dub": "Şimdi sadece sayıları değiştirelim. Yüz yanık, yüz elli sönük, yüz yanık, altı yüz elli dinlenme.",
    "chapter": "Make it yours"
   },
   {
@@ -330,8 +330,8 @@
    "id": "s43",
    "vis": "mc:trouble_linux",
    "text": "Four, on Linux: permission denied. Add your user to the dialout group, then log out and back in.",
-   "tr": "Dört, Linux'ta: permission denied, yani izin reddedildi. Kullanıcınızı dialout grubuna ekleyin, sonra çıkış yapıp tekrar girin.",
-   "dub": "Dört, Linux'ta: permission denied, yani izin reddedildi. Kullanıcınızı dialout grubuna ekleyin, sonra çıkış yapıp tekrar girin."
+   "tr": "Dört, Linux'ta izin hatası: kullanıcınızı dialout grubuna ekleyin, çıkıp yeniden girin.",
+   "dub": "Dört, Linux'ta izin hatası: kullanıcınızı dialout grubuna ekleyin, çıkıp yeniden girin."
   },
   {
    "id": "s44",
@@ -345,8 +345,8 @@
    "id": "s45",
    "vis": "b3d:next_teaser",
    "text": "Next time, this board measures distance with sound, and beeps faster as you get closer. A parking sensor.",
-   "tr": "Bir sonraki bölümde bu kart sesle mesafe ölçüyor ve yaklaştıkça daha hızlı bipliyor. Bir park sensörü.",
-   "dub": "Bir sonraki bölümde bu kart sesle mesafe ölçüyor ve yaklaştıkça daha hızlı bipliyor. Bir park sensörü.",
+   "tr": "Sonraki bölümde bu kart sesle mesafe ölçüp yaklaştıkça hızlı bipliyor: bir park sensörü.",
+   "dub": "Sonraki bölümde bu kart sesle mesafe ölçüp yaklaştıkça hızlı bipliyor: bir park sensörü.",
    "music": "results"
   },
   {
