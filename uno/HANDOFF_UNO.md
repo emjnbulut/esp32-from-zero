@@ -77,3 +77,16 @@ MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
 - ~11:45: MUSIC DECIDED (Emin: 'A or C, pick the best' -> Claude picked A): Uno track = Intergalactic (Alex Jones / Xander Jones, YouTube Audio Library, no attribution) at uno/video/assets/music/01_Intergalactic.mp3 (gitignored; source copy in music_candidates). Ep1 EN + 4 dubs being rebuilt with it (log build/music_rebuild.log). Ep2: EN narration done (31 lines, retakes; s09 'V C C' heard by Whisper as 'In BC, C' -> Emin should listen), schedule 298.2 s, full 3D render running (Blender pid 16008, BelowNormal).
 - ~12:00: Ep1 rebuilt with Intergalactic (EN final + TR/HI/PT/ES dubs); TASLAK/uno01_taslak_v2.mp4 + v2_720p sent. Music only cold open + outro (gap rms 0.0077 in cold open, 0.0 mid). Ep2 render still running.
 - ~16:30: Ep1 DRAFT v3 (TASLAK/uno01_taslak_v3*.mp4, sent): hook rework, codeCam zoom in 6 code scenes, 3% push-in on all 2D clips, x-ray camera travel, overlay RGBA/RGB freeze bug fixed (video/b3d/overlay.py). tools_pacing v2->v3: still>=3s 166s->48s, longest 9.2->4.8s, hook motion 4.35->7.57, cuts/30s 6->9, 1 cut per 15.5->12.7s, 140 wpm talking. Remaining: 3-5 s holds in setup dialog scenes (s15-s25), s08 slow line, ES/PT dub overflow lines, thumbnails review, Emin's script OK. Ep2: narration + schedule + all 14 3D shots rendered (not assembled yet; MC scenes for Ep2 not drawn yet).
+
+### Stop point 30 Nov ~16:50 (Emin closed the session) — resume here
+Done today (all pushed): Ep1 draft v3 (TASLAK/uno01_taslak_v3*.mp4, sent), music = Intergalactic, libs installed,
+sim keypad/LCD real-library tests, music.py per-segment windows + per-series track, overlay RGBA/RGB freeze fix,
+uno/tools_pacing.py, Ep2 narration + schedule + all 14 3D shots rendered, Ep11 cookie Shorts scheduled
+(TR GYVjz68w2eM 1 Dec 17:00, EN ZzlJjV1rbu0 2 Dec 22:00), Ep12 metadata has the real Ep11 link.
+NOT DONE yet:
+1. YouTube (after Ep11 g_RVr4su9hI is public): Related video = Ep11 on GYVjz68w2eM + ZzlJjV1rbu0;
+   Ep10 end screen video element -> Ep11. (Studio freezes while ffmpeg/python jobs run: suspend them first.)
+2. Ep1 v3.1: board_known/board_unknown re-rendered with zoom + ES s03 retake are NOT in the video yet ->
+   `assemble.py uno/video/ep01`, `build.py uno/video/ep01 compose`, `dub.py uno/video/ep01 tr|hi|pt|es`, tools_pacing.
+3. Waiting for Emin: Ep1 script OK (listen to v3), Ep12 date (proposed Fri 4 Dec 17:00), Ep6 level shifter.
+4. Ep2: MC/IDE scenes not drawn, not assembled; s09 'V C C' line needs a listen.
