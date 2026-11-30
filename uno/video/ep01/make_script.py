@@ -225,7 +225,7 @@ s("s46", "b3d:outro", "The code and every link are in the description. Which ste
   "the comments.",
   "Kodlar ve bütün bağlantılar açıklamada. Sizi en çok hangi adım uğraştırdı? Yorumlarda yazın.", music="results")
 
-script = {"episode": "uno01", "series": "Arduino Made Simple",
+script = {"episode": "uno01", "series": "Arduino Made Simple", "mc_prefix": "uno01",
           "title": "Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code | Arduino Made Simple #1",
           "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "scene_gap": 0.6, "dub_stretch": False,
           "segments": S}

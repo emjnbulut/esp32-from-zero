@@ -46,10 +46,13 @@ def source(ep: Path, r):
         d = ep / "b3d" / "build" / "shots" / name
         frames = sorted(d.glob("f_*.png")) if d.exists() else []
         return ("frames", d, len(frames)) if frames else None
-    if kind == "mc":
+    if kind in ("mc", "ide"):  # "ide:" = Motion Canvas re-drawn Arduino IDE screens (Arduino Made Simple)
         out = ROOT / "video" / "mc" / "output"
-        # Ep11+ scenes carry an episode prefix (ep11_code_read.mp4); Ep10's do not (code_read.mp4)
-        f = next((x for x in (out / f"{ep.name}_{name}.mp4", out / f"{name}.mp4") if x.exists()), None)
+        # Ep11+ scenes carry an episode prefix (ep11_code_read.mp4); Ep10's do not (code_read.mp4);
+        # a script can name its own prefix with "mc_prefix" (uno/video/ep01 -> "uno01")
+        pre = json.loads((ep / "script.json").read_text(encoding="utf-8")).get("mc_prefix")
+        cands = ([out / f"{pre}_{name}.mp4"] if pre else []) + [out / f"{ep.name}_{name}.mp4", out / f"{name}.mp4"]
+        f = next((x for x in cands if x.exists()), None)
         return ("mp4", f, 0) if f else None
     return None
 

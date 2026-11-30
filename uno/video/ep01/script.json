@@ -1,6 +1,7 @@
 {
  "episode": "uno01",
  "series": "Arduino Made Simple",
+ "mc_prefix": "uno01",
  "title": "Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code | Arduino Made Simple #1",
  "version": 1,
  "draft": true,
