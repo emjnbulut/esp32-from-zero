@@ -99,7 +99,7 @@ s("s17", "mc:zones2", "Between fifty and twenty: yellow, and beeps that speed up
 s("s18", "ide:map_code", "One line turns distance into rhythm. map takes fifty centimeters to a beep every six "
   "hundred milliseconds, and twenty centimeters to one every hundred and fifty.",
   "Mesafeyi ritme tek satır çeviriyor. map, elli santimetreyi altı yüz milisaniyede bir bipe, yirmi santimetreyi yüz elli "
-  "milisaniyede bir bipe dönüştürür.")
+  "milisaniyede bir bipe dönüştürür.", pad=0.9)
 s("s19", "ide:tone_code", "The beep itself is tone: it sends a sound wave of one thousand hertz to the buzzer, until "
   "noTone stops it.",
   "Bipin kendisi tone: buzzer'a bin hertzlik bir ses dalgası gönderir, ta ki noTone onu durdurana kadar.",

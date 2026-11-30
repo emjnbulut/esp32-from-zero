@@ -146,7 +146,8 @@
    "vis": "ide:map_code",
    "text": "One line turns distance into rhythm. map takes fifty centimeters to a beep every six hundred milliseconds, and twenty centimeters to one every hundred and fifty.",
    "tr": "Mesafeyi ritme tek satır çeviriyor. map, elli santimetreyi altı yüz milisaniyede bir bipe, yirmi santimetreyi yüz elli milisaniyede bir bipe dönüştürür.",
-   "dub": "Mesafeyi ritme tek satır çeviriyor. map, elli santimetreyi altı yüz milisaniyede bir bipe, yirmi santimetreyi yüz elli milisaniyede bir bipe dönüştürür."
+   "dub": "Mesafeyi ritme tek satır çeviriyor. map, elli santimetreyi altı yüz milisaniyede bir bipe, yirmi santimetreyi yüz elli milisaniyede bir bipe dönüştürür.",
+   "pad": 0.9
   },
   {
    "id": "s19",
