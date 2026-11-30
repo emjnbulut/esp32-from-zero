@@ -295,6 +295,13 @@ def compose(ep: Path):
     norm = "fps=30,scale=1920:1080:out_range=tv,setsar=1,format=yuv420p"
     filters += [f"{last}{norm}[body]", f"[2:v]{norm}[in]", f"[3:v]{norm}[out]"]
     tc = bumpers.cut(ep)
+    if tc is None:  # no bumpers ("bumpers": false): the episode picture alone + its audio
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(b / "video.mp4"), "-i", str(full), "-map", "0:v", "-map", "1:a",
+                        "-vf", norm, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
+                       check=True)
+        print("final (no bumpers):", out)
+        return
     if not clips:
         # v2 episodes (no overlay clips): encode the parts one by one and join them without re-encoding.
         # One filter graph with split/concat (or a second input) queued minutes of 1080p frames in memory:

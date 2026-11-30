@@ -151,7 +151,7 @@ s("s31", "b3d:outro", "The code, the wiring and every link are in the descriptio
 
 script = {"episode": "uno02", "series": "Arduino Made Simple", "mc_prefix": "uno02",
           "title": "I Built a Car Parking Sensor with Arduino (HC-SR04) | Arduino Made Simple #2",
-          "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "scene_gap": 0.6, "dub_stretch": False,
+          "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "bumpers": False, "scene_gap": 0.6, "dub_stretch": False,
           "segments": S}
 here = Path(__file__).parent
 (here / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")

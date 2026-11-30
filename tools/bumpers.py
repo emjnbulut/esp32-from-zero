@@ -87,9 +87,18 @@ def body_seconds(ep: Path) -> float:
                                           str(ep / "build" / "video.mp4")]).strip())
 
 
-def cut(ep: Path) -> float:
-    """Episode time where the sting plays: 0 (before everything) unless script.json has "sting_after"."""
+def enabled(ep: Path) -> bool:
+    """False when script.json has "bumpers": false (Arduino Made Simple: no ESP32 logo sting, its own 3D outro)."""
     import json
+    return json.loads((ep / "script.json").read_text(encoding="utf-8")).get("bumpers", True) is not False
+
+
+def cut(ep: Path) -> float:
+    """Episode time where the sting plays: 0 (before everything) unless script.json has "sting_after".
+    None when the episode has no bumpers at all (then shift() leaves every time unchanged)."""
+    import json
+    if not enabled(ep):
+        return None
     sid = json.loads((ep / "script.json").read_text(encoding="utf-8")).get("sting_after")
     if not sid:
         return 0.0
@@ -99,7 +108,9 @@ def cut(ep: Path) -> float:
 
 
 def shift(t: float, c: float) -> float:
-    """Episode time -> time in the final video (with the sting inserted at c)."""
+    """Episode time -> time in the final video (with the sting inserted at c; c None = no bumpers)."""
+    if c is None:
+        return t
     return t + INTRO if t >= c else t
 
 
@@ -109,6 +120,8 @@ def wrap(buf: np.ndarray, sr: int, decode, ep: Path) -> np.ndarray:
     n = int(round(body_seconds(ep) * sr))
     body = np.zeros(n, np.float32)
     body[: min(n, len(buf))] = buf[:n]
+    if not enabled(ep):
+        return body
     k = int(round(cut(ep) * sr))
     return np.concatenate([body[:k], intro_audio(sr), body[k:], outro_audio(sr, decode)])
 
