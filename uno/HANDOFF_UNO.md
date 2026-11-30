@@ -50,3 +50,10 @@ MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
 - Ep2 script draft v1: uno/video/ep02/make_script.py (31 segments, ~5 min, lesson_lint 0). Not reviewed.
 - Thumbnails re-drawn in Chromium (Hindi shaped correctly now), variant B text kept clear of the chip.
 - Sonnet MC subagent resumed to finish the uno01_* IDE scenes.
+- ~07:00: retake pass done (14 lines retaken; s30 lowest match 0.77 = number-heavy line, please listen), schedule
+  496.1 s (8:16). Full 3D render of the 14 shots running (~4,900 frames, ~1.5-2 h, log uno/video/ep01/build/b3d_render.log).
+  assemble.py now understands `ide:` scenes + script `mc_prefix` (uno01_*): `assemble.py uno/video/ep01 --check`.
+- Merged (verified): sim lcd_i2c + keypad4x4 (Gemini A), SOURCES_EP3 + SOURCES_EP4 (Gemini B).
+  **Needs Emin's OK later:** LiquidCrystal_I2C and Keypad libraries are not installed (needed for Ep5, small downloads).
+- Ep2: HC-SR04 detailed model, circuit layout test (uno/video/ep02/b3d/layout_test.py, wiring = sketch pins), shot list.
+- Running: Gemini A = Ep3 barrier sketches; Gemini B = SOURCES_EP5/EP6.
