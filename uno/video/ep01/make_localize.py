@@ -24,6 +24,21 @@ assert CHAPTERS_EN == [
 
 TAG = " | Arduino Made Simple #1"
 
+
+def chapter_times():
+    """chapter start times from build/schedule.json (no bumpers in this series, so episode time = video time);
+    first chapter 0:00 (cold open). Falls back to 0:00 placeholders before the narration exists."""
+    sp = ROOT / "build" / "schedule.json"
+    if not sp.exists():
+        return None
+    sch = json.loads(sp.read_text(encoding="utf-8"))["segments"]
+    times = [0.0] + [sch[s["id"]]["start"] for s in SCRIPT["segments"] if "chapter" in s]
+    out = []
+    for t in times:
+        t = int(t)                      # floor: YouTube jumps to the chapter start, never after the first word
+        out.append(f"{t // 60}:{t % 60:02d}")
+    return out
+
 TITLES = {
     "en": "Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code",
     "tr": "10 Dakikada Arduino Uno Kurulumu: IDE 2, Sürücü, İlk Kod",
@@ -222,7 +237,12 @@ if __name__ == "__main__":
         names = CHAPTER_NAMES[lang]
         assert len(names) == len(CHAPTERS_EN), (lang, len(names))
         assert len(title) <= 100, (lang, len(title), title)
-        chapters_block = CHAPTER_HEADER[lang] + "\n" + "\n".join(f"0:00 {n}" for n in names)
+        times = chapter_times()
+        if times:   # real times: drop the "(DRAFT - times to be filled ...)" part of the localized header
+            header = CHAPTER_HEADER[lang].split("(")[0].split("（")[0].rstrip() + ":"
+        else:
+            times, header = ["0:00"] * len(names), CHAPTER_HEADER[lang]
+        chapters_block = header + "\n" + "\n".join(f"{t} {n}" for t, n in zip(times, names))
         desc = f"{HOOKS[lang]}\n\n{LINKS[lang]}\n\n{chapters_block}\n\n{CREDIT}\n\n{HASHTAGS}"
         loc[lang] = {"draft": True, "title": title, "description": desc}
 

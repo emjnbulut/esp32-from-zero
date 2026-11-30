@@ -16,16 +16,16 @@ CH340 driver (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html
 Linux port fix: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux
 Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup
 
-Chapters (DRAFT - times to be filled after the edit):
+Chapters:
 0:00 The result
-0:00 What you need
-0:00 Install the Arduino IDE
-0:00 Plug in the board
-0:00 Your first program
-0:00 Make it yours
-0:00 The board talks back
-0:00 When the upload fails
-0:00 What's next
+0:19 What you need
+1:10 Install the Arduino IDE
+2:00 Plug in the board
+3:38 Your first program
+5:20 Make it yours
+6:08 The board talks back
+6:47 When the upload fails
+7:45 What's next
 
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
 
@@ -43,16 +43,16 @@ CH340 sürücüsü (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html
 Linux port çözümü: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux
 Kodlar: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup
 
-Bölümler (TASLAK - süreler kurgudan sonra eklenecek):
+Bölümler:
 0:00 Sonuç
-0:00 Neler gerekli
-0:00 Arduino IDE kurulumu
-0:00 Kartı bağlama
-0:00 İlk programın
-0:00 Kendine uyarla
-0:00 Kart cevap veriyor
-0:00 Yükleme başarısız olursa
-0:00 Sırada ne var
+0:19 Neler gerekli
+1:10 Arduino IDE kurulumu
+2:00 Kartı bağlama
+3:38 İlk programın
+5:20 Kendine uyarla
+6:08 Kart cevap veriyor
+6:47 Yükleme başarısız olursa
+7:45 Sırada ne var
 
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
 
