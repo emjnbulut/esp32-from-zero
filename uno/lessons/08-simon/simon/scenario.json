@@ -1,0 +1,48 @@
+{ "ms": 11000,
+  "inputs": [
+    { "t": 0, "analog": "A0", "volts": 1.0 },
+    { "t": 0, "pin": "D8", "value": 1 },
+    { "t": 0, "pin": "D9", "value": 1 },
+    { "t": 0, "pin": "D10", "value": 1 },
+    { "t": 0, "pin": "D11", "value": 1 },
+
+    { "t": 650, "pin": "D8", "value": 0 },
+    { "t": 770, "pin": "D8", "value": 1 },
+
+    { "t": 2400, "pin": "D8", "value": 0 },
+    { "t": 2520, "pin": "D8", "value": 1 },
+    { "t": 2700, "pin": "D10", "value": 0 },
+    { "t": 2820, "pin": "D10", "value": 1 },
+
+    { "t": 5000, "pin": "D8", "value": 0 },
+    { "t": 5120, "pin": "D8", "value": 1 },
+    { "t": 5300, "pin": "D10", "value": 0 },
+    { "t": 5420, "pin": "D10", "value": 1 },
+    { "t": 5600, "pin": "D10", "value": 0 },
+    { "t": 5720, "pin": "D10", "value": 1 },
+
+    { "t": 8500, "pin": "D11", "value": 0 },
+    { "t": 8620, "pin": "D11", "value": 1 }
+  ],
+  "checks": [
+    { "serialIncludes": "Round 1: Red" },
+    { "serialIncludes": "Round 2: Green" },
+    { "serialIncludes": "Round 3: Green" },
+    { "serialIncludes": "Round 4: Yellow" },
+    { "serialIncludes": "Score: 3" },
+
+    { "at": 200, "pin": "D2", "is": 1 },
+    { "from": 20, "to": 380, "pin": "D12", "freqHz": 440, "tol": 5 },
+    { "at": 720, "pin": "D2", "is": 1 },
+    { "from": 680, "to": 765, "pin": "D12", "freqHz": 440, "tol": 5 },
+    { "from": 1760, "to": 2130, "pin": "D12", "freqHz": 330, "tol": 5 },
+    { "from": 7810, "to": 8180, "pin": "D12", "freqHz": 554, "tol": 5 },
+    { "from": 8530, "to": 8615, "pin": "D12", "freqHz": 659, "tol": 5 },
+
+    { "from": 8660, "to": 9030, "pin": "D12", "freqHz": 150, "tol": 5 },
+    { "from": 9000, "to": 9900, "pin": "D2", "pulseCount": 3, "tol": 0 },
+    { "from": 9000, "to": 9900, "pin": "D3", "pulseCount": 3, "tol": 0 },
+    { "from": 9000, "to": 9900, "pin": "D4", "pulseCount": 3, "tol": 0 },
+    { "from": 9000, "to": 9900, "pin": "D5", "pulseCount": 3, "tol": 0 },
+    { "at": 10600, "pin": "D2", "is": 1 }
+  ] }
