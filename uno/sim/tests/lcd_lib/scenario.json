@@ -1,0 +1,13 @@
+{ "ms": 2600,
+  "_note": "LiquidCrystal_I2C 1.1.2 init() waits ~1050 ms (delay(50) + delay(1000)) before the first character appears",
+  "devices": [
+    { "type": "lcd_i2c", "addr": "0x27" }
+  ],
+  "checks": [
+    { "lcdAt": 1300, "line": 0, "text": "SAFE LOCKED" },
+    { "lcdAt": 1300, "line": 1, "text": "CODE: ****" },
+    { "lcdAt": 2400, "line": 0, "text": "OPEN" },
+    { "lcdAt": 2400, "line": 1, "text": "DOOR UNLOCKED" },
+    { "lcdIncludes": "SAFE LOCKED" },
+    { "lcdIncludes": "OPEN" }
+  ] }

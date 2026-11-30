@@ -235,19 +235,32 @@ function attachKeypad4x4(dev) {
   const cols = dev.cols ?? ['D5', 'D4', 'D3', 'D2'];
   if (rows.length !== 4 || cols.length !== 4) throw new Error('keypad4x4 requires 4 rows and 4 cols');
   const rowPins = rows.map(pinRef), colPins = cols.map(pinRef);
-  cols.forEach((c) => extPins.add(c));
+  // A real keypad is a passive switch matrix: either side may be driven LOW while the other side
+  // is read with pull-ups (the minimal scan drives rows; the Keypad library drives columns).
+  [...rows, ...cols].forEach((n) => extPins.add(n));
   const held = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+  const isLow = ([p, b]) => ports[p].pinState(b) === PinState.Low;
+  const isInput = ([p, b]) => { const s = ports[p].pinState(b); return s === PinState.Input || s === PinState.InputPullUp; };
 
   const update = () => {
-    for (let c = 0; c < 4; c++) {
-      const [cp, cb] = colPins[c];
-      let pulledLow = false;
-      for (let r = 0; r < 4; r++) {
-        if (held[r][c] > 0 && ports[rowPins[r][0]].pinState(rowPins[r][1]) === PinState.Low) { pulledLow = true; break; }
+    const sides = [
+      { names: rows, pins: rowPins, other: colPins, key: (i, j) => held[i][j] },
+      { names: cols, pins: colPins, other: rowPins, key: (i, j) => held[j][i] },
+    ];
+    for (const { names, pins, other, key } of sides) {
+      for (let i = 0; i < 4; i++) {
+        const pin = pins[i];
+        let val;
+        if (isInput(pin)) {
+          let pulledLow = false;
+          for (let j = 0; j < 4; j++) if (key(i, j) > 0 && isLow(other[j])) { pulledLow = true; break; }
+          val = pulledLow ? 0 : ports[pin[0]].pinState(pin[1]) === PinState.InputPullUp ? 1 : 0;
+          ports[pin[0]].setPin(pin[1], !!val);
+        } else {
+          val = level(names[i]);
+        }
+        recordEdge(names[i], val);
       }
-      const val = pulledLow ? 0 : ports[cp].pinState(cb) === PinState.InputPullUp ? 1 : 0;
-      ports[cp].setPin(cb, !!val);
-      recordEdge(cols[c], val);
     }
   };
 
