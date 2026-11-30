@@ -1,0 +1,26 @@
+{ "ms": 12200,
+  "devices": [
+    { "type": "hcsr04", "trig": "D9", "echo": "D10",
+      "distance": [ {"t": 0, "cm": 500}, {"t": 300, "cm": 500},
+                    {"t": 301, "cm": 150}, {"t": 2700, "cm": 150},
+                    {"t": 2701, "cm": 30}, {"t": 3380, "cm": 30},
+                    {"t": 3381, "cm": 150}, {"t": 8470, "cm": 150},
+                    {"t": 8471, "cm": 30}, {"t": 9180, "cm": 30},
+                    {"t": 9181, "cm": 150}, {"t": 12200, "cm": 150} ] }
+  ],
+  "checks": [
+    { "from": 60, "to": 260, "pin": "D6", "servoAngle": 17, "tol": 5 },
+    { "from": 2880, "to": 3120, "pin": "D6", "servoAngle": 90, "tol": 6 },
+    { "from": 5840, "to": 6080, "pin": "D6", "servoAngle": 164, "tol": 5 },
+    { "from": 8660, "to": 8920, "pin": "D6", "servoAngle": 90, "tol": 6 },
+    { "from": 11640, "to": 11880, "pin": "D6", "servoAngle": 16, "tol": 5 },
+
+    { "serialIncludes": "angle:15,distance:0" },
+    { "serialIncludes": "angle:50,distance:149" },
+    { "serialIncludes": "angle:79,distance:149" },
+    { "serialIncludes": "angle:80,distance:29" },
+    { "serialIncludes": "angle:90,distance:29" },
+    { "serialIncludes": "angle:100,distance:29" },
+    { "serialIncludes": "angle:101,distance:149" },
+    { "serialIncludes": "angle:165,distance:149" }
+  ] }
