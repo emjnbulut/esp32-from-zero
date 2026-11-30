@@ -1,0 +1,8 @@
+{ "ms": 3000,
+  "checks": [
+    { "from": 50, "to": 550, "pin": "D6", "servoAngle": 0, "tol": 4 },
+    { "from": 650, "to": 1150, "pin": "D6", "servoAngle": 90, "tol": 4 },
+    { "from": 1250, "to": 1750, "pin": "D6", "servoAngle": 180, "tol": 4 },
+    { "from": 1850, "to": 2350, "pin": "D6", "servoAngle": 90, "tol": 4 },
+    { "from": 2450, "to": 2950, "pin": "D6", "servoAngle": 0, "tol": 4 }
+  ] }

@@ -1,0 +1,42 @@
+{ "ms": 6600,
+  "devices": [
+    { "type": "hcsr04", "trig": "D9", "echo": "D10",
+      "distance": [ {"t": 0, "cm": 80}, {"t": 350, "cm": 80},
+                    {"t": 351, "cm": 17}, {"t": 550, "cm": 18}, {"t": 750, "cm": 17},
+                    {"t": 751, "cm": 8}, {"t": 2200, "cm": 8},
+                    {"t": 2201, "cm": 17}, {"t": 2500, "cm": 18}, {"t": 2800, "cm": 17}, {"t": 3000, "cm": 18},
+                    {"t": 3001, "cm": 80}, {"t": 6600, "cm": 80} ] }
+  ],
+  "checks": [
+    { "from": 1000, "to": 2000, "pin": "D9", "pulseCount": 15, "tol": 2 },
+
+    { "from": 50, "to": 330, "pin": "D6", "servoAngle": 0, "tol": 4 },
+    { "at": 250, "pin": "D2", "is": 1 },
+    { "at": 250, "pin": "D4", "is": 0 },
+
+    { "from": 380, "to": 730, "pin": "D6", "servoAngle": 0, "tol": 4 },
+    { "at": 600, "pin": "D2", "is": 1 },
+    { "at": 600, "pin": "D4", "is": 0 },
+
+    { "from": 1150, "to": 1350, "pin": "D6", "servoAngle": 45, "tol": 15 },
+
+    { "from": 1750, "to": 2150, "pin": "D6", "servoAngle": 90, "tol": 4 },
+    { "at": 1950, "pin": "D4", "is": 1 },
+    { "at": 1950, "pin": "D2", "is": 0 },
+
+    { "from": 2300, "to": 2950, "pin": "D6", "servoAngle": 90, "tol": 4 },
+    { "at": 2650, "pin": "D4", "is": 1 },
+    { "at": 2650, "pin": "D2", "is": 0 },
+
+    { "from": 3400, "to": 4200, "pin": "D6", "servoAngle": 90, "tol": 4 },
+    { "at": 4000, "pin": "D4", "is": 1 },
+    { "at": 4000, "pin": "D2", "is": 0 },
+
+    { "from": 5400, "to": 5600, "pin": "D6", "servoAngle": 45, "tol": 15 },
+
+    { "from": 6050, "to": 6550, "pin": "D6", "servoAngle": 0, "tol": 4 },
+    { "at": 6300, "pin": "D2", "is": 1 },
+    { "at": 6300, "pin": "D4", "is": 0 },
+
+    { "from": 0, "to": 6600, "pin": "D4", "toggles": 2, "tol": 0 }
+  ] }
