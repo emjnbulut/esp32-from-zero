@@ -156,7 +156,7 @@ script = {"episode": "uno02", "series": "Arduino Made Simple", "mc_prefix": "uno
 here = Path(__file__).parent
 (here / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
 (here / "dub").mkdir(exist_ok=True)
-(here / "dub" / "tr.json").write_text(json.dumps({x["id"]: x["dub"] for x in S}, ensure_ascii=False, indent=1),
-                                      encoding="utf-8")
+(here / "dub" / "tr.json").write_text(json.dumps({"lang": "tr", "segments": {x["id"]: x["dub"] for x in S}},
+                                                 ensure_ascii=False, indent=1), encoding="utf-8")
 words = sum(len(x["text"].split()) for x in S)
 print(f"{len(S)} segments, {words} EN words, ~{words / 145:.1f} min at 145 wpm (+ pauses)")

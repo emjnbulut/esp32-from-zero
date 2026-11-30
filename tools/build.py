@@ -296,8 +296,10 @@ def compose(ep: Path):
     filters += [f"{last}{norm}[body]", f"[2:v]{norm}[in]", f"[3:v]{norm}[out]"]
     tc = bumpers.cut(ep)
     if tc is None:  # no bumpers ("bumpers": false): the episode picture alone + its audio
+        # Arduino Made Simple plan: -14 LUFS integrated, true peak -1.5 dB (the narration mix itself sits near -22)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(b / "video.mp4"), "-i", str(full), "-map", "0:v", "-map", "1:a",
-                        "-vf", norm, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-vf", norm, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
                         "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
                        check=True)
         print("final (no bumpers):", out)
