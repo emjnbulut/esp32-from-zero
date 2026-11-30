@@ -456,8 +456,10 @@ def shot_spec(sh):
 
     if sid == "need_cable_xray":  # jackets turn transparent: 4 wires vs 2 wires
         c = V((76, -78, 6))
-        camf = cam_path([(0, c + V((60, -110, 70)), c + V((-6, 0, 0))), (dur, c + V((48, -86, 52)), c + V((4, 0, 0)))])
         tx = wt("Inside") if any(_norm(w["w"]).startswith("inside") for s in sh["segs"] for w in SEGS[s]["words"]) else dur * 0.4
+        # wide side view -> push in as the jackets turn clear -> slow dolly along the wires (never a still frame)
+        camf = cam_path([(0, c + V((95, -150, 95)), c + V((-10, 0, 0))), (tx, c + V((55, -105, 62)), c + V((-4, 0, 0))),
+                         (dur, c + V((-45, -82, 46)), c + V((12, 0, 0)))])
 
         def st(t):
             base(t, plugged=False, on=False, xr=True)
@@ -502,8 +504,11 @@ def shot_spec(sh):
 
     if sid == "upload_xray":      # beads travel cable -> translator -> main chip; TX/RX flicker
         mid = V((24, 30, 4))
-        camf = cam_path([(0, mid + V((-50, -110, 140)), mid), (dur, mid + V((10, -80, 120)), mid + V((10, -4, 0)))])
         tm, ttx = wt("main"), wt("TX")
+        chip = V((61, 31, 4))
+        # follow the data: USB socket -> translator chip -> main chip
+        camf = cam_path([(0, USBM + V((-45, -95, 95)), USBM + V((18, -6, -4))), (tm, mid + V((-15, -100, 110)), mid),
+                         (dur, chip + V((15, -85, 100)), chip)])
         rnd = random.Random(3)
         flick = [rnd.random() < 0.5 for _ in range(int(dur * 25) + 2)]
 

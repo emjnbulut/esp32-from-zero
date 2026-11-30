@@ -114,7 +114,12 @@ def piece(ep: Path, r, i, tmp: Path) -> Path:
         hold = f"tpad=start_mode=clone:start_duration={lead:.3f}," if lead > 0.01 else ""
         cmd = ["-framerate", str(FPS), "-i", str(d / "f_%04d.png"), "-vf", hold + fit]
     else:
-        cmd = ["-i", str(src[1]), "-an", "-vf", fit]
+        # Arduino Made Simple: a slow push-in (default 3 % per clip) so 2D screens never sit completely still
+        script = json.loads((ep / "script.json").read_text(encoding="utf-8"))
+        drift = float(script.get("mc_drift", 0.03 if "uno" in ep.parts else 0.0))
+        push = (f",scale=w='trunc(1920*(1+{drift}*t/{dur:.3f})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1920:1080"
+                if drift > 0 else "")
+        cmd = ["-i", str(src[1]), "-an", "-vf", fit.replace(",format=yuv420p", push + ",format=yuv420p")]
     subprocess.run(["ffmpeg", "-v", "error", "-y", *cmd, *ENC, "-t", f"{dur:.3f}", str(out)], check=True)
     return out
 
