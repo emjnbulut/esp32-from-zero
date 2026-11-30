@@ -49,7 +49,7 @@ def waves(g, W, H, items):
 
 def draw(img, tags, wav=()):
     if not tags and not wav:
-        return img
+        return img.convert("RGB")  # same pixel format as labelled frames: a mid-sequence rgba->rgb switch makes ffmpeg drop frames
     W, H = img.size
     layer = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
     g = ImageDraw.Draw(layer)
