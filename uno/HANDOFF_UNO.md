@@ -68,3 +68,4 @@ MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
   ends), music = ESP32 placeholder, no dubs yet. Gemini A Ep8 Simon (tests PASS, not reviewed/merged) and B SOURCES_EP10/11
   (not reviewed/merged) are done and paused. Emin said "onay veriyorum" without saying what - asked which of: script,
   library downloads, Ep12 date, Ep6 level shifter.
+- ~05:55: merged Ep8 Simon sketches + SOURCES_EP10/11 (verified). Low-token mode: no subagents, no image reviews until Emin replies.
