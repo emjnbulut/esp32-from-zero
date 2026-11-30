@@ -22,7 +22,7 @@ const TEXT = {
 const CHIP = {en: 'ARDUINO MADE SIMPLE · EP 1', tr: 'ARDUINO BASİT · BÖLÜM 1', hi: 'ARDUINO MADE SIMPLE · EP 1',
   pt: 'ARDUINO MADE SIMPLE · EP 1', es: 'ARDUINO MADE SIMPLE · EP 1'};
 
-const page = (hero, l1, l2, chip, lang) => `<!doctype html><html><head><meta charset="utf-8"><style>
+const page = (hero, l1, l2, chip, lang, maxW = [600, 660]) => `<!doctype html><html><head><meta charset="utf-8"><style>
   html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0b111c}
   .bg{position:absolute;inset:0;background:url("data:image/png;base64,${hero}") center/cover}
   .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,17,28,.86) 0%,rgba(11,17,28,.62) 38%,rgba(11,17,28,0) 62%)}
@@ -37,7 +37,7 @@ const page = (hero, l1, l2, chip, lang) => `<!doctype html><html><head><meta cha
 <div class="wrap"><div class="chip"><div class="bar"></div>${chip}</div><div class="l1" id="l1">${l1}</div><div class="l2" id="l2">${l2}</div></div>
 <div class="ep">EP 1</div>
 <script>
-  for (const [id, max, start] of [["l1", 600, 150], ["l2", 660, 170]]) {
+  for (const [id, max, start] of [["l1", ${maxW[0]}, 150], ["l2", ${maxW[1]}, 170]]) {
     const el = document.getElementById(id); let s = start; el.style.fontSize = s + "px";
     while (el.scrollWidth > max && s > 40) { s -= 4; el.style.fontSize = s + "px"; }
   }
@@ -48,7 +48,7 @@ const pg = await browser.newPage({viewport: {width: 1280, height: 720}});
 for (const v of Object.keys(TEXT)) {
   const hero = fs.readFileSync(path.join(SRC, v === 'A' ? 'hero_a.png' : 'hero_b.png')).toString('base64');
   for (const [lang, [l1, l2]] of Object.entries(TEXT[v])) {
-    await pg.setContent(page(hero, l1, l2, CHIP[lang], lang));
+    await pg.setContent(page(hero, l1, l2, CHIP[lang], lang, v === 'B' ? [540, 560] : [600, 660]));
     await pg.waitForTimeout(150);
     const name = `thumb_${v}${lang === 'en' ? '' : '_' + lang}.jpg`;
     await pg.screenshot({path: path.join(OUT, name), type: 'jpeg', quality: 90});
