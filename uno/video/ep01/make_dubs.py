@@ -310,6 +310,31 @@ ES = [
     "El código y todos los enlaces están en la descripción. ¿Qué paso tardó más? Comenta abajo.",
 ]
 
+# PT fit pass (30 Nov, Claude): first PT dub ran up to x1.73 over the English slot; dubs are never sped up,
+# so these lines are shortened (meaning kept). Same idea for ES/HI once their reports are in.
+FIT = {"pt": {
+    "s01": "Esta placa pisca como um coração. A sua também vai.",
+    "s04": "Você precisa de: um Arduino Uno, original ou clone de kit. Os dois servem.",
+    "s05": "Segundo, um cabo USB-B quadrado, igual ao de impressoras.",
+    "s06": "Importante: o cabo precisa passar dados. Cabo só de carga liga a placa, mas o PC não a vê.",
+    "s09": "Agora o software: a oficina onde você escreve instruções para a placa. A Arduino IDE, grátis.",
+    "s11": "No Windows, rode o instalador e siga os passos.",
+    "s12": "No Mac, arraste o app para Applications. No Linux, torne o AppImage executável. A porta no Linux tem um passo extra, na descrição.",
+    "s14": "Agora ligue a placa. A luz verde ON acende: ela tem energia.",
+    "s15": "Com um Uno original, a IDE já mostra Arduino Uno e uma porta, tipo COM3.",
+    "s16": "Clones são diferentes. Todo Uno tem um chip tradutor USB. O original usa o da Arduino; muitos clones, o CH340, mais barato.",
+    "s18": "Qual porta é a sua? Tire a placa e veja qual some. Ponha de volta.",
+    "s24": "Em setup, pinMode faz do pino treze uma saída. Ele vai ao pequeno LED L da placa.",
+    "s29": "Pronto! Um segundo aceso, um apagado. O envio acabou: você programou um chip.",
+    "s32": "Um batimento. Mesma placa, só os números mudaram.",
+    "s35": "Mais uma: a placa responde. Serial.begin 9600 abre uma conversa com o PC.",
+    "s36": "Serial.println envia uma linha. No loop, enviamos os segundos.",
+    "s37": "Envie e abra o Serial Monitor, no topo à direita. Embaixo, escolha 9600.",
+    "s39": "Por fim, quatro erros comuns e a solução.",
+    "s43": "Quatro, no Linux: permission denied. Ponha seu usuário no grupo dialout e entre de novo.",
+    "s45": "Na próxima, a placa mede distância com som: um sensor de ré.",
+}}
+
 AIM_MAX = {"hi": 1.00, "pt": 1.05, "es": 1.05}
 HARD_MAX = 1.08
 
@@ -369,6 +394,7 @@ if __name__ == "__main__":
     ):
         assert len(lines) == len(IDS), (lang, len(lines), len(IDS))
         seg = dict(zip(IDS, lines))
+        seg.update({k: v for k, v in FIT.get(lang, {}).items() if v})
         langs[lang] = seg
         payload = {"draft": True, "voice": voice, "rate": "+0%", "segments": seg}
         (out / f"{lang}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
