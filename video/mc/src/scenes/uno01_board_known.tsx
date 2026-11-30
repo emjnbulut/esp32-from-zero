@@ -4,7 +4,7 @@
 import {makeScene2D} from '@motion-canvas/2d';
 import {all} from '@motion-canvas/core';
 import {
-  addUnoBackdrop, atWord, Callout, Cursor, DropList, exact, IdeWindow, timingUno, unoDrift, until, windowIn,
+  addUnoBackdrop, codeCam, focusAt, atWord, Callout, Cursor, DropList, exact, IdeWindow, timingUno, unoDrift, until, windowIn,
 } from '../lib/uno';
 
 export const TXT = {
@@ -36,10 +36,11 @@ export default makeScene2D(exact(DUR, function* (view) {
   const cursor = new Cursor({x: 200, y: 200});
   view.add(cursor.node());
 
+  const cam = codeCam(view, [grid]);
   yield* windowIn(ide);
   // "With an original Uno, the IDE recognizes it by itself."
   yield* atWord(T, 'original', 0.3, 0.0);
-  yield* cursor.show();
+  yield* all(cursor.show(), focusAt(cam, -330, -250, 1.75, 0.9));
   yield* cursor.to([p.board[0] + 60, p.board[1] + 4], 0.9);
   yield* all(cursor.click(), ide.pulse(ide.boardBox(), 1.04));
   yield* atWord(T, 'recognizes', 2.3, 0.5);

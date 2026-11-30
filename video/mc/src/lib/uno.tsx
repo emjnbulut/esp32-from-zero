@@ -1137,6 +1137,14 @@ export function* focusLines(cam: Reference<Node>, ide: IdeWindow, a: number, b =
   yield* all(cam().scale(zoom, dur, easeInOutCubic), cam().position([-x * zoom, -y * zoom], dur, easeInOutCubic));
 }
 
+/** Push in on any point of the window (view coordinates), clamped so the frame never leaves the 1920x1080 canvas. */
+export function* focusAt(cam: Reference<Node>, x: number, y: number, zoom = 1.6, dur = 0.7): ThreadGenerator {
+  const hw = 960 / zoom, hh = 540 / zoom;
+  const cx = Math.min(960 - hw, Math.max(-960 + hw, x));
+  const cy = Math.min(540 - hh, Math.max(-540 + hh, y));
+  yield* all(cam().scale(zoom, dur, easeInOutCubic), cam().position([-cx * zoom, -cy * zoom], dur, easeInOutCubic));
+}
+
 /** Back to the full window. */
 export function* focusReset(cam: Reference<Node>, dur = 0.6): ThreadGenerator {
   yield* all(cam().scale(1, dur, easeInOutCubic), cam().position([0, 0], dur, easeInOutCubic));

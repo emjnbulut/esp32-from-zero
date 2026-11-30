@@ -5,7 +5,7 @@
 import {Circle, Line, makeScene2D, Node, Rect, Txt} from '@motion-canvas/2d';
 import {all, createRef, easeInOutCubic, easeOutBack} from '@motion-canvas/core';
 import {
-  addUnoBackdrop, atWord, Cursor, DropList, exact, IdeWindow, SeriesTheme as UT, timingUno, unoDrift, until, windowIn,
+  addUnoBackdrop, codeCam, focusAt, atWord, Cursor, DropList, exact, IdeWindow, SeriesTheme as UT, timingUno, unoDrift, until, windowIn,
 } from '../lib/uno';
 import {FONT} from '../style';
 
@@ -91,9 +91,11 @@ export default makeScene2D(exact(DUR, function* (view) {
   const cursor = new Cursor({x: 300, y: 250});
   view.add(cursor.node());
 
+  const cam = codeCam(view, [grid]);
   yield* windowIn(ide);
   // "...a clone often shows up as Unknown."
-  yield* atWord(T, 'Unknown', 2.3, 0.1);
+  yield* atWord(T, 'Unknown', 2.3, 0.9);
+  yield* focusAt(cam, -330, -260, 1.8, 0.8);
   yield* ide.boardBox().stroke(UT.copperLight, 0.2);
   yield* ide.pulse(ide.boardBox(), 1.06);
   // "Click Select other board and port"
@@ -106,7 +108,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   yield* all(cursor.to([r2[0] - 80, r2[1] + 6], 0.6), list.hover(2));
   yield* atWord(T, 'port', 7.4, 0.2);
   yield* cursor.click();
-  yield* all(list.close(0.2), dim().opacity(1, 0.3), dlg().opacity(1, 0.3), dlg().scale(0.94).scale(1, 0.4, easeOutBack));
+  yield* all(list.close(0.2), dim().opacity(1, 0.3), dlg().opacity(1, 0.3), dlg().scale(0.94).scale(1, 0.4, easeOutBack), focusAt(cam, -20, DY, 1.25, 0.6));
   // "type Uno"
   yield* atWord(T, 'type', 8.1, 0.9);
   yield* cursor.to([-250, DY - 120 + 6], 0.6);
@@ -134,7 +136,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   yield* until(Math.min(DUR - 1.0, T.word('OK', 13.6) + 0.5));
   ide.setBoard('Arduino Uno', 'COM5', true);
   ide.statusTxt().text('Arduino Uno on COM5');
-  yield* all(dlg().opacity(0, 0.3), dim().opacity(0, 0.3), cursor.root().opacity(0, 0.3));
+  yield* all(dlg().opacity(0, 0.3), dim().opacity(0, 0.3), cursor.root().opacity(0, 0.3), focusAt(cam, -330, -260, 1.8, 0.6));
   yield* ide.pulse(ide.boardBox(), 1.08);
   yield* until(DUR);
 }));
