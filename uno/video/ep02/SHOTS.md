@@ -32,3 +32,8 @@ Behaviour = ParkingSensor.ino simulated (uno/lessons/02-parking-sensor): zones >
 
 Assets to build: half breadboard placement for the Uno layout, detailed HC-SR04 (mesh grille, crystal, labels),
 passive buzzer with "+" mark, toy car, wall card, SG90 + barrier arm (teaser), echo-pulse effect.
+
+Layout (decided in uno/video/ep02/b3d/layout_test.py, 30 Nov): UNO rotated 180 deg behind the breadboard, digital header
+facing it; HC-SR04 rows 45-48 letter a (TRIG/ECHO straight in front of D9/D10), buzzer rows 38/41, LEDs red/yellow/green
+at rows 14/22/30 (+4 resistor, +5 cathode), all short non-crossing wires. Colour code: red/black power only, trig blue,
+echo purple, buzzer orange, LED signals white/yellow/green.

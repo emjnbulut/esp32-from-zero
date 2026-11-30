@@ -489,6 +489,62 @@ class UnoKit(pbl.Kit):
         self.hc[name] = {"group": g, "cans": cans, "pins": pins}
         return g
 
+    def led5mm(self, anode, cathode, color, name="led", lift=6.0):
+        """5 mm diffused single-colour LED; anode (long leg) in hole `anode`, cathode in `cathode`.
+        Returns {group, top, set(on 0..1)}: tinted dome when off, glowing dome + small point light when on."""
+        a, c_ = Vector(anode), Vector(cathode)
+        g = self.empty(name)
+        c = (a + c_) / 2
+        z0 = pbl.TOP + lift
+        self._leg(name + "_la", a, z0, g, 0.45)
+        self._leg(name + "_lk", c_, z0 - 1.2, g, 0.45)
+        m = bpy.data.materials.new(name + "_dome")
+        m.use_nodes = True
+        b = m.node_tree.nodes["Principled BSDF"]
+        rgb = lin(color)
+        b.inputs["Base Color"].default_value = (*[0.35 + 0.5 * x for x in rgb], 1)
+        b.inputs["Roughness"].default_value = 0.3
+        b.inputs["Coat Weight"].default_value = 0.6
+        b.inputs["Emission Color"].default_value = (*rgb, 1)
+        b.inputs["Emission Strength"].default_value = 0.0
+        if hasattr(m, "surface_render_method"):
+            pass
+        self.cyl(name + "_flange", 2.95, 1.0, (c.x, c.y, z0 + 0.5), m, g, segs=40)
+        self.cyl(name + "_body", 2.5, 4.4, (c.x, c.y, z0 + 1.0 + 2.2), m, g, segs=40)
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=2.5)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context="VERTS")
+        self.mesh(name + "_dome", bm, m, (c.x, c.y, z0 + 5.4), g, smooth_shade=True)
+        ld = bpy.data.lights.new(name + "_light", "POINT")
+        ld.energy, ld.color, ld.shadow_soft_size = 0.0, rgb, 0.004
+        lo = bpy.data.objects.new(name + "_light", ld)
+        self._link(lo, g)
+        lo.location = (c.x, c.y, z0 + 4.0)
+        info = {"group": g, "top": Vector((c.x, c.y, z0 + 8.0))}
+
+        def set(on):
+            b.inputs["Emission Strength"].default_value = 6.0 * on
+            ld.energy = 0.05 * on
+        info["set"] = set
+        set(0.0)
+        return info
+
+    def uno_pin(self, board, label):
+        """world-mm point at the top of a female header socket of `board` (group from uno_r3), e.g. "D9", "GND_D",
+        "5V", "GND_P". Works for any board location/rotation (uses the group's matrix)."""
+        z = PCB_T + 8.6
+        if label.startswith("D") and label[1:].isdigit():
+            n = int(label[1:])
+            x = X_TOP8 + (7 - n) * 2.54 if n <= 7 else X_TOP10 + (13 - n + 4) * 2.54
+            loc = Vector((x, TOP_Y, z))
+        elif label == "GND_D":
+            loc = Vector((X_TOP10 + 3 * 2.54, TOP_Y, z))
+        else:
+            loc = Vector((X_POW8 + POW8.index({"GND_P": "GND"}.get(label, label)) * 2.54, BOT_Y, z))
+        bpy.context.view_layer.update()
+        # board children live in board-local millimetres; board.matrix_world already contains the root's 0.001 scale
+        return Vector(board.matrix_world @ loc) / pbl.MM
+
     def led(self, name, on, strength=6.0, board=None):
         m = (self.board_leds[board] if board else self.leds)[name]
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = strength if on else 0.0
