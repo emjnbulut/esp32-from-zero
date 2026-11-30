@@ -105,7 +105,7 @@ def audio(ep: Path):
     if fx.exists():
         a = decode(fx)[:len(buf)]
         buf[:len(a)] += a
-    buf = music.mix(buf, SR, decode, level=0.08, fade_in=1.0, win=music.windows(ep, sched))
+    buf = music.mix(buf, SR, decode, level=0.08, fade_in=1.0, win=music.windows(ep, sched), ep=ep)
     peak = np.max(np.abs(buf)) or 1
     buf = buf / peak * 0.89
     pcm = (buf * 32767).astype(np.int16)

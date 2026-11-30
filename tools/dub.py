@@ -152,7 +152,7 @@ def main(ep: Path, lang: str, report_only: bool):
     if fx.exists():
         a = decode(fx)[:len(buf)]
         buf[:len(a)] += a
-    buf = music.mix(buf, SR, decode, level=0.08, fade_in=1.0, win=music.windows(ep, sched))
+    buf = music.mix(buf, SR, decode, level=0.08, fade_in=1.0, win=music.windows(ep, sched), ep=ep)
     buf = buf / (np.max(np.abs(buf)) or 1) * 0.89
     buf = bumpers.wrap(buf, SR, decode, ep)  # same intro/outro as the final video
     wav = ep / "build" / f"dub_{lang}.wav"

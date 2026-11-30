@@ -13,7 +13,13 @@ XFADE = 4.0     # seconds of overlap where the track wraps around
 DUCK = 0.45     # music gain while someone is talking (relative)
 
 
-def track() -> Path | None:
+def track(ep: Path | None = None) -> Path | None:
+    """ep (e.g. uno/video/ep01): a series may keep its own track in <series video dir>/assets/music/."""
+    if ep is not None:
+        d = Path(ep).resolve().parent / "assets" / "music"
+        files = sorted(p for p in d.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg", ".flac")) if d.exists() else []
+        if files:
+            return files[0]
     d = ROOT / "video" / "assets" / "music"
     files = sorted(p for p in d.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg", ".flac")) if d.exists() else []
     if files:
@@ -110,12 +116,12 @@ def window_env(win, n: int, sr: int, fade=0.8) -> np.ndarray:
     return g
 
 
-def mix(voice: np.ndarray, sr: int, decode, level: float, fade_in=3.0, fade_out=3.0, seamless=False, win=None) -> np.ndarray:
+def mix(voice: np.ndarray, sr: int, decode, level: float, fade_in=3.0, fade_out=3.0, seamless=False, win=None, ep=None) -> np.ndarray:
     """voice + music bed (if a track exists). `decode(path)` returns mono float32 at sr.
     seamless: for a looping video - no fades; the music that would follow the end is blended
     into the start, so playing the file again continues the music without a jump.
     win: [(t0, t1), ...] seconds where the music plays (see windows()); None = everywhere."""
-    t = track()
+    t = track(ep)
     if t is None:
         return voice
     n = len(voice)
