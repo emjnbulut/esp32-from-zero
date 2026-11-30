@@ -1,0 +1,250 @@
+{
+ "episode": "uno02",
+ "series": "Arduino Made Simple",
+ "title": "I Built a Car Parking Sensor with Arduino (HC-SR04) | Arduino Made Simple #2",
+ "version": 1,
+ "draft": true,
+ "lead_in": 0.4,
+ "sting_after": null,
+ "scene_gap": 0.6,
+ "dub_stretch": false,
+ "segments": [
+  {
+   "id": "s01",
+   "vis": "b3d:cold_car",
+   "text": "A toy car rolls toward the wall, and the beeps get faster and faster.",
+   "tr": "Oyuncak bir araba duvara doğru ilerliyor ve bipler gittikçe hızlanıyor.",
+   "dub": "Oyuncak bir araba duvara doğru ilerliyor ve bipler gittikçe hızlanıyor.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s02",
+   "vis": "b3d:cold_red",
+   "text": "And when it's too close, one long warning sound and a red light. Exactly like a real car.",
+   "tr": "Ve çok yaklaşınca uzun bir uyarı sesi ve kırmızı ışık. Tıpkı gerçek bir arabadaki gibi.",
+   "dub": "Ve çok yaklaşınca uzun bir uyarı sesi ve kırmızı ışık. Tıpkı gerçek bir arabadaki gibi.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s03",
+   "vis": "b3d:cold_title",
+   "text": "Today we build this parking sensor, with one sensor, one buzzer and three lights.",
+   "tr": "Bugün bu park sensörünü yapıyoruz: bir sensör, bir buzzer ve üç ışıkla.",
+   "dub": "Bugün bu park sensörünü yapıyoruz: bir sensör, bir bazır ve üç ışıkla.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s04",
+   "vis": "b3d:hc_intro",
+   "text": "This is the HC-SR04, the ultrasonic sensor from almost every starter kit. Those two silver eyes are not cameras. One is a tiny speaker, the other a tiny microphone.",
+   "sub": "This is the HC-SR04, the ultrasonic sensor from almost every starter kit. Those two silver eyes are not cameras. One is a tiny speaker, the other a tiny microphone.",
+   "tr": "Bu HC-SR04, neredeyse her başlangıç setinde olan ultrasonik sensör. O iki gümüş göz kamera değil. Biri minik bir hoparlör, diğeri minik bir mikrofon.",
+   "dub": "Bu Ha Ce Es Ar sıfır dört, neredeyse her başlangıç setinde olan ultrasonik sensör. O iki gümüş göz kamera değil. Biri minik bir hoparlör, diğeri minik bir mikrofon.",
+   "chapter": "How it measures distance"
+  },
+  {
+   "id": "s05",
+   "vis": "b3d:hc_echo",
+   "text": "Think of shouting in a canyon and counting until the echo comes back. The longer you wait, the farther the wall.",
+   "tr": "Bir vadide bağırıp yankı geri gelene kadar saydığınızı düşünün. Ne kadar uzun beklerseniz, duvar o kadar uzaktır.",
+   "dub": "Bir vadide bağırıp yankı geri gelene kadar saydığınızı düşünün. Ne kadar uzun beklerseniz, duvar o kadar uzaktır."
+  },
+  {
+   "id": "s06",
+   "vis": "b3d:hc_burst",
+   "text": "Technically: the sensor sends eight quick pulses of sound at forty kilohertz, far too high for us to hear. Then it times how long the echo takes.",
+   "tr": "Teknik olarak: sensör kırk kilohertzlik sekiz kısa ses darbesi gönderir; bu, bizim duyamayacağımız kadar yüksek bir ses. Sonra yankının ne kadar sürede döndüğünü ölçer.",
+   "dub": "Teknik olarak: sensör kırk kilohertzlik sekiz kısa ses darbesi gönderir; bu, bizim duyamayacağımız kadar yüksek bir ses. Sonra yankının ne kadar sürede döndüğünü ölçer."
+  },
+  {
+   "id": "s07",
+   "vis": "mc:formula",
+   "text": "The board measures that time in microseconds. Divide it by fifty-eight, and you get centimeters. The sound goes there and back, and fifty-eight already takes care of that.",
+   "tr": "Kart bu süreyi mikrosaniye cinsinden ölçer. Elli sekize bölerseniz santimetreyi bulursunuz. Ses gidip geri geliyor; elli sekiz bunu zaten hesaba katıyor.",
+   "dub": "Kart bu süreyi mikrosaniye cinsinden ölçer. Elli sekize bölerseniz santimetreyi bulursunuz. Ses gidip geri geliyor; elli sekiz bunu zaten hesaba katıyor."
+  },
+  {
+   "id": "s08",
+   "vis": "mc:limit",
+   "text": "The difference from a canyon: this sensor only looks straight ahead, in a narrow cone of about fifteen degrees, from two centimeters up to four meters.",
+   "tr": "Vadiden farkı şu: bu sensör sadece düz önüne, yaklaşık on beş derecelik dar bir koni içinde bakar; iki santimetreden dört metreye kadar.",
+   "dub": "Vadiden farkı şu: bu sensör sadece düz önüne, yaklaşık on beş derecelik dar bir koni içinde bakar; iki santimetreden dört metreye kadar."
+  },
+  {
+   "id": "s09",
+   "vis": "b3d:wire_hc",
+   "text": "Let's wire it. The sensor has four pins. V C C goes to five volts, G N D to ground, trig to pin nine, and echo to pin ten.",
+   "sub": "Let's wire it. The sensor has four pins. VCC goes to 5 V, GND to ground, trig to pin 9, and echo to pin 10.",
+   "tr": "Hadi bağlayalım. Sensörün dört pini var. VCC beş volta, GND toprağa, trig dokuz numaralı pine, echo da on numaralı pine.",
+   "dub": "Hadi bağlayalım. Sensörün dört pini var. VCC beş volta, GND toprağa, trig dokuz numaralı pine, echo da on numaralı pine.",
+   "chapter": "Wiring"
+  },
+  {
+   "id": "s10",
+   "vis": "b3d:wire_buzzer",
+   "text": "The buzzer's plus leg goes to pin eight, the other leg to ground.",
+   "tr": "Buzzer'ın artı bacağı sekiz numaralı pine, diğer bacağı toprağa.",
+   "dub": "Bazırın artı bacağı sekiz numaralı pine, diğer bacağı toprağa."
+  },
+  {
+   "id": "s11",
+   "vis": "b3d:wire_leds",
+   "text": "And three LEDs, each through a two hundred twenty ohm resistor: green on pin four, yellow on three, red on two. The long leg points toward the pin.",
+   "tr": "Ve üç LED, her biri iki yüz yirmi ohmluk bir dirençle: yeşil dört numaralı pine, sarı üçe, kırmızı ikiye. Uzun bacak pine doğru bakıyor.",
+   "dub": "Ve üç LED, her biri iki yüz yirmi ohmluk bir dirençle: yeşil dört numaralı pine, sarı üçe, kırmızı ikiye. Uzun bacak pine doğru bakıyor."
+  },
+  {
+   "id": "s12",
+   "vis": "ide:step1_code",
+   "text": "First, just the distance. Pulse trig high for ten microseconds, and the sensor starts a measurement.",
+   "tr": "Önce sadece mesafe. trig'i on mikrosaniye HIGH yapın, sensör ölçüme başlar.",
+   "dub": "Önce sadece mesafe. trig'i on mikrosaniye HIGH yapın, sensör ölçüme başlar.",
+   "chapter": "Step 1: read the distance"
+  },
+  {
+   "id": "s13",
+   "vis": "ide:step1_pulsein",
+   "text": "Then pulseIn waits for echo to go high and returns how long it stayed high, in microseconds. If nothing comes back within thirty milliseconds, it returns zero.",
+   "tr": "Sonra pulseIn, echo'nun HIGH olmasını bekler ve ne kadar HIGH kaldığını mikrosaniye olarak döndürür. Otuz milisaniye içinde bir şey dönmezse sıfır döndürür.",
+   "dub": "Sonra pulseIn, echo'nun HIGH olmasını bekler ve ne kadar HIGH kaldığını mikrosaniye olarak döndürür. Otuz milisaniye içinde bir şey dönmezse sıfır döndürür."
+  },
+  {
+   "id": "s14",
+   "vis": "mc:predict",
+   "text": "Quick question: you hold your hand twenty centimeters away. What number will the Serial Monitor show? Pause and guess.",
+   "tr": "Küçük bir soru: elinizi yirmi santimetre uzakta tutuyorsunuz. Serial Monitor hangi sayıyı gösterir? Durdurun ve tahmin edin.",
+   "dub": "Küçük bir soru: elinizi yirmi santimetre uzakta tutuyorsunuz. Serial Monitor hangi sayıyı gösterir? Durdurun ve tahmin edin.",
+   "pad": 3.0
+  },
+  {
+   "id": "s15",
+   "vis": "ide:step1_monitor",
+   "text": "About twenty, of course. Move your hand, and the number follows it, five times a second.",
+   "tr": "Tabii ki yaklaşık yirmi. Elinizi oynatın, sayı onu takip ediyor, saniyede beş kez.",
+   "dub": "Tabii ki yaklaşık yirmi. Elinizi oynatın, sayı onu takip ediyor, saniyede beş kez."
+  },
+  {
+   "id": "s16",
+   "vis": "mc:zones",
+   "text": "Now the real sensor. Split the distance into three zones, like the colors on a traffic light. Farther than fifty centimeters: green, silence.",
+   "tr": "Şimdi gerçek sensör. Mesafeyi bir trafik ışığındaki renkler gibi üç bölgeye ayırın. Elli santimetreden uzak: yeşil, sessizlik.",
+   "dub": "Şimdi gerçek sensör. Mesafeyi bir trafik ışığındaki renkler gibi üç bölgeye ayırın. Elli santimetreden uzak: yeşil, sessizlik.",
+   "chapter": "Lights and beeps"
+  },
+  {
+   "id": "s17",
+   "vis": "mc:zones2",
+   "text": "Between fifty and twenty: yellow, and beeps that speed up as you get closer. Closer than twenty: red, and one long sound.",
+   "tr": "Elli ile yirmi arası: sarı ve yaklaştıkça hızlanan bipler. Yirmiden yakın: kırmızı ve tek uzun ses.",
+   "dub": "Elli ile yirmi arası: sarı ve yaklaştıkça hızlanan bipler. Yirmiden yakın: kırmızı ve tek uzun ses."
+  },
+  {
+   "id": "s18",
+   "vis": "ide:map_code",
+   "text": "One line turns distance into rhythm. map takes fifty centimeters to a beep every six hundred milliseconds, and twenty centimeters to one every hundred and fifty.",
+   "tr": "Mesafeyi ritme tek satır çeviriyor. map, elli santimetreyi altı yüz milisaniyede bir bipe, yirmi santimetreyi yüz elli milisaniyede bir bipe dönüştürür.",
+   "dub": "Mesafeyi ritme tek satır çeviriyor. map, elli santimetreyi altı yüz milisaniyede bir bipe, yirmi santimetreyi yüz elli milisaniyede bir bipe dönüştürür."
+  },
+  {
+   "id": "s19",
+   "vis": "ide:tone_code",
+   "text": "The beep itself is tone: it sends a sound wave of one thousand hertz to the buzzer, until noTone stops it.",
+   "tr": "Bipin kendisi tone: buzzer'a bin hertzlik bir ses dalgası gönderir, ta ki noTone onu durdurana kadar.",
+   "dub": "Bipin kendisi tone: bazıra bin hertzlik bir ses dalgası gönderir, ta ki no tone onu durdurana kadar."
+  },
+  {
+   "id": "s20",
+   "vis": "ide:millis_code",
+   "text": "And here's the trick: we don't use delay for the rhythm. With delay, the board would freeze between beeps and stop measuring.",
+   "tr": "İşin püf noktası şu: ritim için delay kullanmıyoruz. delay ile kart bipler arasında donar ve ölçmeyi bırakırdı.",
+   "dub": "İşin püf noktası şu: ritim için delay kullanmıyoruz. delay ile kart bipler arasında donar ve ölçmeyi bırakırdı.",
+   "pad": 0.9
+  },
+  {
+   "id": "s21",
+   "vis": "ide:millis_code2",
+   "text": "Instead, we check the clock with millis, like glancing at your watch while cooking: is it time for the next beep yet? If not, measure again.",
+   "tr": "Onun yerine millis ile saate bakıyoruz; yemek yaparken saatinize göz atmak gibi: bir sonraki bip zamanı geldi mi? Gelmediyse yeniden ölç.",
+   "dub": "Onun yerine millis ile saate bakıyoruz; yemek yaparken saatinize göz atmak gibi: bir sonraki bip zamanı geldi mi? Gelmediyse yeniden ölç."
+  },
+  {
+   "id": "s22",
+   "vis": "b3d:test_far",
+   "text": "Let's test it. The car starts far away: green, and quiet.",
+   "tr": "Hadi test edelim. Araba uzaktan başlıyor: yeşil ve sessiz.",
+   "dub": "Hadi test edelim. Araba uzaktan başlıyor: yeşil ve sessiz.",
+   "chapter": "The test"
+  },
+  {
+   "id": "s23",
+   "vis": "b3d:test_mid",
+   "text": "Closer: yellow, and the beeps start, slow at first, then faster and faster.",
+   "tr": "Yaklaşıyor: sarı ve bipler başlıyor; önce yavaş, sonra gittikçe hızlı.",
+   "dub": "Yaklaşıyor: sarı ve bipler başlıyor; önce yavaş, sonra gittikçe hızlı."
+  },
+  {
+   "id": "s24",
+   "vis": "b3d:test_close",
+   "text": "And at twenty centimeters: red, and the long tone. Stop!",
+   "tr": "Ve yirmi santimetrede: kırmızı ve uzun ses. Dur!",
+   "dub": "Ve yirmi santimetrede: kırmızı ve uzun ses. Dur!"
+  },
+  {
+   "id": "s25",
+   "vis": "mc:mistake_soft",
+   "text": "A common surprise: point it at a pillow or a sweater, and it may not see it at all. Soft things swallow the sound instead of sending it back.",
+   "tr": "Sık yaşanan bir sürpriz: bir yastığa ya da kazağa doğrultun, onu hiç görmeyebilir. Yumuşak şeyler sesi geri sektirmek yerine yutar.",
+   "dub": "Sık yaşanan bir sürpriz: bir yastığa ya da kazağa doğrultun, onu hiç görmeyebilir. Yumuşak şeyler sesi geri sektirmek yerine yutar.",
+   "chapter": "Common mistakes"
+  },
+  {
+   "id": "s26",
+   "vis": "mc:mistake_buzzer",
+   "text": "And if your buzzer only clicks or plays one fixed beep, you may have the active one. Ours is passive: it plays whatever note tone sends it.",
+   "tr": "Buzzer'ınız sadece tık sesi çıkarıyorsa ya da hep aynı bipi çalıyorsa, elinizdeki aktif buzzer olabilir. Bizimki pasif: tone ona hangi notayı gönderirse onu çalar.",
+   "dub": "Bazırınız sadece tık sesi çıkarıyorsa ya da hep aynı bipi çalıyorsa, elinizdeki aktif bazır olabilir. Bizimki pasif: tone ona hangi notayı gönderirse onu çalar."
+  },
+  {
+   "id": "s27",
+   "vis": "mc:explain",
+   "text": "Pause and say it in your own words: why can't we use delay to make the beep rhythm?",
+   "tr": "Durdurun ve kendi cümlelerinizle söyleyin: bip ritmi için neden delay kullanamıyoruz?",
+   "dub": "Durdurun ve kendi cümlelerinizle söyleyin: bip ritmi için neden delay kullanamıyoruz?",
+   "pad": 3.0
+  },
+  {
+   "id": "s28",
+   "vis": "mc:explain_answer",
+   "text": "Because during a delay the board does nothing else, so it would stop measuring distance, and the beeps would lag behind the car.",
+   "tr": "Çünkü delay sırasında kart başka hiçbir şey yapmaz; mesafe ölçmeyi bırakır ve bipler arabanın gerisinde kalır.",
+   "dub": "Çünkü delay sırasında kart başka hiçbir şey yapmaz; mesafe ölçmeyi bırakır ve bipler arabanın gerisinde kalır."
+  },
+  {
+   "id": "s29",
+   "vis": "mc:recap",
+   "text": "Now you can measure distance with sound, turn it into lights and a beep rhythm, and keep the board responsive with millis.",
+   "tr": "Artık sesle mesafe ölçebilir, bunu ışıklara ve bip ritmine çevirebilir, millis ile kartı hep tetikte tutabilirsiniz.",
+   "dub": "Artık sesle mesafe ölçebilir, bunu ışıklara ve bip ritmine çevirebilir, millis ile kartı hep tetikte tutabilirsiniz.",
+   "chapter": "What's next"
+  },
+  {
+   "id": "s30",
+   "vis": "b3d:next_teaser",
+   "text": "Next time, the same sensor opens a barrier by itself, with a small servo motor.",
+   "tr": "Bir sonraki bölümde aynı sensör, küçük bir servo motorla kendi kendine bir bariyer açıyor.",
+   "dub": "Bir sonraki bölümde aynı sensör, küçük bir servo motorla kendi kendine bir bariyer açıyor.",
+   "music": "results"
+  },
+  {
+   "id": "s31",
+   "vis": "b3d:outro",
+   "text": "The code, the wiring and every link are in the description. Where would you put a parking sensor at home? Tell me in the comments.",
+   "tr": "Kodlar, bağlantı şeması ve bütün linkler açıklamada. Evde park sensörünü nereye koyardınız? Yorumlarda yazın.",
+   "dub": "Kodlar, bağlantı şeması ve bütün linkler açıklamada. Evde park sensörünü nereye koyardınız? Yorumlarda yazın.",
+   "music": "results"
+  }
+ ]
+}
