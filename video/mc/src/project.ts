@@ -53,6 +53,38 @@ import ep15_code_hyst from './scenes/ep15_code_hyst?scene';
 import ep15_code_counter from './scenes/ep15_code_counter?scene';
 import ep15_code_full from './scenes/ep15_code_full?scene';
 
+// Uno Ep1 "Arduino Made Simple #1"
+import uno01_site from './scenes/uno01_site?scene';
+import uno01_install_win from './scenes/uno01_install_win?scene';
+import uno01_install_mac from './scenes/uno01_install_mac?scene';
+import uno01_first_look from './scenes/uno01_first_look?scene';
+import uno01_board_known from './scenes/uno01_board_known?scene';
+import uno01_board_unknown from './scenes/uno01_board_unknown?scene';
+import uno01_find_port from './scenes/uno01_find_port?scene';
+import uno01_driver from './scenes/uno01_driver?scene';
+import uno01_quiz1 from './scenes/uno01_quiz1?scene';
+import uno01_quiz1_answer from './scenes/uno01_quiz1_answer?scene';
+import uno01_open_blink from './scenes/uno01_open_blink?scene';
+import uno01_blink_parts from './scenes/uno01_blink_parts?scene';
+import uno01_blink_setup from './scenes/uno01_blink_setup?scene';
+import uno01_blink_loop from './scenes/uno01_blink_loop?scene';
+import uno01_predict from './scenes/uno01_predict?scene';
+import uno01_verify_upload from './scenes/uno01_verify_upload?scene';
+import uno01_heartbeat_code from './scenes/uno01_heartbeat_code?scene';
+import uno01_predict2 from './scenes/uno01_predict2?scene';
+import uno01_explain from './scenes/uno01_explain?scene';
+import uno01_explain_answer from './scenes/uno01_explain_answer?scene';
+import uno01_serial_code from './scenes/uno01_serial_code?scene';
+import uno01_serial_code2 from './scenes/uno01_serial_code2?scene';
+import uno01_serial_monitor from './scenes/uno01_serial_monitor?scene';
+import uno01_serial_output from './scenes/uno01_serial_output?scene';
+import uno01_trouble_title from './scenes/uno01_trouble_title?scene';
+import uno01_trouble_noport from './scenes/uno01_trouble_noport?scene';
+import uno01_trouble_sync from './scenes/uno01_trouble_sync?scene';
+import uno01_trouble_busy from './scenes/uno01_trouble_busy?scene';
+import uno01_trouble_linux from './scenes/uno01_trouble_linux?scene';
+import uno01_recap from './scenes/uno01_recap?scene';
+
 /**
  * All scenes of the course live in this one project so the editor
  * (npm run serve -> http://localhost:9000) can preview any of them.
@@ -107,5 +139,36 @@ export default makeProject({
     ep15_code_hyst,
     ep15_code_counter,
     ep15_code_full,
+    // Uno Ep1 "Arduino Made Simple #1"
+    uno01_site,
+    uno01_install_win,
+    uno01_install_mac,
+    uno01_first_look,
+    uno01_board_known,
+    uno01_board_unknown,
+    uno01_find_port,
+    uno01_driver,
+    uno01_quiz1,
+    uno01_quiz1_answer,
+    uno01_open_blink,
+    uno01_blink_parts,
+    uno01_blink_setup,
+    uno01_blink_loop,
+    uno01_predict,
+    uno01_verify_upload,
+    uno01_heartbeat_code,
+    uno01_predict2,
+    uno01_explain,
+    uno01_explain_answer,
+    uno01_serial_code,
+    uno01_serial_code2,
+    uno01_serial_monitor,
+    uno01_serial_output,
+    uno01_trouble_title,
+    uno01_trouble_noport,
+    uno01_trouble_sync,
+    uno01_trouble_busy,
+    uno01_trouble_linux,
+    uno01_recap,
   ],
 });
