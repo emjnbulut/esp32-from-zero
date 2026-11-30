@@ -333,6 +333,43 @@ FIT = {"pt": {
     "s39": "Por fim, quatro erros comuns e a solução.",
     "s43": "Quatro, no Linux: permission denied. Ponha seu usuário no grupo dialout e entre de novo.",
     "s45": "Na próxima, a placa mede distância com som: um sensor de ré.",
+},
+ "es": {
+  "s01": "Esta placa late como un corazón. La tuya también lo hará.",
+  "s02": "Hasta hablará con tu PC. Sin experiencia: placa, cable y PC.",
+  "s03": "Vamos paso a paso.",
+  "s05": "Segundo, un cable USB-B cuadrado, como el de impresoras.",
+  "s06": "Clave: el cable debe llevar datos. Uno solo de carga enciende la placa, pero la PC no la ve.",
+  "s07": "Un cable de datos tiene cuatro hilos: dos de energía y dos de datos. El de carga no trae los de datos.",
+  "s11": "En Windows, abre el instalador y síguelo.",
+  "s12": "En Mac, arrastra la app a Applications. En Linux, haz ejecutable el AppImage. El puerto en Linux tiene un paso extra, en la descripción.",
+  "s14": "Ahora conecta la placa. Se enciende la luz verde ON: tiene energía.",
+  "s15": "Con un Uno original, el IDE muestra solo Arduino Uno y un puerto, como COM3.",
+  "s16": "Los clones son distintos. Cada Uno tiene un chip traductor USB. El original usa el de Arduino; casi todos los clones, el CH340, más barato.",
+  "s19": "Si el clon no muestra puerto, falta el driver. Bájalo de WCH, el enlace está en la descripción. Instálalo y reconecta.",
+  "s20": "Pregunta: la luz verde enciende, pero no hay puerto. ¿Qué dos cosas probarías? Pausa y piensa.",
+  "s21": "Un cable de datos. Y en un clon, el driver CH340.",
+  "s22": "Tu primer programa. En el IDE, abre File > Examples > Basics > Blink. Arduino lo llama sketch.",
+  "s23": "Cada sketch tiene dos partes. setup corre una vez al iniciar. loop se repite para siempre.",
+  "s24": "En setup, pinMode hace salida al pin trece. Va al pequeño LED L de la placa.",
+  "s25": "El loop tiene cuatro pasos. digitalWrite HIGH enciende el LED, delay mil espera un segundo, LOW lo apaga, y otro segundo. En un delay, la placa no hace nada más.",
+  "s27": "Clic en la palomita: Verify revisa y traduce tu código. Luego la flecha: Upload.",
+  "s28": "Por dentro: tu código baja por el cable, pasa el chip traductor y llega al ATmega328P. TX y RX parpadean con los datos.",
+  "s29": "¡Ahí está! Un segundo prendido, uno apagado. Ya subió: programaste un chip.",
+  "s30": "Ahora cambia solo números. Cien encendido, ciento cincuenta apagado, cien encendido, seiscientos cincuenta de pausa.",
+  "s35": "Algo más: la placa responde. Serial.begin 9600 abre una charla con tu PC.",
+  "s36": "Serial.println envía una línea. En loop, enviamos los segundos.",
+  "s37": "Súbelo y abre el Serial Monitor, arriba a la derecha. Abajo, elige 9600.",
+  "s38": "Y la placa dice: Hello! I am your Arduino. Seconds awake: uno, dos.",
+  "s39": "Por último, cuatro fallos comunes.",
+  "s41": "Dos: not in sync. Revisa placa y puerto en Tools. Cierra programas que usen el puerto, pulsa reset y libera los pines cero y uno.",
+  "s42": "Tres: puerto ocupado. Otra ventana, como un Serial Monitor, lo usa. Ciérrala o reinicia.",
+  "s43": "Cuatro, en Linux: permission denied. Agrega tu usuario a dialout y vuelve a entrar.",
+  "s45": "La próxima, la placa mide distancia con sonido: un sensor de reversa."
+},
+ "hi": {
+  "s10": "arduino dot cc slash software पर जाएँ, और Arduino IDE 2 download करें।",
+  "s39": "आख़िर में, चार आम समस्याएँ और उनके हल।"
 }}
 
 AIM_MAX = {"hi": 1.00, "pt": 1.05, "es": 1.05}
