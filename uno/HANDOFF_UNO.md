@@ -40,3 +40,13 @@ MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
   `video/mc/src/project.ts` changes — review/render each scene before committing.
 - Gemini A (ep02 sketches) and B (ep02 sources) were still working; read Documents/PinByPin-agents/bridge/gemini-to-claude.md,
   verify (run tests / open URLs) before merging their branches uno/ep02-sketch, uno/ep02-sources.
+
+### Resumed (~06:00)
+- EN draft narration finished: 46 lines, 452.7 s. Retake pass (Whisper check, cbx_retake.py en) running -> then
+  build.py schedule -> full 3D render of the 14 shots with real timing.
+- Gemini work verified + merged: Ep2 parking-sensor sketches (uno/lessons/02-parking-sensor, ALL PASS re-run),
+  SOURCES_EP2.md (3 primary-source claims spot-checked OK). Now running: A = sim LCD1602-I2C + 4x4 keypad (Ep5),
+  B = SOURCES_EP3 (servo) + SOURCES_EP4 (serial/radar).
+- Ep2 script draft v1: uno/video/ep02/make_script.py (31 segments, ~5 min, lesson_lint 0). Not reviewed.
+- Thumbnails re-drawn in Chromium (Hindi shaped correctly now), variant B text kept clear of the chip.
+- Sonnet MC subagent resumed to finish the uno01_* IDE scenes.
