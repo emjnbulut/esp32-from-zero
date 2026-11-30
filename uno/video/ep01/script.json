@@ -83,7 +83,7 @@
   },
   {
    "id": "s10",
-   "vis": "ide:download",
+   "vis": "ide:site",
    "text": "Go to arduino dot cc slash software, and download the latest Arduino IDE 2 for your system.",
    "tr": "arduino nokta cc eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino IDE 2'yi indirin.",
    "dub": "arduino nokta si si eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino İ Di İ ikiyi indirin."
@@ -105,9 +105,9 @@
   {
    "id": "s13",
    "vis": "ide:first_look",
-   "text": "Open it. On the left, a check mark and an arrow. Next to them, a box for choosing your board. The big white page is where your code goes.",
-   "tr": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Büyük beyaz sayfa ise kodunuzun yazılacağı yer.",
-   "dub": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Büyük beyaz sayfa ise kodunuzun yazılacağı yer."
+   "text": "Open it. On the left, a check mark and an arrow. Next to them, a box for choosing your board. The big page in the middle is where your code goes.",
+   "tr": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Ortadaki büyük sayfa ise kodunuzun yazılacağı yer.",
+   "dub": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Ortadaki büyük sayfa ise kodunuzun yazılacağı yer."
   },
   {
    "id": "s14",

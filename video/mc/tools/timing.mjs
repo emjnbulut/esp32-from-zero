@@ -28,17 +28,19 @@ import {fileURLToPath} from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..', '..', '..');
 const ep = process.argv[2];
-if (!ep || !/^ep\d+$/.test(ep)) {
-  console.error('usage: node video/mc/tools/timing.mjs <ep>   e.g. ep11');
+if (!ep || !/^(ep|uno)\d+$/.test(ep)) {
+  console.error('usage: node video/mc/tools/timing.mjs <ep>   e.g. ep11, uno01 (Arduino Made Simple)');
   process.exit(2);
 }
+// Arduino Made Simple episodes live in uno/video/epNN; their IDE screens use vis "ide:<id>" (also Motion Canvas)
+const IS_UNO = ep.startsWith('uno');
 
 // segments that are Motion Canvas scenes even if script.json says otherwise
 const FORCE_VIS = {
   ep10: {s39: 'mc:code_full'},
 };
 
-const EP = path.join(ROOT, 'video', ep);
+const EP = IS_UNO ? path.join(ROOT, 'uno', 'video', 'ep' + ep.slice(3).padStart(2, '0')) : path.join(ROOT, 'video', ep);
 const OUT_DIR = path.join(HERE, '..', 'src', 'timing');
 const OUT = path.join(OUT_DIR, `${ep}.json`);
 
@@ -74,11 +76,11 @@ const scenes = {};
 let prev = null;
 order.forEach((sid, i) => {
   const v = force[sid] ?? segs[sid].vis;
-  if (!v.startsWith('mc:')) {
+  if (!(v.startsWith('mc:') || (IS_UNO && v.startsWith('ide:')))) {
     prev = null;
     return;
   }
-  const name = v.slice(3);
+  const name = v.slice(v.indexOf(':') + 1);
   const next = i + 1 < order.length ? segs[order[i + 1]].start : segs[sid].end + 1.5;
   const seg = {id: sid, abs: segs[sid].start, dur: next - segs[sid].start, words: segs[sid].words};
   if (prev === name && scenes[name]) scenes[name].segments.push(seg);

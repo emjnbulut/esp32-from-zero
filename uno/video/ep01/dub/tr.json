@@ -11,7 +11,7 @@
  "s10": "arduino nokta si si eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino İ Di İ ikiyi indirin.",
  "s11": "Windows'ta dosyayı çalıştırın ve kurulum adımlarını izleyin. Birkaç dakika sürebilir.",
  "s12": "Mac'te uygulamayı Uygulamalar klasörüne sürükleyin. Linux'ta AppImage dosyasını çalıştırılabilir yapın ve açın. Linux'ta port için bir ek adım daha var; açıklamada.",
- "s13": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Büyük beyaz sayfa ise kodunuzun yazılacağı yer.",
+ "s13": "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Ortadaki büyük sayfa ise kodunuzun yazılacağı yer.",
  "s14": "Şimdi kartı takın. Üstünde ON yazan yeşil bir ışık yanıyor. Bu güç ışığı: kart elektrik alıyor.",
  "s15": "Orijinal Uno'yu İ Di İ kendisi tanır. Arduino Uno yazısını ve kom üç gibi bir portu kalın harflerle görürsünüz.",
  "s16": "Klonlar biraz farklı. USB üzerinden konuşmak için her Uno'da küçük bir tercüman çip var. Orijinalinde Arduino ekibinin programladığı bir çip var. Çoğu klonda ise Ce Ha üç yüz kırk adlı daha ucuz bir çip kullanılıyor.",

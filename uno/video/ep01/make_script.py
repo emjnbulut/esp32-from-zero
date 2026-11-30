@@ -64,7 +64,7 @@ s("s09", "ide:site", "Now the software. Think of it as the workshop where you wr
   "Şimdi yazılım. Onu, kart için talimat yazdığınız bir atölye gibi düşünün. Adı Arduino IDE ve ücretsiz.",
   "Şimdi yazılım. Onu, kart için talimat yazdığınız bir atölye gibi düşünün. Adı Arduino İ Di İ ve ücretsiz.",
   chapter="Install the Arduino IDE")
-s("s10", "ide:download", "Go to arduino dot cc slash software, and download the latest Arduino IDE 2 for your system.",
+s("s10", "ide:site", "Go to arduino dot cc slash software, and download the latest Arduino IDE 2 for your system.",
   "arduino nokta cc eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino IDE 2'yi indirin.",
   "arduino nokta si si eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino İ Di İ ikiyi indirin.")
 s("s11", "ide:install_win", "On Windows, run the file and follow the installer. It can take a few minutes.",
@@ -74,8 +74,8 @@ s("s12", "ide:install_mac", "On a Mac, drag the app into your Applications folde
   "Mac'te uygulamayı Uygulamalar klasörüne sürükleyin. Linux'ta AppImage dosyasını çalıştırılabilir yapın ve açın. "
   "Linux'ta port için bir ek adım daha var; açıklamada.")
 s("s13", "ide:first_look", "Open it. On the left, a check mark and an arrow. Next to them, a box for choosing your "
-  "board. The big white page is where your code goes.",
-  "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Büyük beyaz sayfa ise "
+  "board. The big page in the middle is where your code goes.",
+  "Açın. Solda bir onay işareti ve bir ok var. Yanlarında kartınızı seçtiğiniz bir kutu. Ortadaki büyük sayfa ise "
   "kodunuzun yazılacağı yer.")
 
 # ---- chapter: plug in the board
