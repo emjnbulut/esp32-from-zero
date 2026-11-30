@@ -70,3 +70,4 @@ MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
   library downloads, Ep12 date, Ep6 level shifter.
 - ~05:55: merged Ep8 Simon sketches + SOURCES_EP10/11 (verified). Low-token mode: no subagents, no image reviews until Emin replies.
 - ~06:30: TR dub fit pass (17 lines shortened, worst x1.10), compose loudnorm -14 LUFS; TR + EN 720p previews sent. Remaining: IDE scene retime + bigger IDE window (Sonnet stopped), music, HI/PT/ES dubs, subtitles re-gen from new TR text.
+- ~07:30: all 4 dubs narrated + fitted (TR worst x1.10, PT/HI fit, ES only s03 'Paso a paso.' +0.8 s). Low-match s30/s38 retakes = numbers / English quote vs ASR, accepted. Next needs Emin: IDE retime (token-heavy subagent, stopped on his concern), music, 'onay veriyorum' meaning.

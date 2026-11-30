@@ -5,7 +5,7 @@
  "segments": {
   "s01": "Esta placa late como un corazón. La tuya también lo hará.",
   "s02": "Hasta hablará con tu PC. Sin experiencia: placa, cable y PC.",
-  "s03": "Vamos paso a paso.",
+  "s03": "Paso a paso.",
   "s04": "Esto es todo lo que necesitas. Primero, un Arduino Uno. Puede ser original, o un clon de un kit inicial. Ambos sirven.",
   "s05": "Segundo, un cable USB-B cuadrado, como el de impresoras.",
   "s06": "Clave: el cable debe llevar datos. Uno solo de carga enciende la placa, pero la PC no la ve.",
@@ -21,7 +21,7 @@
   "s16": "Los clones son distintos. Cada Uno tiene un chip traductor USB. El original usa el de Arduino; casi todos los clones, el CH340, más barato.",
   "s17": "Por eso el clon suele salir como Unknown. Nada está roto. Haz clic en Select other board and port, escribe Uno, elige Arduino Uno, el puerto, y pulsa OK.",
   "s18": "¿No sabes cuál es tu puerto? Desconecta la placa y mira cuál desaparece. Reconéctala. Ese es.",
-  "s19": "Si el clon no muestra puerto, falta el driver. Bájalo de WCH, el enlace está en la descripción. Instálalo y reconecta.",
+  "s19": "¿El clon no muestra puerto? Falta el driver de WCH; el enlace está en la descripción. Instálalo y reconecta.",
   "s20": "Pregunta: la luz verde enciende, pero no hay puerto. ¿Qué dos cosas probarías? Pausa y piensa.",
   "s21": "Un cable de datos. Y en un clon, el driver CH340.",
   "s22": "Tu primer programa. En el IDE, abre File > Examples > Basics > Blink. Arduino lo llama sketch.",
@@ -45,7 +45,7 @@
   "s40": "Uno: sin puerto. Usa cable de datos, prueba otro puerto USB, conecta directo sin hub, y en un clon, instala el driver.",
   "s41": "Dos: not in sync. Revisa placa y puerto en Tools. Cierra programas que usen el puerto, pulsa reset y libera los pines cero y uno.",
   "s42": "Tres: puerto ocupado. Otra ventana, como un Serial Monitor, lo usa. Ciérrala o reinicia.",
-  "s43": "Cuatro, en Linux: permission denied. Agrega tu usuario a dialout y vuelve a entrar.",
+  "s43": "Cuatro, en Linux: permission denied. Agrega tu usuario a dialout.",
   "s44": "Ahora puedes instalar Arduino IDE, conectar un Uno original o clon, subir un sketch y leer lo que dice la placa.",
   "s45": "La próxima, la placa mide distancia con sonido: un sensor de reversa.",
   "s46": "El código y todos los enlaces están en la descripción. ¿Qué paso tardó más? Comenta abajo."
