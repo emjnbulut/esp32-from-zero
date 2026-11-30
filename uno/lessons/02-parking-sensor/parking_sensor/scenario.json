@@ -1,0 +1,41 @@
+{ "ms": 6200,
+  "devices": [
+    { "type": "hcsr04", "trig": "D9", "echo": "D10",
+      "distance": [ {"t": 0, "cm": 80}, {"t": 800, "cm": 80},
+                    {"t": 801, "cm": 45}, {"t": 2000, "cm": 45},
+                    {"t": 2001, "cm": 35}, {"t": 3200, "cm": 35},
+                    {"t": 3201, "cm": 25}, {"t": 4400, "cm": 25},
+                    {"t": 4401, "cm": 10}, {"t": 5400, "cm": 10},
+                    {"t": 5401, "cm": 450}, {"t": 6200, "cm": 450} ] }
+  ],
+  "checks": [
+    { "from": 1000, "to": 2000, "pin": "D9", "pulseCount": 15, "tol": 2 },
+
+    { "at": 400, "pin": "D4", "is": 1 },
+    { "at": 400, "pin": "D3", "is": 0 },
+    { "at": 400, "pin": "D2", "is": 0 },
+    { "from": 100, "to": 750, "pin": "D8", "freqHz": 0, "tol": 0 },
+    { "from": 100, "to": 750, "pin": "D8", "pulseCount": 0, "tol": 0 },
+
+    { "from": 850, "to": 1950, "pin": "D8", "pulseCount": 207, "tol": 15 },
+
+    { "at": 2600, "pin": "D4", "is": 0 },
+    { "at": 2600, "pin": "D3", "is": 1 },
+    { "at": 2600, "pin": "D2", "is": 0 },
+    { "from": 2235, "to": 2295, "pin": "D8", "freqHz": 1000, "tol": 5 },
+    { "from": 2050, "to": 3150, "pin": "D8", "pulseCount": 212, "tol": 15 },
+
+    { "from": 3250, "to": 4350, "pin": "D8", "pulseCount": 397, "tol": 15 },
+
+    { "at": 4900, "pin": "D4", "is": 0 },
+    { "at": 4900, "pin": "D3", "is": 0 },
+    { "at": 4900, "pin": "D2", "is": 1 },
+    { "from": 4500, "to": 5350, "pin": "D8", "freqHz": 1000, "tol": 5 },
+    { "from": 4500, "to": 5350, "pin": "D8", "pulseCount": 850, "tol": 10 },
+
+    { "at": 5800, "pin": "D4", "is": 1 },
+    { "at": 5800, "pin": "D3", "is": 0 },
+    { "at": 5800, "pin": "D2", "is": 0 },
+    { "from": 5550, "to": 6150, "pin": "D8", "freqHz": 0, "tol": 0 },
+    { "from": 5550, "to": 6150, "pin": "D8", "pulseCount": 0, "tol": 0 }
+  ] }
