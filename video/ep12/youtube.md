@@ -11,7 +11,7 @@ Control Your ESP32 from Your Phone - No App, No Router | ESP32 From Zero #12
 Control your ESP32 from your phone, with no app, no cable and no home Wi-Fi: the board opens its own little network (like the hotspot on your phone), your phone joins it, and a tiny web page on the board becomes your remote. You'll meet softAP, a web page where every button is a link (like a restaurant menu with numbered dishes), the server.on() helpers that answer each link, the note after the question mark (like a note on an order slip) read with server.arg(), and a loop that keeps checking for knocks like a night guard. No new parts: it uses the color LED from episode 6 and the screen and buzzer from episode 10. Plus: the common problems ("no internet" and the password length), and your turn: add a party button.
 
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
-Previous episode: EP11_URL
+Previous episode: https://youtu.be/g_RVr4su9hI
 
 Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
@@ -39,7 +39,7 @@ ESP32'yi Telefonundan Kontrol Et - Uygulama Yok, Modem Yok | ESP32 From Zero #12
 ESP32'yi telefonundan kontrol et: uygulama yok, kablo yok, ev Wi-Fi'ı yok. Kart kendi küçük ağını açıyor (telefonundaki kişisel erişim noktası gibi), telefonun ona bağlanıyor ve kartın içindeki minik bir web sayfası uzaktan kumandan oluyor. softAP ile, her düğmesi bir bağlantı olan bir web sayfasıyla (numaralı yemekleri olan bir restoran menüsü gibi), her bağlantıya cevap veren server.on() yardımcılarıyla, soru işaretinden sonraki notla (sipariş fişindeki not gibi) ve server.arg() ile okunmasıyla, kapıyı çalan var mı diye bakan bir bekçi gibi loop ile tanışacaksın. Yeni parça yok: 6. bölümdeki renkli LED ile 10. bölümdeki ekran ve buzzer yeterli. Ayrıca: yaygın sorunlar ("internet yok" uyarısı ve şifre uzunluğu) ve sıra sende: bir parti düğmesi ekle.
 
 Yeni misin? Bölüm 1'den başla: https://youtu.be/RyR4OEA7ESA
-Önceki bölüm: EP11_URL
+Önceki bölüm: https://youtu.be/g_RVr4su9hI
 
 Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
