@@ -6,7 +6,10 @@
 //   { "ms": 3000,
 //     "inputs": [ {"t": 500, "pin": "D2", "value": 0}, {"t": 800, "analog": "A0", "volts": 2.5} ],
 //     "devices": [ {"type": "hcsr04", "trig": "D9", "echo": "D10",
-//                   "distance": [{"t": 0, "cm": 50}, {"t": 2000, "cm": 10}]} ],
+//                   "distance": [{"t": 0, "cm": 50}, {"t": 2000, "cm": 10}]},
+//                  {"type": "lcd_i2c", "addr": "0x27"},
+//                  {"type": "keypad4x4", "rows": ["D9","D8","D7","D6"], "cols": ["D5","D4","D3","D2"],
+//                   "keys": [{"t": 500, "key": "1", "ms": 120}]} ],
 //     "checks": [ {"at": 1500, "pin": "D13", "is": 1},
 //                 {"from": 1000, "to": 2000, "pin": "D9", "duty": 0.5, "tol": 0.08},
 //                 {"from": 0, "to": 3000, "pin": "D13", "toggles": 3, "tol": 1},
@@ -14,6 +17,8 @@
 //                 {"from": 50, "to": 450, "pin": "D9", "servoAngle": 90, "tol": 4},
 //                 {"from": 100, "to": 600, "pin": "D8", "pulseCount": 500, "tol": 2},
 //                 {"from": 100, "to": 600, "pin": "D8", "freqHz": 1000, "tol": 5},
+//                 {"lcdAt": 1000, "line": 0, "text": "SAFE LOCKED"},
+//                 {"lcdIncludes": "OPEN"},
 //                 {"serialIncludes": "Hello"} ] }
 //
 // Unconnected input pins read LOW unless the sketch enables INPUT_PULLUP (then HIGH) or a scenario drives them.
@@ -23,7 +28,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   CPU, avrInstruction, AVRTimer, timer0Config, timer1Config, timer2Config, AVRIOPort, portBConfig, portCConfig,
-  portDConfig, AVRUSART, usart0Config, AVRADC, adcConfig, AVREEPROM, EEPROMMemoryBackend, eepromConfig, PinState,
+  portDConfig, AVRUSART, usart0Config, AVRADC, adcConfig, AVREEPROM, EEPROMMemoryBackend, eepromConfig, AVRTWI,
+  twiConfig, PinState,
 } from 'avr8js';
 
 const HZ = 16e6;
@@ -65,6 +71,19 @@ const ports = { B: new AVRIOPort(cpu, portBConfig), C: new AVRIOPort(cpu, portCC
 const usart = new AVRUSART(cpu, usart0Config, HZ);
 const adc = new AVRADC(cpu, adcConfig);
 new AVREEPROM(cpu, new EEPROMMemoryBackend(1024), eepromConfig);
+const twi = new AVRTWI(cpu, twiConfig, HZ);
+const twiSlaves = new Map();
+let activeTwiSlave = null;
+twi.eventHandler = {
+  start: () => twi.completeStart(),
+  stop: () => { activeTwiSlave = null; twi.completeStop(); },
+  connectToSlave: (addr) => { activeTwiSlave = twiSlaves.get(addr) ?? null; twi.completeConnect(!!activeTwiSlave); },
+  writeByte: (val) => {
+    if (activeTwiSlave) { activeTwiSlave.write(val); twi.completeWrite(true); }
+    else twi.completeWrite(false);
+  },
+  readByte: () => twi.completeRead(activeTwiSlave?.read ? activeTwiSlave.read() : 0xff),
+};
 let serial = '';
 usart.onByteTransmit = (b) => { serial += String.fromCharCode(b); };
 
@@ -147,8 +166,109 @@ function attachHcsr04(dev) {
   });
 }
 
+let lcdLog = null;
+
+function attachLcdI2c(dev) {
+  const addr = dev.addr === undefined ? 0x27 : typeof dev.addr === 'string' ? parseInt(dev.addr, 0) : Number(dev.addr);
+  if (twiSlaves.has(addr)) throw new Error(`Duplicate I2C slave at 0x${addr.toString(16)}`);
+
+  const ddram = new Array(128).fill(' ');
+  let ac = 0, entryInc = 1, entryShift = false, displayShift = 0, inCgram = false;
+  let fourBit = false, highNibble = null, prevEn = 0, lastByte = 0xff;
+
+  const snapLines = () => [0x00, 0x40].map((base) => {
+    let s = '';
+    for (let i = 0; i < 16; i++) s += ddram[base + ((i + displayShift) % 40)];
+    return s;
+  });
+  lcdLog = [{ t: 0, lines: snapLines() }];
+  const recordLcd = () => {
+    const lines = snapLines();
+    const prev = lcdLog[lcdLog.length - 1].lines;
+    if (lines[0] !== prev[0] || lines[1] !== prev[1]) lcdLog.push({ t: ms(), lines });
+  };
+  const stepAc = (dir) => {
+    if (dir > 0) ac = ac === 0x27 ? 0x40 : ac === 0x67 ? 0x00 : (ac + 1) & 0x7f;
+    else ac = ac === 0x00 ? 0x67 : ac === 0x40 ? 0x27 : (ac - 1) & 0x7f;
+  };
+  const execByte = (byte, rs) => {
+    if (rs) {
+      if (!inCgram) {
+        ddram[ac] = byte >= 0x20 && byte <= 0x7e ? String.fromCharCode(byte) : ' ';
+        if (entryShift) displayShift = (displayShift + entryInc + 40) % 40;
+        stepAc(entryInc);
+        recordLcd();
+      }
+      return;
+    }
+    if (byte === 0x01) { ddram.fill(' '); ac = 0; displayShift = 0; inCgram = false; recordLcd(); }
+    else if ((byte & 0xfe) === 0x02) { ac = 0; displayShift = 0; inCgram = false; recordLcd(); }
+    else if ((byte & 0xfc) === 0x04) { entryInc = byte & 0x02 ? 1 : -1; entryShift = !!(byte & 0x01); }
+    else if ((byte & 0xf0) === 0x10) {
+      if (byte & 0x08) displayShift = (displayShift + (byte & 0x04 ? -1 : 1) + 40) % 40;
+      else stepAc(byte & 0x04 ? 1 : -1);
+      recordLcd();
+    } else if ((byte & 0xe0) === 0x20) { inCgram = false; fourBit = !(byte & 0x10); highNibble = null; }
+    else if ((byte & 0xc0) === 0x40) { inCgram = true; }
+    else if (byte & 0x80) { inCgram = false; ac = byte & 0x7f; }
+  };
+
+  twiSlaves.set(addr, {
+    read: () => lastByte,
+    write: (val) => {
+      lastByte = val;
+      const en = (val >> 2) & 1, rw = (val >> 1) & 1, rs = val & 1, nib = (val >> 4) & 0x0f;
+      if (prevEn === 1 && en === 0 && rw === 0) {
+        if (!fourBit) execByte(nib << 4, rs);
+        else if (highNibble === null) highNibble = nib;
+        else { const b = (highNibble << 4) | nib; highNibble = null; execByte(b, rs); }
+      }
+      prevEn = en;
+    },
+  });
+}
+
+const KEYPAD_KEYS = '123A456B789C*0#D';
+
+function attachKeypad4x4(dev) {
+  const rows = dev.rows ?? ['D9', 'D8', 'D7', 'D6'];
+  const cols = dev.cols ?? ['D5', 'D4', 'D3', 'D2'];
+  if (rows.length !== 4 || cols.length !== 4) throw new Error('keypad4x4 requires 4 rows and 4 cols');
+  const rowPins = rows.map(pinRef), colPins = cols.map(pinRef);
+  cols.forEach((c) => extPins.add(c));
+  const held = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+
+  const update = () => {
+    for (let c = 0; c < 4; c++) {
+      const [cp, cb] = colPins[c];
+      let pulledLow = false;
+      for (let r = 0; r < 4; r++) {
+        if (held[r][c] > 0 && ports[rowPins[r][0]].pinState(rowPins[r][1]) === PinState.Low) { pulledLow = true; break; }
+      }
+      const val = pulledLow ? 0 : ports[cp].pinState(cb) === PinState.InputPullUp ? 1 : 0;
+      ports[cp].setPin(cb, !!val);
+      recordEdge(cols[c], val);
+    }
+  };
+
+  for (const p of new Set([...rowPins, ...colPins].map(([pn]) => pn))) ports[p].addListener(update);
+  update();
+
+  for (const ev of dev.keys ?? []) {
+    const idx = KEYPAD_KEYS.indexOf(ev.key);
+    if (idx < 0) throw new Error(`Unknown keypad key: ${ev.key}`);
+    const r = Math.floor(idx / 4), c = idx % 4;
+    const durCycles = Math.max(1, Math.round((ev.ms ?? 100) * 1000 * US_CYCLES));
+    const press = () => { held[r][c]++; update(); cpu.addClockEvent(() => { held[r][c]--; update(); }, durCycles); };
+    if ((ev.t ?? 0) <= 0) press();
+    else cpu.addClockEvent(press, Math.round(ev.t * 1000 * US_CYCLES));
+  }
+}
+
 for (const dev of scenario.devices ?? []) {
   if (dev.type === 'hcsr04') attachHcsr04(dev);
+  else if (dev.type === 'lcd_i2c') attachLcdI2c(dev);
+  else if (dev.type === 'keypad4x4') attachKeypad4x4(dev);
   else throw new Error(`Unknown device type: ${dev.type}`);
 }
 
@@ -194,13 +314,25 @@ function freqHz(n, a, b) {
   const dt = rises[rises.length - 1] - rises[0];
   return dt > 0 ? ((rises.length - 1) * 1000) / dt : 0;
 }
+function lcdLinesAt(tMs) {
+  let snap = lcdLog[0].lines;
+  for (const s of lcdLog) { if (s.t > tMs) break; snap = s.lines; }
+  return snap;
+}
 
 // ---- report --------------------------------------------------------------------------------
 const results = [];
 for (const c of scenario.checks ?? []) {
   let ok = false, got;
   if (c.serialIncludes !== undefined) { ok = serial.includes(c.serialIncludes); got = ok ? 'found' : 'missing'; }
-  else if (c.is !== undefined) { got = levelAt(c.pin, c.at); ok = got === c.is; }
+  else if (c.lcdAt !== undefined) {
+    const line = c.line ?? 0;
+    got = lcdLog ? lcdLinesAt(c.lcdAt)[line]?.trim() ?? null : null;
+    ok = got === c.text;
+  } else if (c.lcdIncludes !== undefined) {
+    ok = !!lcdLog && lcdLog.some((s) => s.lines[0].includes(c.lcdIncludes) || s.lines[1].includes(c.lcdIncludes));
+    got = ok ? 'found' : 'missing';
+  } else if (c.is !== undefined) { got = levelAt(c.pin, c.at); ok = got === c.is; }
   else if (c.duty !== undefined) { got = +duty(c.pin, c.from, c.to).toFixed(3); ok = Math.abs(got - c.duty) <= (c.tol ?? 0.05); }
   else if (c.toggles !== undefined) { got = toggles(c.pin, c.from, c.to); ok = Math.abs(got - c.toggles) <= (c.tol ?? 0); }
   else if (c.servoUs !== undefined) {
@@ -230,6 +362,11 @@ for (const n of active) {
   console.log(`    ${n.padEnd(4)} ${String(e.length).padStart(6)} edges   duty ${(d * 100).toFixed(1)}%   first ${e.slice(0, 4).map(([t, v]) => `${v}@${t.toFixed(0)}`).join(' ')}`);
 }
 if (serial) console.log('    serial: ' + JSON.stringify(serial.length > 400 ? serial.slice(0, 400) + '...' : serial));
+if (lcdLog) {
+  const finalLines = lcdLog[lcdLog.length - 1].lines;
+  console.log(`    lcd[0]: ${JSON.stringify(finalLines[0].trimEnd())}`);
+  console.log(`    lcd[1]: ${JSON.stringify(finalLines[1].trimEnd())}`);
+}
 for (const r of results) console.log(`    ${r.ok ? 'PASS' : 'FAIL'}  ${JSON.stringify(r)}`);
-if (opt('--json')) fs.writeFileSync(opt('--json'), JSON.stringify({ totalMs, serial, edges, results }, null, 1));
+if (opt('--json')) fs.writeFileSync(opt('--json'), JSON.stringify({ totalMs, serial, edges, ...(lcdLog ? { lcdLog } : {}), results }, null, 1));
 process.exit(results.every((r) => r.ok) ? 0 : 1);

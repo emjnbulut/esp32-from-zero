@@ -1,0 +1,12 @@
+{ "ms": 1200,
+  "devices": [
+    { "type": "lcd_i2c", "addr": "0x27" }
+  ],
+  "checks": [
+    { "lcdAt": 300, "line": 0, "text": "SAFE LOCKED" },
+    { "lcdAt": 300, "line": 1, "text": "CODE: ****" },
+    { "lcdAt": 900, "line": 0, "text": "OPEN" },
+    { "lcdAt": 900, "line": 1, "text": "DOOR UNLOCKED" },
+    { "lcdIncludes": "SAFE LOCKED" },
+    { "lcdIncludes": "OPEN" }
+  ] }
