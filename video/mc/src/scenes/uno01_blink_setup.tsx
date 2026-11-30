@@ -5,7 +5,7 @@
 import {makeScene2D, Rect} from '@motion-canvas/2d';
 import {all, createRef} from '@motion-canvas/core';
 import {
-  addUnoBackdrop, BoardIcon, Callout, Chip, exact, IdeWindow, popIn, SeriesTheme as UT, unoDrift, until, windowIn,
+  addUnoBackdrop, codeCam, focusLines, BoardIcon, Callout, Chip, exact, IdeWindow, popIn, SeriesTheme as UT, unoDrift, until, windowIn,
 } from '../lib/uno';
 import {atWord, timingUno} from '../lib/uno';
 import {BLINK} from '../lib/unoSketches';
@@ -28,13 +28,14 @@ export default makeScene2D(exact(DUR, function* (view) {
   const [ox] = ide.spanBox(3, 'OUTPUT');
   view.add(<Chip refNode={pin} text={TXT.pin} color={UT.pcbLight} solid size={34} x={px} y={py + 52} hidden />);
   view.add(<Chip refNode={out} text={TXT.out} color={UT.copperLight} solid size={34} x={ox + 130} y={py + 52} hidden />);
-  const board = new BoardIcon({x: 580, y: 70, scale: 0.9});
+  const board = new BoardIcon({x: 250, y: 90, scale: 0.62});
   view.add(board.node());
   board.root().opacity(0);
-  const call = new Callout({label: TXT.label, at: [600, -95], to: [590, -25], size: 50});
+  const call = new Callout({label: TXT.label, at: [270, -150], to: [262, -60], size: 44});
   view.add(call.node());
 
-  yield* windowIn(ide);
+  const cam = codeCam(view, [grid]);
+  yield* all(windowIn(ide), focusLines(cam, ide, 2, 5, 1.6, 0.8));
   yield* atWord(T, 'pinMode', 1.1, 0.3);
   yield* ide.hl(3);
   yield* atWord(T, 'thirteen', 1.9, 0.1);

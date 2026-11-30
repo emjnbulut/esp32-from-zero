@@ -165,13 +165,28 @@ k.box("lap_keys", (250, 95, 0.6), (0, 20, 12.3), k.mat("lap_keys", "#15181d", 0.
 scr = k.empty("lap_scr", (0, 105, 12), lap)
 scr.rotation_euler = (math.radians(105), 0, 0)
 k.box("lap_lid", (300, 200, 6), (0, 100, 0), alu, scr, bevel=6)
-k.box("lap_panel", (280, 172, 0.5), (0, 104, 3.3), emit("lap_screen", "#14284a", 3.0), scr, bevel=2)
+k.box("lap_panel", (280, 172, 0.5), (0, 104, 3.3), emit("lap_screen", "#10141b", 1.6), scr, bevel=2)
 lap.rotation_euler = (0, 0, math.radians(-25))
-# serial text lines on the laptop screen (cold_talk): thin glowing bars that appear one per second
+# laptop screen = a small Serial Monitor (cold_talk): readable lines appear one by one, like the real sketch output
+LAP_UI = [k.box("lap_bar", (280, 18, 0.4), (0, 181, 3.6), emit("lap_bar", "#232935", 1.6), scr, bevel=1)]
+LAP_UI.append(k.text("lap_title", "Serial Monitor", 9.5, (-128, 181, 3.9), emit("lap_title", "#c8d2e0", 4.0), scr, align="LEFT", bold=True))
+SERIAL_TXT = ["Hello! I am your Arduino.", "Seconds awake: 1", "Seconds awake: 2", "Seconds awake: 3",
+              "Seconds awake: 4", "Seconds awake: 5", "Seconds awake: 6"]
 LINES = []
-for i in range(6):
-    b = k.box(f"lap_line{i}", (110 - 30 * (i % 2), 9, 0.3), (-70, 160 - i * 16, 3.7), emit(f"lap_line{i}", "#9ff3ea", 9.0), scr)
+for i, body in enumerate(SERIAL_TXT):
+    b = k.text(f"lap_line{i}", body, 14.0 if i == 0 else 12.5, (-126, 156 - i * 19.5, 3.8),
+               emit(f"lap_line{i}", "#ffd08a" if i == 0 else "#9ff3ea", 7.0), scr, align="LEFT", bold=(i == 0))
     LINES.append(b)
+
+
+def screen_frame():
+    """World (mm) centre of the laptop screen and its facing direction."""
+    bpy.context.view_layer.update()
+    mw = scr.matrix_world
+    c = (mw @ V((0, 110, 3.3))) / MM
+    n = (mw.to_3x3() @ V((0, 0, 1))).normalized()
+    return c, n
+
 
 # ---- loose USB cable (need_cable): a second plug lying on the mat, rotating toward the camera
 loose = k.empty("loose", (40, -70, 7))
@@ -362,6 +377,8 @@ def base(t, plugged=True, on=True, lapon=False, clone_on=False, hc_on=False, xr=
     led("clone", "ON", clone_on, 9.0)
     for i, ln in enumerate(LINES):
         ln.hide_render = True
+    for ob in LAP_UI:
+        ob.hide_render = True
 
 
 # ======================================================================= shots
@@ -370,22 +387,35 @@ def shot_spec(sh):
     wt = lambda w, n=0: word_t(sh, w, n)  # noqa: E731
     sfx = []
 
-    if sid == "cold_heartbeat":   # slow push from the hero view down to the beating L LED
-        camf = cam_path([(0, BC + V((-120, -170, 150)), BC), (dur, LED_L + V((-22, -46, 40)), LED_L)])
+    if sid == "cold_heartbeat":   # open ON the beating L LED (macro), hold two beats, then pull back to the whole board
+        hold = min(2.6, dur * 0.4)
+        camf = cam_path([(0, LED_L + V((-16, -34, 26)), LED_L), (hold, LED_L + V((-20, -42, 32)), LED_L),
+                         (dur, BC + V((-120, -170, 150)), BC)])
 
         def st(t):
             base(t)
-            led("orig", "L", heartbeat(t), 9.0)
+            led("orig", "L", heartbeat(t), 13.0)
         return camf, st, sfx
 
-    if sid == "cold_talk":        # laptop appears behind; one serial line per second, TX blinks with each line
-        camf = orbit(V((-105, 95, 40)), 600, 290, -72, -58, dur)
+    if sid == "cold_talk":        # close on the laptop screen: serial lines appear; on "just the board..." pull back wide
+        c, n = screen_frame()
+        mid = (c + BC) * 0.5
+        side = V((n.y, -n.x, 0)).normalized()
+        close0 = c + n * 470 + side * 30 + V((0, 0, 20))
+        close1 = c + n * 400 + side * 10 + V((0, 0, 14))
+        tj = min(max(1.5, wt("just") - 0.5), dur - 2.0)
+        aim = mid * 0.6 + BC * 0.4 + V((0, 0, 45))      # board + cable + laptop all in frame
+        wide = aim + V((230, -600, 360))
+        camf = cam_path([(0, close0, c), (tj, close1, c), (min(dur, tj + 1.8), wide, aim),
+                         (dur, wide + V((-40, 25, -15)), aim)])
 
         def st(t):
             base(t, lapon=True)
-            led("orig", "TX", tx_burst(t), 9.0)
+            for ob in LAP_UI:
+                ob.hide_render = False
+            led("orig", "TX", tx_burst(t, 0.8), 9.0)
             for i, ln in enumerate(LINES):
-                ln.hide_render = t < 0.4 + i * 1.0
+                ln.hide_render = t < 0.25 + i * 0.8
         return camf, st, sfx
 
     if sid == "cold_title":       # crane up to a clean top view; the title is composited in 2D
@@ -396,10 +426,14 @@ def shot_spec(sh):
             led("orig", "L", heartbeat(t), 9.0)
         return camf, st, sfx
 
-    if sid == "need_uno":         # original and clone side by side
+    if sid == "need_uno":         # close on the original, glide to the clone, pull back to both on "Both work"
         mid = V((79, 27, 4))
-        camf = cam_path([(0, mid + V((-60, -230, 190)), mid), (dur, mid + V((40, -210, 170)), mid)])
+        oc, cc = BC, mid * 2 - BC
         to, tc = wt("original"), wt("clone")
+        tb = min(max(tc + 1.2, wt("Both") - 0.3), dur - 0.8)
+        camf = cam_path([(0, oc + V((-50, -150, 120)), oc), (to + 0.6, oc + V((-30, -125, 100)), oc),
+                         (tc + 0.5, cc + V((-30, -125, 100)), cc), (tb, cc + V((-20, -135, 105)), cc),
+                         (min(dur, tb + 1.4), mid + V((-10, -230, 185)), mid), (dur, mid + V((10, -220, 175)), mid)])
 
         def st(t):
             base(t, plugged=False, on=False, clone_on=True)

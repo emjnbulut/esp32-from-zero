@@ -3,7 +3,7 @@
  * the CH340 driver.
  */
 import {Line, makeScene2D, Rect, Txt} from '@motion-canvas/2d';
-import {createRef} from '@motion-canvas/core';
+import {all, createRef} from '@motion-canvas/core';
 import {
   addUnoBackdrop, Chip, exact, PlugIcon, popIn, SeriesTheme as UT, unoDrift, unoHeadline, until,
 } from '../lib/uno';
@@ -41,9 +41,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   const h1 = unoHeadline(TXT.head);
   view.add(h1.node());
 
-  yield* h1.in();
-  yield* atWord(T, 'data', 0.2, 0.0);
-  yield* popIn(a(), 0.45);
+  yield* all(h1.in(), popIn(a(), 0.45));
   yield* atWord(T, 'And', 3.5, 0.3);
   yield* popIn(b(), 0.45);
   yield* until(DUR);

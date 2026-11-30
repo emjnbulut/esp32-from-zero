@@ -1110,6 +1110,38 @@ export class IdeWindow {
 }
 
 /** Transition: the window slides/pops in. */
+/**
+ * Phone-readable code: wrap everything already in the view (except `keep`, e.g. the backdrop grid) in a Camera,
+ * so a scene can push in on the lines being explained. Call it after the scene's nodes are added.
+ */
+export function codeCam(view: View2D, keep: Reference<Node>[] = []): Reference<Node> {
+  // a plain wrapper Node (not <Camera>): its transform is part of every child's world matrix, so cached nodes
+  // (shadows, glows) stay correct
+  const cam = createRef<Node>();
+  const kids = view.children().filter(c => !keep.some(k => k() === c));
+  view.add(<Node ref={cam} />);
+  kids.forEach(k => k.remove());
+  cam().add(kids);
+  return cam;
+}
+
+/**
+ * Push in on code lines a..b. The left edge of the frame sits just left of the line numbers (unless `cx` is
+ * given); y centres the lines. `zoom` 1.6 turns a 28 px code font into ~45 px on screen.
+ */
+export function* focusLines(cam: Reference<Node>, ide: IdeWindow, a: number, b = a, zoom = 1.6, dur = 0.7, cx?: number, dy = 0): ThreadGenerator {
+  const hw = 960 / zoom, hh = 540 / zoom;
+  const x = cx ?? -790 + hw;
+  const top = -540 + hh, bot = 540 - hh;
+  const y = Math.min(bot, Math.max(top, (ide.lineY(a) + ide.lineY(b)) / 2 + dy));
+  yield* all(cam().scale(zoom, dur, easeInOutCubic), cam().position([-x * zoom, -y * zoom], dur, easeInOutCubic));
+}
+
+/** Back to the full window. */
+export function* focusReset(cam: Reference<Node>, dur = 0.6): ThreadGenerator {
+  yield* all(cam().scale(1, dur, easeInOutCubic), cam().position([0, 0], dur, easeInOutCubic));
+}
+
 export function* windowIn(ide: IdeWindow, dur = 0.5): ThreadGenerator {
   ide.root().opacity(0);
   ide.root().scale(0.94);
