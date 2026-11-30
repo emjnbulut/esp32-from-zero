@@ -66,9 +66,22 @@ def windows(ep: Path, sched: dict):
     Only for episodes whose script.json says "music": "results"; None = the old bed under the whole episode."""
     import json
     script = json.loads((ep / "script.json").read_text(encoding="utf-8"))
-    if script.get("music") != "results":
-        return None
     segs = sched["segments"]
+    if script.get("music") != "results":
+        # Uno style: segments flagged music="results" (cold open + outro) are the only places with music
+        flagged = [s["id"] for s in script.get("segments", []) if s.get("music") == "results" and s.get("id") in segs]
+        if not flagged:
+            return None
+        win = []
+        for sid in flagged:
+            a, b = segs[sid]["start"] - 0.5, segs[sid]["end"] + 0.5
+            if win and a <= win[-1][1] + 1.0:  # merge neighbours so the music does not dip between lines
+                win[-1] = (win[-1][0], b)
+            else:
+                win.append((max(0.0, a), b))
+        if flagged[-1] == list(segs)[-1]:
+            win[-1] = (win[-1][0], sched["duration"] + 1.0)
+        return win
     win = []
     if script.get("sting_after") in segs:
         win.append((0.0, segs[script["sting_after"]]["end"] + 0.5))
