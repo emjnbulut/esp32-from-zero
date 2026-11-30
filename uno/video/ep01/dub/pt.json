@@ -15,7 +15,7 @@
   "s10": "Acesse arduino ponto cc barra software e baixe o último Arduino IDE 2 para seu sistema.",
   "s11": "No Windows, rode o arquivo e siga o instalador. Pode levar alguns minutos.",
   "s12": "No Mac, arraste o app para a pasta Applications. No Linux, torne o arquivo AppImage executável e rode. O Linux tem um passo extra para a porta, está na descrição.",
-  "s13": "Abra. À esquerda, um visto e uma seta. Ao lado, uma caixa para escolher a placa. A página branca grande é onde vai o código.",
+  "s13": "Abra. À esquerda, um visto e uma seta. Ao lado, uma caixa para escolher a placa. A página grande no meio é onde vai o código.",
   "s14": "Agora ligue a placa. Uma luz verde acende, marcada ON. É a luz de energia: a placa está alimentada.",
   "s15": "Com um Uno original, a IDE reconhece sozinha. Você verá Arduino Uno e uma porta, tipo COM3, em negrito.",
   "s16": "Clones são um pouco diferentes. Para falar via USB, todo Uno tem um chip tradutor. O original usa um da equipe Arduino. A maioria dos clones usa um chip mais barato, o CH340.",

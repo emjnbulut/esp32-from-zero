@@ -14,7 +14,7 @@
   "s10": "Buka arduino.cc/software, lalu unduh Arduino IDE 2 terbaru untuk sistemmu.",
   "s11": "Di Windows, jalankan filenya dan ikuti installer. Ini bisa memakan beberapa menit.",
   "s12": "Di Mac, seret aplikasi ke folder Applications. Di Linux, buat file AppImage executable lalu jalankan. Linux punya satu langkah tambahan untuk port; ada di deskripsi.",
-  "s13": "Buka aplikasinya. Di kiri ada tanda centang dan panah. Di sebelahnya kotak untuk memilih board. Halaman putih besar adalah tempat kodemu.",
+  "s13": "Buka aplikasinya. Di kiri ada tanda centang dan panah. Di sebelahnya kotak untuk memilih board. Halaman besar di tengah adalah tempat kodemu.",
   "s14": "Sekarang colokkan board. Lampu hijau bertuliskan ON menyala. Itu lampu daya: board sudah mendapat listrik.",
   "s15": "Dengan Uno asli, IDE mengenalinya sendiri. Kamu akan melihat Arduino Uno dan sebuah port, seperti COM3, tercetak tebal.",
   "s16": "Klon agak berbeda. Untuk berbicara lewat USB, setiap Uno punya chip penerjemah kecil. Yang asli memakai chip buatan tim Arduino. Kebanyakan klon memakai chip lebih murah bernama CH340.",

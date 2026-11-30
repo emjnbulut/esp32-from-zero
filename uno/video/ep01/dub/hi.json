@@ -15,7 +15,7 @@
   "s10": "arduino dot cc slash software पर जाएँ, अपने system का नया Arduino IDE 2 download करें।",
   "s11": "Windows में file चलाएँ, installer के steps पूरे करें। कुछ मिनट लगेंगे।",
   "s12": "Mac पर app को Applications folder में डालें। Linux में AppImage को executable बना कर चलाएँ। Linux में port के लिए एक extra step है, वो description में है।",
-  "s13": "इसे खोलें। बाईं ओर एक tick और एक arrow है। बगल में board चुनने का box। बड़ा सफ़ेद हिस्सा है जहाँ आप code लिखते हैं।",
+  "s13": "इसे खोलें। बाईं ओर एक tick और एक arrow है। बगल में board चुनने का box। बीच का बड़ा हिस्सा है जहाँ आप code लिखते हैं।",
   "s14": "अब board लगाएँ। ON लिखी एक हरी light जलेगी। ये power light है, board को power मिल रही है।",
   "s15": "Original Uno को IDE अपने आप पहचान लेता है। आपको bold में Arduino Uno और COM3 जैसा port दिखेगा।",
   "s16": "Clones थोड़े अलग हैं। USB से बात करने के लिए हर Uno में एक छोटी translator chip होती है। Original में Arduino टीम की chip है। ज़्यादातर clones में सस्ती CH340 chip होती है।",

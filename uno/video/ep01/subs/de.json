@@ -14,7 +14,7 @@
   "s10": "Geh auf arduino.cc/software und lade die neueste Arduino IDE 2 für dein System herunter.",
   "s11": "Unter Windows startest du die Datei und folgst dem Installer. Das kann ein paar Minuten dauern.",
   "s12": "Auf dem Mac ziehst du die App in den Programme-Ordner. Unter Linux machst du das AppImage ausführbar und startest es. Linux hat einen Extraschritt für den Port; der steht in der Beschreibung.",
-  "s13": "Öffne sie. Links ein Häkchen und ein Pfeil. Daneben ein Feld zur Board-Auswahl. Die große weiße Fläche ist für deinen Code.",
+  "s13": "Öffne sie. Links ein Häkchen und ein Pfeil. Daneben ein Feld zur Board-Auswahl. Die große Fläche in der Mitte ist für deinen Code.",
   "s14": "Schließ jetzt das Board an. Eine grüne LED leuchtet auf, beschriftet mit ON. Das ist die Power-LED: Das Board bekommt Strom.",
   "s15": "Einen originalen Uno erkennt die IDE von selbst. Du siehst Arduino Uno und einen Port wie COM3 fett gedruckt.",
   "s16": "Klone sind etwas anders. Für USB hat jeder Uno einen kleinen Übersetzer-Chip. Das Original nutzt einen vom Arduino-Team programmierten. Die meisten Klone nutzen einen günstigeren Chip namens CH340.",

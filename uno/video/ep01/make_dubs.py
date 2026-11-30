@@ -51,7 +51,7 @@ HI = [
     # s12
     "Mac पर app को Applications folder में डालें। Linux में AppImage को executable बना कर चलाएँ। Linux में port के लिए एक extra step है, वो description में है।",
     # s13
-    "इसे खोलें। बाईं ओर एक tick और एक arrow है। बगल में board चुनने का box। बड़ा सफ़ेद हिस्सा है जहाँ आप code लिखते हैं।",
+    "इसे खोलें। बाईं ओर एक tick और एक arrow है। बगल में board चुनने का box। बीच का बड़ा हिस्सा है जहाँ आप code लिखते हैं।",
     # s14
     "अब board लगाएँ। ON लिखी एक हरी light जलेगी। ये power light है, board को power मिल रही है।",
     # s15
@@ -146,7 +146,7 @@ PT = [
     # s12
     "No Mac, arraste o app para a pasta Applications. No Linux, torne o arquivo AppImage executável e rode. O Linux tem um passo extra para a porta, está na descrição.",
     # s13
-    "Abra. À esquerda, um visto e uma seta. Ao lado, uma caixa para escolher a placa. A página branca grande é onde vai o código.",
+    "Abra. À esquerda, um visto e uma seta. Ao lado, uma caixa para escolher a placa. A página grande no meio é onde vai o código.",
     # s14
     "Agora ligue a placa. Uma luz verde acende, marcada ON. É a luz de energia: a placa está alimentada.",
     # s15
@@ -241,7 +241,7 @@ ES = [
     # s12
     "En Mac, arrastra la app a tu carpeta Applications. En Linux, haz ejecutable el AppImage y ábrelo. Linux tiene un paso extra para el puerto, está en la descripción.",
     # s13
-    "Ábrelo. A la izquierda, una palomita y una flecha. Al lado, la caja para elegir tu placa. La hoja blanca grande es para tu código.",
+    "Ábrelo. A la izquierda, una palomita y una flecha. Al lado, la caja para elegir tu placa. La hoja grande del centro es para tu código.",
     # s14
     "Ahora conecta la placa. Se enciende una luz verde, marcada ON. Es de energía: la placa tiene corriente.",
     # s15

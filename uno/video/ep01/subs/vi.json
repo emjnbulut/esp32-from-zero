@@ -14,7 +14,7 @@
   "s10": "Vào arduino.cc/software, và tải bản Arduino IDE 2 mới nhất cho hệ thống của bạn.",
   "s11": "Trên Windows, chạy tệp và làm theo trình cài đặt. Việc này có thể mất vài phút.",
   "s12": "Trên Mac, kéo ứng dụng vào thư mục Applications. Trên Linux, cấp quyền thực thi cho tệp AppImage rồi chạy. Linux có thêm một bước cho cổng; hướng dẫn nằm trong phần mô tả.",
-  "s13": "Mở nó lên. Bên trái có dấu tick và mũi tên. Bên cạnh là ô chọn bo mạch. Trang trắng lớn là nơi viết mã.",
+  "s13": "Mở nó lên. Bên trái có dấu tick và mũi tên. Bên cạnh là ô chọn bo mạch. Trang lớn ở giữa là nơi viết mã.",
   "s14": "Giờ cắm bo mạch vào. Một đèn xanh lá bật sáng, có chữ ON. Đó là đèn nguồn: bo mạch đang có điện.",
   "s15": "Với Uno bản gốc, IDE tự nhận diện được. Bạn sẽ thấy Arduino Uno và một cổng, như COM3, được in đậm.",
   "s16": "Bản sao hơi khác một chút. Để nói chuyện qua USB, mọi Uno đều có một chip phiên dịch nhỏ. Bản gốc dùng chip do đội ngũ Arduino lập trình. Hầu hết bản sao dùng chip rẻ hơn tên là CH340.",

@@ -14,7 +14,7 @@
   "s10": "Va sur arduino.cc/software et télécharge la dernière version d'Arduino IDE 2 pour ton système.",
   "s11": "Sous Windows, lance le fichier et suis l'installateur. Cela peut prendre quelques minutes.",
   "s12": "Sur Mac, glisse l'application dans le dossier Applications. Sous Linux, rends le fichier AppImage exécutable et lance-le. Linux a une étape en plus pour le port ; elle est en description.",
-  "s13": "Ouvre-le. À gauche, une coche et une flèche. À côté, une case pour choisir ta carte. La grande page blanche accueille ton code.",
+  "s13": "Ouvre-le. À gauche, une coche et une flèche. À côté, une case pour choisir ta carte. La grande page au centre accueille ton code.",
   "s14": "Branche maintenant la carte. Une LED verte s'allume, marquée ON. C'est le voyant d'alimentation : la carte reçoit du courant.",
   "s15": "Avec un Uno original, l'IDE le reconnaît tout seul. Tu verras Arduino Uno et un port, comme COM3, en gras.",
   "s16": "Les clones sont un peu différents. Pour parler en USB, chaque Uno a une petite puce traductrice. L'original utilise celle programmée par l'équipe Arduino. La plupart des clones utilisent une puce moins chère, la CH340.",

@@ -38,7 +38,7 @@ L["ar"] = [
     # s12
     "على Mac، اسحب التطبيق إلى مجلد Applications. وعلى Linux، اجعل ملف AppImage قابلًا للتنفيذ وشغّله. لدى Linux خطوة إضافية للمنفذ؛ ستجدها في الوصف.",
     # s13
-    "افتحه. على اليسار علامة صح وسهم. بجانبهما مربع لاختيار اللوحة. والصفحة البيضاء الكبيرة هي مكان كتابة الكود.",
+    "افتحه. على اليسار علامة صح وسهم. بجانبهما مربع لاختيار اللوحة. والصفحة الكبيرة في الوسط هي مكان كتابة الكود.",
     # s14
     "الآن وصّل اللوحة. يضيء ضوء أخضر مكتوب عليه ON. هذا ضوء الطاقة: اللوحة تتلقى الكهرباء.",
     # s15
@@ -133,7 +133,7 @@ L["de"] = [
     # s12
     "Auf dem Mac ziehst du die App in den Programme-Ordner. Unter Linux machst du das AppImage ausführbar und startest es. Linux hat einen Extraschritt für den Port; der steht in der Beschreibung.",
     # s13
-    "Öffne sie. Links ein Häkchen und ein Pfeil. Daneben ein Feld zur Board-Auswahl. Die große weiße Fläche ist für deinen Code.",
+    "Öffne sie. Links ein Häkchen und ein Pfeil. Daneben ein Feld zur Board-Auswahl. Die große Fläche in der Mitte ist für deinen Code.",
     # s14
     "Schließ jetzt das Board an. Eine grüne LED leuchtet auf, beschriftet mit ON. Das ist die Power-LED: Das Board bekommt Strom.",
     # s15
@@ -228,7 +228,7 @@ L["fr"] = [
     # s12
     "Sur Mac, glisse l'application dans le dossier Applications. Sous Linux, rends le fichier AppImage exécutable et lance-le. Linux a une étape en plus pour le port ; elle est en description.",
     # s13
-    "Ouvre-le. À gauche, une coche et une flèche. À côté, une case pour choisir ta carte. La grande page blanche accueille ton code.",
+    "Ouvre-le. À gauche, une coche et une flèche. À côté, une case pour choisir ta carte. La grande page au centre accueille ton code.",
     # s14
     "Branche maintenant la carte. Une LED verte s'allume, marquée ON. C'est le voyant d'alimentation : la carte reçoit du courant.",
     # s15
@@ -323,7 +323,7 @@ L["id"] = [
     # s12
     "Di Mac, seret aplikasi ke folder Applications. Di Linux, buat file AppImage executable lalu jalankan. Linux punya satu langkah tambahan untuk port; ada di deskripsi.",
     # s13
-    "Buka aplikasinya. Di kiri ada tanda centang dan panah. Di sebelahnya kotak untuk memilih board. Halaman putih besar adalah tempat kodemu.",
+    "Buka aplikasinya. Di kiri ada tanda centang dan panah. Di sebelahnya kotak untuk memilih board. Halaman besar di tengah adalah tempat kodemu.",
     # s14
     "Sekarang colokkan board. Lampu hijau bertuliskan ON menyala. Itu lampu daya: board sudah mendapat listrik.",
     # s15
@@ -418,7 +418,7 @@ L["ja"] = [
     # s12
     "MacではアプリをApplicationsフォルダへドラッグします。LinuxではAppImageに実行権限を付けて起動します。Linuxはポート用の追加手順が概要欄にあります。",
     # s13
-    "開きましょう。左にチェックマークと矢印。その横にボードを選ぶ箱。大きな白い画面にコードを書きます。",
+    "開きましょう。左にチェックマークと矢印。その横にボードを選ぶ箱。真ん中の大きな画面にコードを書きます。",
     # s14
     "ではボードをつなぎます。ONと書かれた緑のランプが点灯します。これが電源ランプで、電気が来ている印です。",
     # s15
@@ -513,7 +513,7 @@ L["ru"] = [
     # s12
     "На Mac перетащите приложение в папку Программы. В Linux сделайте файл AppImage исполняемым и запустите его. Для Linux есть один лишний шаг с портом — он в описании.",
     # s13
-    "Откройте её. Слева галочка и стрелка. Рядом с ними поле выбора платы. Большой белый лист — место для вашего кода.",
+    "Откройте её. Слева галочка и стрелка. Рядом с ними поле выбора платы. Большой лист в центре — место для вашего кода.",
     # s14
     "Теперь подключите плату. Загорится зелёный светодиод с надписью ON. Это индикатор питания: на плату поступает ток.",
     # s15
@@ -608,7 +608,7 @@ L["vi"] = [
     # s12
     "Trên Mac, kéo ứng dụng vào thư mục Applications. Trên Linux, cấp quyền thực thi cho tệp AppImage rồi chạy. Linux có thêm một bước cho cổng; hướng dẫn nằm trong phần mô tả.",
     # s13
-    "Mở nó lên. Bên trái có dấu tick và mũi tên. Bên cạnh là ô chọn bo mạch. Trang trắng lớn là nơi viết mã.",
+    "Mở nó lên. Bên trái có dấu tick và mũi tên. Bên cạnh là ô chọn bo mạch. Trang lớn ở giữa là nơi viết mã.",
     # s14
     "Giờ cắm bo mạch vào. Một đèn xanh lá bật sáng, có chữ ON. Đó là đèn nguồn: bo mạch đang có điện.",
     # s15
