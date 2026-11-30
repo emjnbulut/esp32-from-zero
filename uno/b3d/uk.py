@@ -426,6 +426,69 @@ class UnoKit(pbl.Kit):
         self._link(ob, p)
         return p
 
+    def hcsr04(self, loc=(0, 0, 0), name="hc", upright=True):
+        """HC-SR04 ultrasonic module (45 x 20 mm PCB, two 16 mm transducer cans, 12 MHz crystal, 4-pin header
+        VCC TRIG ECHO GND). Local frame: PCB in the x/z plane facing -y (cans point to -y) when upright, header pins
+        going down (-z) so it can stand in a breadboard. Returns the group; info in self.hc[name] (can centres, pins)."""
+        g = self.empty(name, loc)
+        pcb = self.mat("hc_pcb", "#1d5fa8", 0.42, coat=0.3)
+        steel = self.mat("hc_can", "#c9cfd6", 0.28, metal=1.0)
+        mesh = self.mat("hc_mesh", "#2c3138", 0.85)
+        if "hc_mesh_done" not in self.mats:
+            nt = mesh.node_tree; bsdf = nt.nodes["Principled BSDF"]
+            tc = nt.nodes.new("ShaderNodeTexCoord"); br = nt.nodes.new("ShaderNodeTexChecker")
+            br.inputs["Scale"].default_value = 900.0
+            nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+            bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.6
+            nt.links.new(br.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+            self.mats["hc_mesh_done"] = mesh
+        ring = self.mat("hc_ring", "#14171c", 0.6)
+        gold = self.mat("pinmetal", "#c9b27a", 0.25, metal=1.0)
+        black = self.mat("hdrblack", "#121418", 0.55)
+        silk = self.mat("silk", "#f4f6f8", 0.6)
+        # PCB stands up: 45 (x) wide, 20 (z) tall, 1.6 (y) thick; its front face at y = 0
+        self.box(name + "_pcb", (45.0, 1.6, 20.0), (0, 0.8, 12.0), pcb, g, bevel=0.3)
+        cans = {}
+        for side, sx in (("T", -13.0), ("R", 13.0)):        # T = transmitter (speaker), R = receiver (microphone)
+            c = self.cyl(f"{name}_can{side}", 8.0, 12.0, (sx, -6.0, 13.0), steel, g, segs=64, bevel=0.5)
+            c.rotation_euler = (math.radians(90), 0, 0)
+            r = self.cyl(f"{name}_lip{side}", 8.15, 1.0, (sx, -11.6, 13.0), steel, g, segs=64, bevel=0.3)
+            r.rotation_euler = (math.radians(90), 0, 0)
+            m = self.cyl(f"{name}_mesh{side}", 6.9, 0.5, (sx, -12.05, 13.0), mesh, g, segs=64)
+            m.rotation_euler = (math.radians(90), 0, 0)
+            b = self.cyl(f"{name}_base{side}", 8.3, 1.2, (sx, -0.6, 13.0), ring, g, segs=64)
+            b.rotation_euler = (math.radians(90), 0, 0)
+            cans[side] = Vector((sx, -12.3, 13.0))
+            self.text(f"{name}_lbl{side}", side, 2.0, (sx + (6.5 if side == "T" else -6.5), -0.05, 20.0), silk, g, bold=True).rotation_euler = (math.radians(90), 0, 0)
+        # crystal between the cans and the chips on the back are hidden; show the crystal + 'HC-SR04' silk
+        self.box(name + "_xtal", (8.0, 3.2, 3.0), (0, -1.6, 18.5), steel, g, bevel=1.2)
+        self.text(name + "_title", "HC-SR04", 2.0, (0, -0.05, 6.4), silk, g).rotation_euler = (math.radians(90), 0, 0)
+        # back side: the driver / amplifier chips and a few SMD parts (seen when the camera goes round)
+        chip = self.mat("chip", "#17181b", 0.38, coat=0.1, spec=0.4)
+        leg = self.mat("leg", "#c6ccd3", 0.25, metal=1.0)
+        for i, (cx, cz, w, h) in enumerate([(-11.0, 12.0, 10.0, 4.0), (6.0, 15.0, 5.0, 4.0), (12.0, 9.0, 5.0, 4.0)]):
+            self.box(f"{name}_bchip{i}", (w, 1.4, h), (cx, 2.3, cz), chip, g, bevel=0.15)
+            n = int(w / 1.27)
+            for j in range(n):
+                for sz_ in (-1, 1):
+                    self.box(f"{name}_bleg{i}_{j}{sz_}", (0.42, 0.4, 1.0), (cx - w / 2 + 0.6 + j * 1.27, 1.8, cz + sz_ * (h / 2 + 0.4)), leg, g)
+        smd_b = self.mat("smd", "#2a2620", 0.5)
+        for i, (cx, cz) in enumerate([(-2, 6), (0, 6), (2, 6), (-4, 17), (19, 15), (19, 5), (-19, 6), (-19, 17)]):
+            self.box(f"{name}_bsmd{i}", (1.6, 0.6, 0.8), (cx, 1.9, cz), smd_b, g, bevel=0.05)
+        # 4-pin header along the bottom edge: VCC TRIG ECHO GND (x = -3.81 .. +3.81), pins bent down
+        self.box(name + "_hdr", (10.16, 2.5, 2.5), (0, 0.8, 0.8), black, g, bevel=0.2)
+        pins = {}
+        for i, lab in enumerate(["Vcc", "Trig", "Echo", "Gnd"]):
+            x = -3.81 + i * 2.54
+            self.box(f"{name}_pin{i}", (0.64, 0.64, 8.5), (x, 0.8, -2.2), gold, g, bevel=0.1)
+            self.text(f"{name}_pl{i}", lab, 1.1, (x, -0.05, 2.9), silk, g).rotation_euler = (math.radians(90), 0, 0)
+            pins[lab.upper()] = Vector((x, 0.8, -6.4))
+        if not upright:
+            g.rotation_euler = (math.radians(-90), 0, 0)
+        self.hc = getattr(self, "hc", {})
+        self.hc[name] = {"group": g, "cans": cans, "pins": pins}
+        return g
+
     def led(self, name, on, strength=6.0, board=None):
         m = (self.board_leds[board] if board else self.leds)[name]
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = strength if on else 0.0
