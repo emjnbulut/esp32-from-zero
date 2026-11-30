@@ -57,3 +57,9 @@ MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
   **Needs Emin's OK later:** LiquidCrystal_I2C and Keypad libraries are not installed (needed for Ep5, small downloads).
 - Ep2: HC-SR04 detailed model, circuit layout test (uno/video/ep02/b3d/layout_test.py, wiring = sketch pins), shot list.
 - Running: Gemini A = Ep3 barrier sketches; Gemini B = SOURCES_EP5/EP6.
+- ~08:00: merged (verified) Ep3 barrier sketches (Gemini A, ALL PASS re-run) and SOURCES_EP5/EP6 (Gemini B).
+  **Decision for Ep6 later:** MFRC522 inputs tolerate only VDD+0.5 V, the Uno drives 5 V SPI signals -> use a level
+  shifter / resistor dividers, or say it plainly in the video (most tutorials skip it). Claude recommends showing the
+  safe wiring.
+- Ep2: 3D shot script written (uno/video/ep02/b3d/ep02_3d.py), stills reviewed and fixed (tracking side camera,
+  lane light, echo shot). Ep1 full render still running (slowed by stills renders; GPU now left alone).
