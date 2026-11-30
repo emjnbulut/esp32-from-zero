@@ -63,3 +63,8 @@ MC IDE scenes unreviewed, no music/sfx pass yet, Ep1 thumbnail not made.
   safe wiring.
 - Ep2: 3D shot script written (uno/video/ep02/b3d/ep02_3d.py), stills reviewed and fixed (tracking side camera,
   lane light, echo shot). Ep1 full render still running (slowed by stills renders; GPU now left alone).
+- ~05:45: **FIRST FULL DRAFT** uno/video/ep01/build/TASLAK/uno01_taslak_v1.mp4 (8:16, 106 MB) + 720p preview (15 MB, sent
+  to Emin). Known: IDE scenes not yet retimed to the narration (Sonnet stopped mid-retime to save tokens; holds at scene
+  ends), music = ESP32 placeholder, no dubs yet. Gemini A Ep8 Simon (tests PASS, not reviewed/merged) and B SOURCES_EP10/11
+  (not reviewed/merged) are done and paused. Emin said "onay veriyorum" without saying what - asked which of: script,
+  library downloads, Ep12 date, Ep6 level shifter.
