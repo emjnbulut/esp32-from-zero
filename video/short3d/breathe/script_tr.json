@@ -1,0 +1,20 @@
+{
+ "project": "lessons/13-weather-station",
+ "engine": "chatterbox",
+ "draft": "2026-12-02: Bölüm 13 Short'u (TR: Türkçe ekran yazısı)",
+ "before": {"l03": 0.4, "l05": 0.3, "l07": 0.4, "l08": 0.4},
+ "lead": 0.3,
+ "tail": 1.6,
+ "title": "Nefesimle odamın nemini %90'a çıkardım (ESP32)",
+ "lang": "tr",
+ "lines": [
+  {"id": "l01", "text": "Bu küçük mavi kutuya nefes veriyorum... ve nem yüzde kırktan doksana fırlıyor.", "show": "Nefes ver: %40 → %90"},
+  {"id": "l02", "text": "Bu bir DHT on bir: sıcaklığı ve nemi hisseden ucuz bir sensör."},
+  {"id": "l03", "text": "İçinde nefesimdeki suyu emen minicik bir plaka var, küçük bir çip de bunu sayıya çeviriyor."},
+  {"id": "l04", "text": "ESP otuz iki onu iki saniyede bir okuyup ekrana bir hava kartı çiziyor."},
+  {"id": "l05", "text": "Oda rahatsa surat gülümsüyor, fazla nemliyse yüzü düşüyor."},
+  {"id": "l06", "text": "Aynı sayılar telefonumda da var, kartın kendi Wi-Fi ağından. Uygulama yok, modem yok."},
+  {"id": "l07", "text": "Bir dakika bekleyince nem yavaş yavaş geri düşüyor."},
+  {"id": "l08", "text": "Sen kaça çıkarabilirsin? Kanalı takip et, sayını yorumlara yaz.", "show": "Takip et, daha fazlası gelsin!"}
+ ]
+}

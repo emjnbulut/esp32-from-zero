@@ -12,7 +12,15 @@ subs_en, 3D shot script `video/ep13/b3d/ep13_3d.py` (+ parts_ep13.py, weather_ca
 (ep13_*), Cycles hero + thumbnails C/D x 5 languages. Uno Ep1: dub fit pass 2 (all 4 dubs fit), laptop rebuilt,
 trouble cards + install dialog enlarged.
 
-RUNNING: `bash build/queue_1202.sh >> build/queue_1202.log` (sequential, resumable via build/queue_1202.done):
+**STOP POINT 2 Dec ~15:45 (creator asked to pause; nothing lost):** queue stopped by hand. Done marks in
+build/queue_1202.done: none yet. Ep12 3D re-render: 12 of 21 shots finished (open_tap .. try_page), try_red partial
+(frames on disk are kept, the render resumes per frame). To resume everything: `bash build/queue_1202.sh >>
+build/queue_1202.log 2>&1` (one job at a time; it waits for 4 GB free RAM). Ep13 narration is recorded
+(video/ep13/build/audio); its retake pass was interrupted (the queue re-runs it). Ep13 Short: scripts EN/TR written
+(video/short3d/breathe/script_*.json); the Sonnet agent's half-copied pipeline files there are UNTRACKED and unverified
+(it stopped mid-edit: "deleted too many imports") - rebuild from video/short3d/doorbell instead of trusting them.
+
+Queue (was RUNNING): `bash build/queue_1202.sh >> build/queue_1202.log` (sequential, resumable via build/queue_1202.done):
 Ep12 3D re-render (old frames in shots_orbit_v1) -> Ep12 assemble/compose/subs/TR preview/YAYIN copies -> Uno laptop
 shots -> Uno v4 build + dubs -> Ep13 retake/schedule -> Ep13 MC + 3D -> thumbs -> Ep13 compose -> Ep13 dubs report.
 If it gets reaped: just start it again. Then: Ep13 dub fits (TR_FIT/PT_FIT/ES_FIT), dub tracks, YAYIN/ep13 package,
