@@ -1,3 +1,23 @@
+# Update - 2 December 2026 afternoon (read first)
+
+Creator decisions today: **ESP32 From Zero ends at Episode 18** (kit only; CURRICULUM_v8.md; bought-module ideas =
+standalone videos, no order/dates). Pace 1 episode/week for ESP32 and Uno. New plane build-log series later.
+**Subtitles follow the English audio** (`"subs_follow": "en"` in script.json, full translations in `<ep>/subs_en/`,
+sentence-aligned; check with `tools/check_subs_en.py`) for Uno Ep1, Ep12, Ep13 and every new episode.
+**3D camera grammar** (creator: "Ep12 3D always rotating"): `video/b3d/camgrammar.py` + a STYLE table per shot script.
+
+Done today: Studio: cookie Shorts Related = Ep11, Ep10 end screen -> Ep11; Ep11 dubs/subs live. README rewritten.
+Ep13 complete draft sources: sketch + challenge (compile), README, script (lint 0), translations (Gemini, reviewed),
+subs_en, 3D shot script `video/ep13/b3d/ep13_3d.py` (+ parts_ep13.py, weather_card.py, phone_screens.py), 9 MC scenes
+(ep13_*), Cycles hero + thumbnails C/D x 5 languages. Uno Ep1: dub fit pass 2 (all 4 dubs fit), laptop rebuilt,
+trouble cards + install dialog enlarged.
+
+RUNNING: `bash build/queue_1202.sh >> build/queue_1202.log` (sequential, resumable via build/queue_1202.done):
+Ep12 3D re-render (old frames in shots_orbit_v1) -> Ep12 assemble/compose/subs/TR preview/YAYIN copies -> Uno laptop
+shots -> Uno v4 build + dubs -> Ep13 retake/schedule -> Ep13 MC + 3D -> thumbs -> Ep13 compose -> Ep13 dubs report.
+If it gets reaped: just start it again. Then: Ep13 dub fits (TR_FIT/PT_FIT/ES_FIT), dub tracks, YAYIN/ep13 package,
+Ep13 Short (breathe 40->90), Ep12 + Uno + Ep13 to the creator for review (no upload before the creator's OK).
+
 # Update - 25 November 2026 ~03:00, SESSION CLOSED (read first)
 
 Published / scheduled (YouTube): Ep10 `0tr5Sf8dJDY` LIVE since 24 Nov 17:00 (4 dubs + 12 subs + per-language thumbs +
