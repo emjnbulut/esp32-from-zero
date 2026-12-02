@@ -1,5 +1,6 @@
 {
  "episode": "uno01",
+ "subs_follow": "en",
  "series": "Arduino Made Simple",
  "mc_prefix": "uno01",
  "title": "Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code | Arduino Made Simple #1",
@@ -15,8 +16,8 @@
    "id": "s01",
    "vis": "b3d:cold_heartbeat",
    "text": "This little board is beating like a heart. And ten minutes from now, yours will too.",
-   "tr": "Bu küçük kart bir kalp gibi atıyor. On dakika sonra sizinki de atacak.",
-   "dub": "Bu küçük kart bir kalp gibi atıyor. On dakika sonra sizinki de atacak.",
+   "tr": "Bu kart bir kalp gibi atıyor. On dakika sonra sizinki de atacak.",
+   "dub": "Bu kart bir kalp gibi atıyor. On dakika sonra sizinki de atacak.",
    "music": "results",
    "scene": "cold"
   },
@@ -42,8 +43,8 @@
    "id": "s04",
    "vis": "b3d:need_uno",
    "text": "Here is everything you need. First, an Arduino Uno. You might have the original, or a clone from a starter kit. Both work.",
-   "tr": "İhtiyacınız olan her şey burada. Önce bir Arduino Uno. Elinizde orijinali de olabilir, başlangıç setinden çıkan bir klon da. İkisi de çalışır.",
-   "dub": "İhtiyacınız olan her şey burada. Önce bir Arduino Uno. Elinizde orijinali de olabilir, başlangıç setinden çıkan bir klon da. İkisi de çalışır.",
+   "tr": "İhtiyacınız olan her şey burada. Önce bir Arduino Uno: orijinali de olur, setten çıkan bir klon da. İkisi de çalışır.",
+   "dub": "İhtiyacınız olan her şey burada. Önce bir Arduino Uno: orijinali de olur, setten çıkan bir klon da. İkisi de çalışır.",
    "chapter": "What you need"
   },
   {
@@ -86,8 +87,8 @@
    "id": "s10",
    "vis": "ide:site",
    "text": "Go to arduino dot cc slash software, and download the latest Arduino IDE 2 for your system.",
-   "tr": "arduino nokta cc eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino IDE 2'yi indirin.",
-   "dub": "arduino nokta si si eğik çizgi software adresine gidin ve sisteminiz için en yeni Arduino İ Di İ ikiyi indirin."
+   "tr": "arduino.cc/software adresinden en yeni Arduino IDE 2'yi indirin.",
+   "dub": "arduino nokta si si eğik çizgi software adresinden en yeni Arduino İ Di İ ikiyi indirin."
   },
   {
    "id": "s11",
@@ -137,8 +138,8 @@
    "id": "s17",
    "vis": "ide:board_unknown",
    "text": "That's why a clone often shows up as Unknown. Nothing is broken. Click Select other board and port, type Uno, choose Arduino Uno, pick the port, and press OK.",
-   "tr": "Bu yüzden klon çoğu zaman Unknown, yani bilinmeyen olarak görünür. Bozuk bir şey yok. Select other board and port'a tıklayın, Uno yazın, Arduino Uno'yu seçin, portu seçin ve OK'ye basın.",
-   "dub": "Bu yüzden klon çoğu zaman Unknown, yani bilinmeyen olarak görünür. Bozuk bir şey yok. Select other board and port'a tıklayın, Uno yazın, Arduino Uno'yu seçin, portu seçin ve OK'ye basın."
+   "tr": "Bu yüzden klon çoğu zaman Unknown, yani bilinmeyen görünür. Bozuk değil. Select other board and port'a tıklayın, Uno yazın, Arduino Uno'yu ve portu seçin, OK'ye basın.",
+   "dub": "Bu yüzden klon çoğu zaman Unknown, yani bilinmeyen görünür. Bozuk değil. Select other board and port'a tıklayın, Uno yazın, Arduino Uno'yu ve portu seçin, OK'ye basın."
   },
   {
    "id": "s18",
@@ -159,8 +160,8 @@
    "id": "s20",
    "vis": "mc:quiz1",
    "text": "Quick question: the green light is on, but no port appears. What two things would you try? Pause the video and think.",
-   "tr": "Küçük bir soru: yeşil ışık yanıyor ama hiç port görünmüyor. Hangi iki şeyi denersiniz? Videoyu durdurun ve düşünün.",
-   "dub": "Küçük bir soru: yeşil ışık yanıyor ama hiç port görünmüyor. Hangi iki şeyi denersiniz? Videoyu durdurun ve düşünün.",
+   "tr": "Küçük bir soru: yeşil ışık yanıyor ama port yok. Hangi iki şeyi denersiniz? Videoyu durdurup düşünün.",
+   "dub": "Küçük bir soru: yeşil ışık yanıyor ama port yok. Hangi iki şeyi denersiniz? Videoyu durdurup düşünün.",
    "pad": 3.0
   },
   {
@@ -183,8 +184,8 @@
    "id": "s23",
    "vis": "ide:blink_parts",
    "text": "Every sketch has two parts. Think of a morning routine you do once, and then a day that repeats. setup runs once, when the board starts. loop runs again and again, forever.",
-   "tr": "Her taslağın iki parçası var. Bir kez yaptığınız sabah rutinini, sonra da tekrar tekrar dönen bir günü düşünün. setup, kart açıldığında bir kez çalışır. loop ise sonsuza kadar tekrar tekrar çalışır.",
-   "dub": "Her taslağın iki parçası var. Bir kez yaptığınız sabah rutinini, sonra da tekrar tekrar dönen bir günü düşünün. setup, kart açıldığında bir kez çalışır. loop ise sonsuza kadar tekrar tekrar çalışır."
+   "tr": "Her taslağın iki parçası var. Bir kez yaptığınız sabah rutinini, sonra tekrar tekrar dönen bir günü düşünün. setup açılışta bir kez çalışır, loop sonsuza kadar tekrarlar.",
+   "dub": "Her taslağın iki parçası var. Bir kez yaptığınız sabah rutinini, sonra tekrar tekrar dönen bir günü düşünün. setup açılışta bir kez çalışır, loop sonsuza kadar tekrarlar."
   },
   {
    "id": "s24",
@@ -280,8 +281,8 @@
    "id": "s36",
    "vis": "ide:serial_code2",
    "text": "Serial dot println sends one line of text. In loop, we count the seconds and send the number every time.",
-   "tr": "Serial nokta println bir satır yazı gönderir. loop'ta saniyeleri sayıyor ve her seferinde sayıyı gönderiyoruz.",
-   "dub": "Serial nokta println bir satır yazı gönderir. loop'ta saniyeleri sayıyor ve her seferinde sayıyı gönderiyoruz."
+   "tr": "Serial.println bir satır gönderir. loop'ta saniyeleri sayıp her seferinde gönderiyoruz.",
+   "dub": "Serial nokta println bir satır gönderir. loop'ta saniyeleri sayıp her seferinde gönderiyoruz."
   },
   {
    "id": "s37",
@@ -316,15 +317,15 @@
    "id": "s41",
    "vis": "mc:trouble_sync",
    "text": "Two: an error that says not in sync. Check the board and port in the Tools menu. Close other programs using the port, press the reset button, and unplug anything on pins zero and one. Those two pins carry the upload.",
-   "tr": "İki: not in sync, yani senkron değil diyen bir hata. Tools menüsünden kartı ve portu kontrol edin. Portu kullanan diğer programları kapatın, reset düğmesine basın ve sıfır ile bir numaralı pinlere bağlı ne varsa çıkarın. Yükleme o iki pinden geçiyor.",
-   "dub": "İki: not in sync, yani senkron değil diyen bir hata. Tools menüsünden kartı ve portu kontrol edin. Portu kullanan diğer programları kapatın, reset düğmesine basın ve sıfır ile bir numaralı pinlere bağlı ne varsa çıkarın. Yükleme o iki pinden geçiyor."
+   "tr": "İki: not in sync, yani senkron değil hatası. Tools menüsünden kartı ve portu kontrol edin. Portu kullanan programları kapatın, reset'e basın, sıfır ve bir numaralı pinlerdekini çıkarın. Yükleme o iki pinden geçiyor.",
+   "dub": "İki: not in sync, yani senkron değil hatası. Tools menüsünden kartı ve portu kontrol edin. Portu kullanan programları kapatın, reset'e basın, sıfır ve bir numaralı pinlerdekini çıkarın. Yükleme o iki pinden geçiyor."
   },
   {
    "id": "s42",
    "vis": "mc:trouble_busy",
    "text": "Three: access is denied, or the port is busy. Another window, often a Serial Monitor, is holding the port. Close it, or restart the computer.",
-   "tr": "Üç: erişim engellendi ya da port meşgul. Başka bir pencere, çoğu zaman bir Serial Monitor, portu tutuyor. Onu kapatın ya da bilgisayarı yeniden başlatın.",
-   "dub": "Üç: erişim engellendi ya da port meşgul. Başka bir pencere, çoğu zaman bir Serial Monitor, portu tutuyor. Onu kapatın ya da bilgisayarı yeniden başlatın."
+   "tr": "Üç: erişim engellendi ya da port meşgul. Başka bir pencere, çoğu zaman Serial Monitor, portu tutuyor. Kapatın ya da bilgisayarı yeniden başlatın.",
+   "dub": "Üç: erişim engellendi ya da port meşgul. Başka bir pencere, çoğu zaman Serial Monitor, portu tutuyor. Kapatın ya da bilgisayarı yeniden başlatın."
   },
   {
    "id": "s43",

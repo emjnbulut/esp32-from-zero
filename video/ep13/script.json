@@ -1,4 +1,5 @@
 {
+ "subs_follow": "en",
  "episode": "ep13",
  "title": "I Built a Weather Station You Can Check from Your Phone (ESP32 + DHT11)",
  "version": 2,

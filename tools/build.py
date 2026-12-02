@@ -211,6 +211,34 @@ def seg_cues(text, seg):
     return [(boundaries[i], boundaries[i + 1], wrap2(c)) for i, c in enumerate(cues)]
 
 
+SENT_END = re.compile(r"(?<=[.!?।。！？])\s+")
+
+
+def sentence_cues(text, en_text, seg):
+    """subs_follow = en (creator 2 Dec 2026): a translated subtitle follows the ENGLISH audio sentence by sentence.
+    When the translation has as many sentences as the English line, each sentence gets the time span of its English
+    sentence (from the English word times); otherwise the whole line is spread over the segment as before."""
+    tr_s = [x for x in SENT_END.split(text.strip()) if x]
+    en_s = [x for x in SENT_END.split(en_text.strip()) if x]
+    words = seg["words"]
+    if len(tr_s) < 2 or len(tr_s) != len(en_s) or not words:
+        return seg_cues(text, seg)
+    n_en = sum(len(x.split()) for x in en_s)
+    starts, acc = [], 0
+    for x in en_s:
+        i = min(len(words) - 1, round(acc / n_en * len(words)))
+        starts.append(seg["start"] + words[i]["t"] if i else seg["start"])
+        acc += len(x.split())
+    ends = starts[1:] + [seg["end"]]
+    if any(z - a < 0.4 for a, z in zip(starts, ends)):
+        return seg_cues(text, seg)
+    out = []
+    for sent, a, z in zip(tr_s, starts, ends):
+        sub = [{"t": w["t"] - (a - seg["start"])} for w in words if a <= seg["start"] + w["t"] < z]
+        out += seg_cues(sent, {"start": a, "end": z, "dur": z - a, "words": sub})
+    return out
+
+
 def sub_texts(ep: Path, script) -> dict:
     """{lang: {segment id: subtitle text}}. en and tr come from script.json; other languages
     from <ep>/subs/<lang>.json, else from the dub translation <ep>/dub/<lang>.json.
@@ -222,6 +250,10 @@ def sub_texts(ep: Path, script) -> dict:
     # TR dub's own sentences in display spelling; when it exists it replaces script.json "tr".
     if (ep / "subs" / "tr.json").exists():
         texts["tr"] = json.loads((ep / "subs" / "tr.json").read_text(encoding="utf-8"))["segments"]
+    # subs_follow = en: full translations of the ENGLISH line (not the shortened dub) in <ep>/subs_en/<lang>.json
+    if script.get("subs_follow") == "en" and (ep / "subs_en").exists():
+        for f in sorted((ep / "subs_en").glob("*.json")):
+            texts[f.stem] = json.loads(f.read_text(encoding="utf-8"))["segments"]
     for folder in ("subs", "dub"):
         for f in sorted((ep / folder).glob("*.json")) if (ep / folder).exists() else []:
             if f.stem not in texts:
@@ -239,9 +271,14 @@ def subs(ep: Path):
             continue
         cues, c = [], bumpers.cut(ep)
         dub_t = ep / "build" / f"dub_{lang}" / "timing.json"
-        dub_t = json.loads(dub_t.read_text(encoding="utf-8")) if lang != "en" and dub_t.exists() else {}
+        follow_en = script.get("subs_follow") == "en"
+        dub_t = json.loads(dub_t.read_text(encoding="utf-8")) if lang != "en" and dub_t.exists() and not follow_en else {}
+        en_texts = {x["id"]: x.get("sub", x["text"]) for x in script["segments"]}
         for s in script["segments"]:
             seg = sched["segments"][s["id"]]
+            if follow_en and lang != "en":  # every language rides on the English audio's timing
+                cues += sentence_cues(texts[s["id"]], en_texts[s["id"]], seg)
+                continue
             if s["id"] in dub_t:  # a dubbed language: cue times follow the dub's own words (guidelines section 6)
                 d = dub_t[s["id"]]
                 seg = {"start": d["start"], "end": d["start"] + d["dur"], "dur": d["dur"], "words": d["scaled"]}

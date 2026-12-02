@@ -250,18 +250,40 @@ TR_FIT = {
     "s30": ("Şimdi sadece sayıları değiştirelim. Yüz yanık, yüz elli sönük, yüz yanık, altı yüz elli dinlenme.", None),
     "s43": ("Dört, Linux'ta izin hatası: kullanıcınızı dialout grubuna ekleyin, çıkıp yeniden girin.", None),
     "s45": ("Sonraki bölümde bu kart sesle mesafe ölçüp yaklaştıkça hızlı bipliyor: bir park sensörü.", None),
+    # second fit pass (2 Dec, v3.1 timing): x1.03-1.10 over the slot -> shortened, meaning kept
+    "s01": ("Bu kart bir kalp gibi atıyor. On dakika sonra sizinki de atacak.", None),
+    "s04": ("İhtiyacınız olan her şey burada. Önce bir Arduino Uno: orijinali de olur, setten çıkan bir klon da. "
+            "İkisi de çalışır.", None),
+    "s10": ("arduino.cc/software adresinden en yeni Arduino IDE 2'yi indirin.",
+            "arduino nokta si si eğik çizgi software adresinden en yeni Arduino İ Di İ ikiyi indirin."),
+    "s17": ("Bu yüzden klon çoğu zaman Unknown, yani bilinmeyen görünür. Bozuk değil. Select other board and port'a "
+            "tıklayın, Uno yazın, Arduino Uno'yu ve portu seçin, OK'ye basın.", None),
+    "s20": ("Küçük bir soru: yeşil ışık yanıyor ama port yok. Hangi iki şeyi denersiniz? Videoyu durdurup düşünün.",
+            None),
+    "s23": ("Her taslağın iki parçası var. Bir kez yaptığınız sabah rutinini, sonra tekrar tekrar dönen bir günü "
+            "düşünün. setup açılışta bir kez çalışır, loop sonsuza kadar tekrarlar.", None),
+    "s36": ("Serial.println bir satır gönderir. loop'ta saniyeleri sayıp her seferinde gönderiyoruz.",
+            "Serial nokta println bir satır gönderir. loop'ta saniyeleri sayıp her seferinde gönderiyoruz."),
+    "s41": ("İki: not in sync, yani senkron değil hatası. Tools menüsünden kartı ve portu kontrol edin. Portu kullanan "
+            "programları kapatın, reset'e basın, sıfır ve bir numaralı pinlerdekini çıkarın. Yükleme o iki pinden "
+            "geçiyor.", None),
+    "s42": ("Üç: erişim engellendi ya da port meşgul. Başka bir pencere, çoğu zaman Serial Monitor, portu tutuyor. "
+            "Kapatın ya da bilgisayarı yeniden başlatın.", None),
 }
+TR_FULL = {_d["id"]: _d["tr"] for _d in S}  # full TR subtitle (follows the English audio), before the dub fit
 for _d in S:
     if _d["id"] in TR_FIT:
         _tr, _dub = TR_FIT[_d["id"]]
         _d["tr"], _d["dub"] = _tr, _dub or _tr
 
-script = {"episode": "uno01", "series": "Arduino Made Simple", "mc_prefix": "uno01",
+script = {"episode": "uno01", "subs_follow": "en", "series": "Arduino Made Simple", "mc_prefix": "uno01",
           "title": "Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code | Arduino Made Simple #1",
           "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "bumpers": False, "scene_gap": 0.6, "dub_stretch": False,
           "segments": S}
 here = Path(__file__).parent
 (here / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
+(here / "subs_en").mkdir(exist_ok=True)
+(here / "subs_en" / "tr.json").write_text(json.dumps({"lang": "tr", "segments": TR_FULL}, ensure_ascii=False, indent=1), encoding="utf-8")
 (here / "dub").mkdir(exist_ok=True)
 (here / "dub" / "tr.json").write_text(json.dumps({"lang": "tr", "segments": {x["id"]: x["dub"] for x in S}},
                                                  ensure_ascii=False, indent=1), encoding="utf-8")

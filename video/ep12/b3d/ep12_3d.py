@@ -39,6 +39,7 @@ import pbl  # noqa: E402
 import phone_screens as PS  # noqa: E402
 from oledfont import Screen  # noqa: E402
 from pbl import MM, smooth  # noqa: E402
+from camgrammar import restyle  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
@@ -329,6 +330,21 @@ def phone_cam(dist=225.0, side=-18.0, up=8.0):
 FLY = 0.75  # seconds a command takes phone -> board in the normal-speed shots
 
 
+def ring_cut(c, p_wide, q_wide, low=True):
+    """camera grammar (2 Dec): wide while the phone is tapped, hard CUT to a close buzzer shot when the sound starts"""
+    tc = max(0.3, c.arrive - 0.12)
+    off = V((-40, -95, 48)) if low else V((55, -80, 70))
+    bz = BZ + V((0, 0, 6))
+
+    def f(t):
+        if t < tc:
+            u = t / tc
+            return q_wide + (p_wide - q_wide) * (1 - 0.03 * u), q_wide
+        u = min(1.0, (t - tc) / 3.0)
+        return bz + off * (1 - 0.08 * u), bz
+    return f
+
+
 class Cmd:
     """one tap on the phone: tap dot + click at t, packet phone -> board, the board acts at t + fly"""
 
@@ -440,7 +456,7 @@ def shot_spec(sh):
     if sid == "open_ring":
         c = Cmd(0.15, "ring", 2, fly=wt("plays") - 0.23)
         c.events(sfx, beeps)
-        camf = cam_path([(0, DESK_P + V((30, 20, 0)), DESK_Q), (dur, DESK_P + V((-20, 10, 10)), DESK_Q + V((-5, 0, 0)))])
+        camf = ring_cut(c, DESK_P + V((30, 20, 0)), DESK_Q, low=True)
         return camf, lambda t: cmd_state(t, [c], SCR_CMD(1, "red"), led0=COL["red"]), sfx
 
     if sid == "open_count":
@@ -666,7 +682,7 @@ def shot_spec(sh):
     if sid == "try_ring":
         c = Cmd(wt("ring"), "ring", 7, fly=wt("plays") - wt("ring") - 0.08)
         c.events(sfx, beeps)
-        camf = cam_path([(0, DESK_P + V((30, 30, -10)), DESK_Q), (dur, DESK_P + V((0, 60, -20)), DESK_Q + V((-15, -5, -2)))])
+        camf = ring_cut(c, DESK_P + V((30, 30, -10)), DESK_Q, low=False)
         return camf, lambda t: cmd_state(t, [c], SCR_CMD(6, "green"), led0=COL["green"]), sfx
 
     # ---------------- troubles (phone close-ups)
@@ -747,6 +763,13 @@ os.makedirs(OUT, exist_ok=True)
 sc.render.image_settings.file_format = "PNG"
 FSTOP = {"open_count": 22.0, "try_upload": 16.0, "wifi_rings": 16.0}
 DEFAULT_FSTOP = 18.0  # board and phone sit at different depths: keep both readable
+# camera grammar (creator 2 Dec: "the 3D scenes always move by rotating"): one distinct move per shot, orbit only for
+# the opening hero shot and the outro (video/b3d/camgrammar.py)
+STYLE = {"open_tap": "push", "open_ring": "keep", "open_count": "lock", "open_orbit": "orbit",
+         "wifi_rings": "cut", "wifi_hotspot": "cut", "wifi_join": "cut", "wire_same": "lock", "wire_rgb": "push",
+         "try_upload": "cut", "try_join": "lock", "try_page": "push", "try_red": "cut", "try_packet": "truck",
+         "try_colors": "cut", "try_ring": "keep", "trouble_nointernet": "push", "trouble_password": "lock",
+         "trouble_address": "truck", "challenge": "push", "outro": "orbit"}
 index = []
 OVL = {}
 ANCH = {}
@@ -755,6 +778,7 @@ for sh in SHOTS:
     if ONLY and sh["id"] not in ONLY:
         continue
     camf, st, sfx = shot_spec(sh)
+    camf = restyle(STYLE.get(sh["id"], "push"), camf, sh["end"] - sh["start"])
     cam.data.dof.aperture_fstop = FSTOP.get(sh["id"], DEFAULT_FSTOP)
     n = max(1, round((sh["end"] - sh["start"]) * FPS))
     index.append({"id": sh["id"], "segs": sh["segs"], "start": sh["start"], "frames": n,

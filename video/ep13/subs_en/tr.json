@@ -1,0 +1,32 @@
+{
+ "lang": "tr",
+ "segments": {
+  "s01": "Bu küçük mavi kutuya nefes veriyorum... ve nem yüzde kırktan doksana fırlıyor.",
+  "s02": "Telefonum da aynı sayıları gösteriyor, üstelik kendiliğinden güncelleniyor. Uygulama yok, modem yok.",
+  "s03": "Ucuz bir sensör, tek bir veri kablosu ve asıl işi yapan üç satır kod.",
+  "s04": "Bugün odanız için bir hava istasyonu yapıyoruz. Ekran onuncu bölümden, telefon sayfası on ikinci bölümden.",
+  "s05": "Bu DHT on bir. Mavi kafesin içinde iki sensör var: biri sıcaklık, biri nem için.",
+  "s06": "Nem kısmı, havadaki suyu emen küçük bir plaka. Hava ne kadar nemliyse plakada o kadar su olur ve elektriksel değeri değişir.",
+  "s07": "Sıcaklık kısmı minicik bir termistör: değeri ısıyla değişen bir direnç.",
+  "s08": "İçerideki küçük bir çip ikisini de ölçüyor ve tek bir kablodan hızlı bir kısa uzun darbe dizisi olarak gönderiyor.",
+  "s09": "O darbeleri elle çözmek zor. Bu yüzden bir kütüphane kullanıyoruz: başkasının yazdığı bir konuşma kılavuzu. Sensör darbelerle konuşuyor, kütüphane bunları sayıya çeviriyor. Farkı şu: kılavuzun kodu, yüklerken sizin programınıza kopyalanıyor.",
+  "s10": "Arduino IDE'de kütüphane yöneticisini açın, DHT sensor library yazın ve Adafruit'in olanı kurun. Unified Sensor'ı sorarsa hepsini kur deyin.",
+  "s11": "Bağlantı. Ekran, onuncu bölümdeki gibi yirmi bir ve yirmi iki numaralı pinlerde kalıyor.",
+  "s12": "Modülün üç pini var: artı üç virgül üç volta, eksi toprağa, out da dört numaralı pine.",
+  "s13": "Veri hattının ihtiyaç duyduğu küçük direnç modülün üstünde zaten var, yani üç kablo yetiyor.",
+  "s14": "Kodda tek satır sensörü oluşturuyor: hangi pin, hangi model. Setup'ta dht.begin onu uyandırıyor.",
+  "s15": "Sonra işin özü olan üç satır: sıcaklığı oku, nemi oku ve yazdır.",
+  "s16": "Tek bir kural var: DHT on bir yavaş konuşur. Ancak yaklaşık iki saniyede bir cevap verebilir, bu yüzden millis zamanlayıcısı ona iki saniyede bir soruyor, daha sık değil.",
+  "s17": "Bazen hiç cevap vermez. O zaman değer bir sayı değildir ve isnan tam olarak bunu kontrol eder. Yanlış bir sıcaklık yerine cevap yok yazıyoruz.",
+  "s18": "Ekranda: büyük rakamlarla sıcaklık, altında nem ve oda rahat olduğunda gülümseyen küçük bir surat.",
+  "s19": "Surat basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. Sayıları zevkinize göre değiştirin.",
+  "s20": "Telefon sayfası on ikinci bölümdeki fikir: kart kendi Wi-Fi ağını açıyor ve ev numarasında, yüz doksan iki nokta yüz altmış sekiz nokta dört nokta birde aynı değerleri görüyorsunuz.",
+  "s21": "Sayfadaki tek bir ek satır, sayfanın her beş saniyede bir kendini yenilemesini sağlıyor. Yenileye hiç basmanız gerekmiyor.",
+  "s22": "Şimdi nefes verin ve nemin tırmanışını izleyin: yüzde kırk, altmış, doksan. Bir dakika bekleyin, yavaş yavaş yeniden kuruyor.",
+  "s23": "Sık bir sorun: ekranda cevap yok yazıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile eksi yer değiştirmiştir.",
+  "s24": "Bir diğeri: sıcaklık biraz yüksek çıkıyor. Kart etrafındaki havayı ısıtıyor, sensörü biraz uzağa koyun. Bir de DHT on bir kaba bir sensör: artı eksi iki derece.",
+  "s25": "Sıra sizde: kart açıldığından beri en yüksek ve en düşük sıcaklığı hatırlayın ve telefon sayfasında gösterin.",
+  "s26": "Tam kod ve çözüm aşağıdaki bağlantıdaki ders klasöründe. Şu an odanızda nem kaç? Yorumlarda yazın.",
+  "s27": "Bir dahaki sefere muzları piyanoya çeviriyoruz. Orada görüşürüz."
+ }
+}

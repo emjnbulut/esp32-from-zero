@@ -151,7 +151,10 @@ for _d in S:
     if _d["id"] == "s26":
         _d["pad"] = 28.0
 
+TR_FULL = {_d["id"]: _d["tr"] for _d in S}  # full TR subtitle (follows the English audio)
+
 SCRIPT = {
+    "subs_follow": "en",  # creator 2 Dec 2026: every subtitle language follows the ENGLISH audio (subs_en/)
     "episode": "ep13",
     "title": "I Built a Weather Station You Can Check from Your Phone (ESP32 + DHT11)",
     "version": 2,
@@ -166,6 +169,8 @@ SCRIPT = {
 if __name__ == "__main__":
     here = Path(__file__).parent
     (here / "script.json").write_text(json.dumps(SCRIPT, ensure_ascii=False, indent=1), encoding="utf-8")
+    (here / "subs_en").mkdir(exist_ok=True)
+    (here / "subs_en" / "tr.json").write_text(json.dumps({"lang": "tr", "segments": TR_FULL}, ensure_ascii=False, indent=1), encoding="utf-8")
     (here / "dub").mkdir(exist_ok=True)
     tr = {"lang": "tr", "segments": {d["id"]: d["dub"] for d in S}}
     (here / "dub" / "tr.json").write_text(json.dumps(tr, ensure_ascii=False, indent=1), encoding="utf-8")
