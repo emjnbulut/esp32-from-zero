@@ -1,0 +1,32 @@
+{
+ "lang": "es",
+ "segments": {
+  "s01": "Echo mi aliento sobre esta pequeña caja azul... y la humedad salta del 40 al 90 por ciento.",
+  "s02": "Mi celular muestra los mismos números, y se actualizan solos. Sin aplicación, sin router.",
+  "s03": "Un sensor barato, un cable de datos y tres líneas de código que hacen el trabajo real.",
+  "s04": "Hoy construimos una estación meteorológica para tu habitación. La pantalla es del episodio diez, la página del celular del episodio doce.",
+  "s05": "Este es el DHT11. Dentro de la jaula azul hay dos sensores: uno para temperatura y otro para humedad.",
+  "s06": "La parte de humedad es una pequeña placa que absorbe agua del aire. Aire más húmedo, más agua en la placa, y su valor eléctrico cambia.",
+  "s07": "La parte de temperatura es un diminuto termistor: una resistencia cuyo valor cambia con el calor.",
+  "s08": "Un pequeño chip adentro mide ambos y los envía por un solo cable como una fila rápida de pulsos cortos y largos.",
+  "s09": "Decodificar esos pulsos a mano es difícil. Por eso usamos una librería: una guía de conversación que alguien más escribió. El sensor habla en pulsos, la librería los convierte en números. La diferencia: el código de la guía de conversación se copia en tu sketch cuando lo subes.",
+  "s10": "En el Arduino IDE, abre el gestor de librerías, busca DHT sensor library e instala la de Adafruit. Cuando pregunte por Unified Sensor, elige install all.",
+  "s11": "Conexiones. La pantalla se queda en los pines 21 y 22, igual que en el episodio diez.",
+  "s12": "El módulo tiene tres pines: el + a 3,3 voltios, el − a tierra y out al pin 4.",
+  "s13": "La pequeña resistencia que necesita la línea de datos ya está en el módulo, así que solo hacen falta tres cables.",
+  "s14": "En código, una línea crea el sensor: qué pin y qué modelo. En setup, dht.begin lo despierta.",
+  "s15": "Luego las tres líneas que importan: leer la temperatura, leer la humedad e imprimirlas.",
+  "s16": "Una regla: el DHT11 habla lento. Solo puede responder aproximadamente una vez cada 2 segundos, así que un temporizador con millis le pregunta cada 2 segundos, no más rápido.",
+  "s17": "A veces no responde en absoluto. Entonces el valor no es un número, e isnan comprueba exactamente eso. Mostramos sin respuesta, en lugar de una temperatura errónea.",
+  "s18": "En la pantalla: la temperatura en dígitos grandes, la humedad debajo y una carita que sonríe cuando la habitación se siente agradable.",
+  "s19": "La carita sigue una regla simple: por encima de 27 hace calor, por debajo de 18 hace frío, luego húmedo o seco. Cambia los números a tu gusto.",
+  "s20": "La página del celular es la idea del episodio doce: la placa abre su propio Wi-Fi. En el número de su casa, 192.168.4.1, ves los mismos valores.",
+  "s21": "Una línea extra en la página hace que se recargue sola cada 5 segundos, para que nunca toques actualizar.",
+  "s22": "Ahora respira sobre él y mira cómo sube la humedad: 40, 60, 90 por ciento. Dale un minuto, y se seca poco a poco volviendo a bajar.",
+  "s23": "Un problema común: la pantalla dice sin respuesta. La mayoría de las veces el cable de datos no está en el pin 4, o el + y el − están intercambiados.",
+  "s24": "Otro problema: la temperatura marca un poco alta. La placa calienta el aire a su alrededor, así que dale un poco de distancia al sensor. Y el DHT11 es un sensor aproximado: más o menos 2 grados.",
+  "s25": "Tu turno: recuerda la temperatura más alta y la más baja desde el encendido, y muéstralas en la página del celular.",
+  "s26": "El código completo y la solución están en la carpeta de la lección, enlazada abajo. ¿Cuál es la humedad en tu habitación ahora mismo? Cuéntame en los comentarios.",
+  "s27": "La próxima vez, convertimos plátanos en un piano. Nos vemos allá."
+ }
+}
