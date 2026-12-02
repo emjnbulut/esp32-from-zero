@@ -1,0 +1,33 @@
+{
+ "draft": true,
+ "lang": "vi",
+ "segments": {
+  "s01": "Tôi thổi vào chiếc hộp xanh nhỏ này... và độ ẩm nhảy từ bốn mươi lên chín mươi phần trăm.",
+  "s02": "Điện thoại của tôi hiện cùng những con số đó, và chúng tự cập nhật. Không ứng dụng, không router.",
+  "s03": "Một cảm biến rẻ tiền, một dây dữ liệu, và ba dòng mã làm phần việc chính.",
+  "s04": "Hôm nay chúng ta làm một trạm thời tiết cho phòng của bạn. Màn hình từ tập mười, trang điện thoại từ tập mười hai.",
+  "s05": "Đây là DHT11. Bên trong lồng xanh có hai cảm biến: một cho nhiệt độ, một cho độ ẩm.",
+  "s06": "Phần độ ẩm là một tấm nhỏ thấm nước từ không khí. Không khí càng ẩm, càng nhiều nước trên tấm, và giá trị điện của nó thay đổi.",
+  "s07": "Phần nhiệt độ là một nhiệt điện trở tí hon: điện trở có giá trị thay đổi theo nhiệt.",
+  "s08": "Một con chip nhỏ bên trong đo cả hai, rồi gửi qua một dây thành chuỗi nhanh gồm các xung ngắn và dài.",
+  "s09": "Giải mã các xung đó bằng tay rất khó. Vì vậy ta dùng thư viện: một cuốn sách mẫu câu do người khác viết. Cảm biến nói bằng xung, thư viện biến chúng thành con số. Khác biệt là: mã của cuốn sách mẫu câu được chép vào sketch của bạn khi nạp.",
+  "s10": "Trong Arduino IDE, mở Library Manager, tìm DHT sensor library và cài bản của Adafruit. Khi nó hỏi về Unified Sensor, hãy chọn install all.",
+  "s11": "Đấu dây. Màn hình vẫn ở chân hai mươi mốt và hai mươi hai, giống như ở tập mười.",
+  "s12": "Mô-đun có ba chân: cộng vào ba phẩy ba vôn, trừ vào đất, và out vào chân bốn.",
+  "s13": "Điện trở nhỏ mà đường dữ liệu cần đã có sẵn trên mô-đun, nên chỉ cần ba dây là đủ.",
+  "s14": "Trong mã, một dòng tạo cảm biến: chân nào và mẫu nào. Trong setup, dht.begin đánh thức nó.",
+  "s15": "Rồi ba dòng quan trọng nhất: readTemperature, readHumidity, và in chúng ra.",
+  "s16": "Một quy tắc: DHT11 nói chậm. Nó chỉ có thể trả lời khoảng hai giây một lần, nên bộ đếm millis hỏi nó mỗi hai giây, không nhanh hơn.",
+  "s17": "Đôi khi nó không trả lời chút nào. Khi đó giá trị không phải là số, và isnan kiểm tra đúng điều đó. Ta hiện không có câu trả lời thay vì nhiệt độ sai.",
+  "s18": "Trên màn hình: nhiệt độ bằng số lớn, độ ẩm ở dưới, và một khuôn mặt nhỏ mỉm cười khi phòng dễ chịu.",
+  "s19": "Khuôn mặt tuân theo quy tắc đơn giản: trên hai mươi bảy là nóng, dưới mười tám là lạnh, rồi ẩm hoặc khô. Hãy đổi các con số theo ý bạn.",
+  "s20": "Trang điện thoại là ý tưởng từ tập mười hai: bo mạch tự mở Wi-Fi riêng. Ở số nhà của nó, một chín hai chấm một sáu tám chấm bốn chấm một, bạn thấy cùng các giá trị đó.",
+  "s21": "Một dòng thêm trong trang giúp nó tự tải lại mỗi năm giây, nên bạn không bao giờ phải bấm làm mới.",
+  "s22": "Bây giờ hãy thổi vào nó, và xem độ ẩm leo lên: bốn mươi, sáu mươi, chín mươi phần trăm. Chờ một phút, nó sẽ từ từ khô trở lại.",
+  "s23": "Một lỗi thường gặp: màn hình báo không có câu trả lời. Phần lớn là do dây dữ liệu không ở chân bốn, hoặc cộng và trừ bị đảo ngược.",
+  "s24": "Một lỗi nữa: nhiệt độ đọc hơi cao. Bo mạch làm ấm không khí xung quanh nó, nên hãy đặt cảm biến cách ra một chút. Và DHT11 là cảm biến thô: sai số khoảng hai độ.",
+  "s25": "Đến lượt bạn: ghi nhớ nhiệt độ cao nhất và thấp nhất từ lúc bật nguồn, rồi hiện chúng lên trang điện thoại.",
+  "s26": "Mã đầy đủ và lời giải nằm trong thư mục bài học, liên kết ở dưới. Độ ẩm trong phòng bạn lúc này là bao nhiêu? Hãy cho tôi biết trong phần bình luận.",
+  "s27": "Lần tới, chúng ta biến chuối thành đàn piano. Hẹn gặp lại ở đó."
+ }
+}
