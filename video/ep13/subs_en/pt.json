@@ -9,7 +9,7 @@
   "s06": "A parte da umidade é uma pequena placa que absorve água do ar. Ar mais úmido, mais água na placa, e seu valor elétrico muda.",
   "s07": "A parte da temperatura é um minúsculo termistor: um resistor cujo valor muda com o calor.",
   "s08": "Um pequeno chip lá dentro mede os dois e os envia por um único fio como uma fila rápida de pulsos curtos e longos.",
-  "s09": "Decodificar esses pulsos à mão é difícil. Por isso usamos uma biblioteca: um guia de conversação que outra pessoa escreveu. O sensor fala em pulsos, a biblioteca os transforma em números. A diferença: o código do livro de frases é copiado para o seu sketch quando você faz o upload.",
+  "s09": "Decodificar esses pulsos à mão é difícil. Por isso usamos uma biblioteca: um guia de conversação que outra pessoa escreveu. O sensor fala em pulsos, a biblioteca os transforma em números. A diferença: o código do guia de conversação é copiado para o seu sketch quando você faz o upload.",
   "s10": "Na Arduino IDE, abra o gerenciador de bibliotecas, pesquise DHT sensor library e instale a da Adafruit. Quando perguntar sobre Unified Sensor, escolha install all.",
   "s11": "Ligações. A tela continua nos pinos 21 e 22, assim como no episódio dez.",
   "s12": "O módulo tem três pinos: o + em 3,3 volts, o − no terra e o out no pino 4.",

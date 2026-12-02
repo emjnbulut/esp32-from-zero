@@ -9,7 +9,7 @@
   "s06": "La parte de humedad es una pequeña placa que absorbe agua del aire. Aire más húmedo, más agua en la placa, y su valor eléctrico cambia.",
   "s07": "La parte de temperatura es un diminuto termistor: una resistencia cuyo valor cambia con el calor.",
   "s08": "Un pequeño chip adentro mide ambos y los envía por un solo cable como una fila rápida de pulsos cortos y largos.",
-  "s09": "Decodificar esos pulsos a mano es difícil. Por eso usamos una librería: una guía de conversación que alguien más escribió. El sensor habla en pulsos, la librería los convierte en números. La diferencia: el código del libro de frases se copia en tu sketch cuando lo subes.",
+  "s09": "Decodificar esos pulsos a mano es difícil. Por eso usamos una librería: una guía de conversación que alguien más escribió. El sensor habla en pulsos, la librería los convierte en números. La diferencia: el código de la guía de conversación se copia en tu sketch cuando lo subes.",
   "s10": "En el Arduino IDE, abre el gestor de librerías, busca DHT sensor library e instala la de Adafruit. Cuando pregunte por Unified Sensor, elige install all.",
   "s11": "Conexiones. La pantalla se queda en los pines 21 y 22, igual que en el episodio diez.",
   "s12": "El módulo tiene tres pines: el + a 3,3 voltios, el − a tierra y out al pin 4.",
