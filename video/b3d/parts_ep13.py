@@ -173,7 +173,7 @@ def breath(k, start, end, n=7, name="breath"):
     rnd = random.Random(7)
     puffs = []
     for i in range(n):
-        m, val = _emit_val_mat(f"{name}_m{i}", "#d8f3ff", 0.6)
+        m, val = _emit_val_mat(f"{name}_m{i}", "#eaf8ff", 1.4)
         ob = k.mesh(f"{name}_{i}", _uv_sphere(1.0, 20, 12), m, (0, 0, 0), None, smooth_shade=True)
         off = Vector((rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.6), rnd.uniform(-1, 1)))
         puffs.append((ob, val, off, rnd.uniform(0.0, 0.25)))
@@ -185,7 +185,7 @@ def breath(k, start, end, n=7, name="breath"):
             ob.location = p
             s = 3.0 + 5.0 * w
             ob.scale = (s, s, s * 0.8)
-            val.outputs[0].default_value = a * 0.22 * math.sin(math.pi * min(1.0, w * 1.15)) if 0 < w < 1 else 0.0
+            val.outputs[0].default_value = a * 0.5 * math.sin(math.pi * min(1.0, w * 1.15)) if 0 < w < 1 else 0.0
             ob.hide_render = val.outputs[0].default_value <= 0.002
     set(0.0, 0.0)
     return {"set": set}
@@ -268,8 +268,8 @@ def heat_shimmer(k, at, name="heat", n=5):
             w = (t * 0.45 + ph) % 1.0
             ob.location = at + Vector((math.sin(w * 6.0 + ph * 9) * 2.5, 0, 4 + w * 26))
             s = 2.0 + 3.5 * w
-            ob.scale = (s, s * 0.6, s * 1.4)
-            val.outputs[0].default_value = a * u * 0.25 * math.sin(math.pi * w)
+            ob.scale = (s * 0.7, s * 0.5, s * 2.0)
+            val.outputs[0].default_value = a * u * 0.16 * math.sin(math.pi * w)
             ob.hide_render = val.outputs[0].default_value <= 0.002
     set(0.0, 0.0)
     return {"set": set}

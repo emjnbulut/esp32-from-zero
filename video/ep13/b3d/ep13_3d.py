@@ -12,7 +12,8 @@ Behaviour = lessons/13-weather-station/code/weather_station/weather_station.ino:
   comfort(): >27 HOT, <18 COLD, >65 % DAMP, <30 % DRY, else NICE (face smiles only on NICE).
 Circuit: OLED Ep 10 position (B34-37 f: GND VCC SCL SDA; B34j->r- black, B35j->r+ red, B17e->B36h green SCL (D22),
 B14e->B37g blue SDA (D21)), power B4e->B r+ 4 (3V3, red), B5d->B r- 5 (GND, black);
-DHT11 module pins in B25h (+) / B26h (out) / B27h (-): B25j->B r+ 25 red, B27j->B r- 27 black, B8d (D4)->B26g yellow.
+DHT11 module pins in B43h (+) / B44h (out) / B45h (-) (right of the OLED, so the OLED wires never pass in front of
+the cage): B43j->B r+ 43 red, B45j->B r- 45 black, B8d (D4)->B44g yellow.
 """
 import json
 import math
@@ -138,7 +139,7 @@ esp = k.esp32(hot={"3V3", "GND", "D21", "D22", "D4"})
 usb = k.usb_cable()
 cam, tgt = k.camera(lens=50, fstop=10.0)
 oled = k.oled(B, (34, 35, 36, 37), "f")
-dht = p13.dht11(k, B, (25, 26, 27), "h")
+dht = p13.dht11(k, B, (43, 44, 45), "h")
 W = {}
 W["pwr_red"] = k.wire(B.hole(4, "e"), B.rail(4, "r", "+"), "red", name="pwr_red")
 W["pwr_blk"] = k.wire(B.hole(5, "d"), B.rail(5, "r", "-"), "black", name="pwr_blk")
@@ -146,14 +147,14 @@ W["oled_gnd"] = k.wire(B.hole(34, "j"), B.rail(34, "r", "-"), "black", name="ole
 W["oled_vcc"] = k.wire(B.hole(35, "j"), B.rail(35, "r", "+"), "red", name="oled_vcc")
 W["scl"] = k.wire(B.hole(17, "e"), B.hole(36, "h"), "green", h=9, name="scl")
 W["sda"] = k.wire(B.hole(14, "e"), B.hole(37, "g"), "blue", h=11, name="sda")
-W["dht_vcc"] = k.wire(B.hole(25, "j"), B.rail(25, "r", "+"), "red", name="dht_vcc")
-W["dht_gnd"] = k.wire(B.hole(27, "j"), B.rail(27, "r", "-"), "black", name="dht_gnd")
-W["dht_out"] = k.wire(B.hole(8, "d"), B.hole(26, "g"), "yellow", h=12, name="dht_out")
-W["dht_out_bad"] = k.wire(B.hole(8, "d"), B.hole(29, "g"), "yellow", h=12, name="dht_out_bad")  # trouble: wrong hole
+W["dht_vcc"] = k.wire(B.hole(43, "j"), B.rail(43, "r", "+"), "red", name="dht_vcc")
+W["dht_gnd"] = k.wire(B.hole(45, "j"), B.rail(45, "r", "-"), "black", name="dht_gnd")
+W["dht_out"] = k.wire(B.hole(8, "d"), B.hole(44, "g"), "yellow", h=16, name="dht_out")
+W["dht_out_bad"] = k.wire(B.hole(8, "d"), B.hole(47, "g"), "yellow", h=16, name="dht_out_bad")  # trouble: wrong hole
 PULSE = p13.pulses(k, W["dht_out"], n=12)
 PHONE = p12.phone(k, (152, -66, 0), tilt_deg=68.0, yaw_deg=-28.0)
 DC = dht["center"]
-BREATH = p13.breath(k, DC + V((-70, -55, 18)), DC + V((-2, -7, 0)))
+BREATH = p13.breath(k, DC + V((60, -60, 16)), DC + V((2, -7, 0)))
 SHX = 8.94 - 0.4 - 6.3 - 17.8 / 2
 HEAT = p13.heat_shimmer(k, V((SHX, 0, esp["pcb_top"] + 3.0)))
 k.lights(center=(0.03, 0.0, 0.0), key=2.2)
@@ -170,7 +171,7 @@ DESK_Q = V((84, -30, 24))
 DESK_P = V((72, -372, 218))
 BOARD_Q = V((12, 12, 12))
 BOARD_P = V((0, -230, 190))
-DHT_P = DC + V((-16, -78, 34))   # macro on the cage, a little from the left and above
+DHT_P = DC + V((18, -78, 30))    # macro on the cage, a little from the right (OLED stays out of the way) and above
 
 TAGS = {}
 
@@ -192,7 +193,7 @@ tag("minus", "-  GND", dht["pins"][2] + V((0, 4, 0)), "#c3cbd7", lift=16)
 tag("d4", "GPIO 4", D4, "#f2c037", lift=12)
 tag("stays", "stays: 21 / 22", OC + V((0, 4, 0)), "#2dd4bf", lift=14)
 tag("res", "pull-up already here", dht["res"], "#e9bd55", lift=14)
-tag("wrong", "wrong hole", B.hole(29, "g"), "#e5484d", lift=10)
+tag("wrong", "wrong hole", B.hole(47, "g"), "#e5484d", lift=10)
 tag("warm", "warm air", V((SHX, 0, esp["pcb_top"] + 3.0)), "#ff9a4a", lift=22)
 tag("minmax", "max / min?", PTOP, "#ffd166", lift=8)
 tag("chip", "tiny chip", DC + V((3, 3, 3)), "#7fe8de", lift=12)
@@ -320,7 +321,7 @@ def shot_spec(sh):
         return camf, st, sfx
 
     if sid == "open_orbit":       # hero orbit: board, glowing one data wire, the sensor
-        camf = orbit(V((10, 10, 0)), 300, 210, -110, -70, dur, lift_target=12.0)
+        camf = orbit(V((25, 12, 0)), 310, 210, -112, -72, dur, lift_target=12.0)
 
         def st(t):
             base(t, show_phone=False, pulses=(t % 2.0, 1.0))
@@ -390,7 +391,7 @@ def shot_spec(sh):
         tp, tm, to = wt("plus"), wt("minus"), wt("out")
         keep = {n: 1.0 for n in ("pwr_red", "pwr_blk", "oled_gnd", "oled_vcc", "scl", "sda")}
         sfx += [(tp + 0.7, "click"), (tm + 0.7, "click"), (to + 1.0, "click")]
-        camf = cam_path([(0, DC + V((-20, -95, 70)), DC + V((0, 4, -8))), (to - 0.3, DC + V((-30, -100, 72)), DC + V((-4, 4, -8))),
+        camf = cam_path([(0, DC + V((30, -95, 66)), DC + V((0, 4, -8))), (to - 0.3, DC + V((36, -100, 70)), DC + V((-4, 4, -8))),
                          (dur, V((0, -175, 150)), (DC + D4) / 2)])
 
         def st(t):
@@ -436,7 +437,23 @@ def shot_spec(sh):
         tb = wt("breathe") + 0.2
         sfx.append((tb, "whoosh"))
         tl = wt("minute")
-        camf = cam_path([(0, DESK_P + V((-30, 120, -70)), DESK_Q + V((-10, 10, -6))), (dur, DESK_P + V((-30, 120, -70)), DESK_Q + V((-10, 10, -6)))])
+        # three framings with hard cuts: OLED close while the number climbs, phone close once its page has reloaded
+        # with the high value, wide for the slow drying (time-lapse)
+        t_ph = min(tl - 0.4, tb + 6.4)
+        oled_p, oled_q = OC + V((-4, -58, 46)), OC + V((0, 2, 0))
+        ph_p, ph_q = phone_cam(230, -14, 8)
+        mid = (OC + SCRC) * 0.5 + V((0, 0, -6))
+        wide_p, wide_q = mid + V((-20, -270, 150)), mid
+
+        def camf(t):
+            if t < t_ph:
+                u = t / max(0.1, t_ph)
+                return oled_q + (oled_p - oled_q) * (1 - 0.04 * u), oled_q
+            if t < tl:
+                u = (t - t_ph) / max(0.1, tl - t_ph)
+                return ph_q + (ph_p - ph_q) * (1 - 0.04 * u), ph_q
+            u = (t - tl) / max(0.1, dur - tl)
+            return wide_q + (wide_p - wide_q) * (1 - 0.03 * u), wide_q
 
         def clock(t):   # after "minute" the drying runs 8x faster (time-lapse)
             return t if t < tl else tl + (t - tl) * 8.0
@@ -448,7 +465,8 @@ def shot_spec(sh):
 
     if sid == "trouble_nan":      # data wire in the wrong hole -> "no answer"; back in 4 -> numbers return
         tfix = dur * 0.68
-        camf = cam_path([(0, V((10, -170, 140)), (DC + D4) / 2 + V((6, 0, 0))), (tfix, V((10, -170, 140)), (DC + D4) / 2 + V((6, 0, 0))),
+        aim = (OC + DC) * 0.5 + V((0, 4, 0))
+        camf = cam_path([(0, aim + V((-10, -120, 92)), aim), (tfix, aim + V((-10, -120, 92)), aim),
                          (dur, OC + V((-6, -60, 48)), OC)])
         sfx.append((tfix, "click"))
 
@@ -479,7 +497,7 @@ def shot_spec(sh):
         return camf, st, sfx
 
     if sid == "outro":            # orbit, the card
-        camf = orbit(V((40, -10, 0)), 330, 220, -70, -112, dur, lift_target=14.0)
+        camf = orbit(V((70, -20, 0)), 380, 230, -72, -108, dur, lift_target=14.0)
 
         def st(t):
             base(t)
@@ -491,7 +509,7 @@ def shot_spec(sh):
 # camera grammar (video/b3d/camgrammar.py): one distinct move per shot, orbit only for the opener and the outro
 STYLE = {"open_breathe": "push", "open_phone": "lock", "open_orbit": "orbit", "open_title": "cut", "dht_cage": "push",
          "dht_humid": "lock", "dht_therm": "lock", "dht_pulses": "truck", "wire_keep": "lock", "wire_dht": "keep",
-         "wire_board": "push", "oled_card": "push", "phone_side": "keep", "breathe_test": "lock", "trouble_nan": "keep",
+         "wire_board": "push", "oled_card": "push", "phone_side": "keep", "breathe_test": "keep", "trouble_nan": "keep",
          "trouble_heat": "truck", "challenge": "push", "outro": "orbit"}
 
 # ======================================================================= render
