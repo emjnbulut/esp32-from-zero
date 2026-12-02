@@ -33,6 +33,16 @@ import ep12_code_arg from './scenes/ep12_code_arg?scene';
 import ep12_code_answer from './scenes/ep12_code_answer?scene';
 import ep12_page_template from './scenes/ep12_page_template?scene';
 import ep12_code_full from './scenes/ep12_code_full?scene';
+// Ep13 "Weather station" (timing: src/timing/ep13.json <- node video/mc/tools/timing.mjs ep13)
+import ep13_library_phrasebook from './scenes/ep13_library_phrasebook?scene';
+import ep13_ide_library from './scenes/ep13_ide_library?scene';
+import ep13_code_create from './scenes/ep13_code_create?scene';
+import ep13_code_read from './scenes/ep13_code_read?scene';
+import ep13_code_timer from './scenes/ep13_code_timer?scene';
+import ep13_code_isnan from './scenes/ep13_code_isnan?scene';
+import ep13_code_comfort from './scenes/ep13_code_comfort?scene';
+import ep13_code_refresh from './scenes/ep13_code_refresh?scene';
+import ep13_code_full from './scenes/ep13_code_full?scene';
 // Ep14 "Fruit piano" DRAFT (timing: src/timing/ep14.json <- node video/mc/tools/timing.mjs ep14)
 import ep14_bucket from './scenes/ep14_bucket?scene';
 import ep14_bucket_finger from './scenes/ep14_bucket_finger?scene';
@@ -122,6 +132,15 @@ export default makeProject({
     ep12_code_answer,
     ep12_page_template,
     ep12_code_full,
+    ep13_library_phrasebook,
+    ep13_ide_library,
+    ep13_code_create,
+    ep13_code_read,
+    ep13_code_timer,
+    ep13_code_isnan,
+    ep13_code_comfort,
+    ep13_code_refresh,
+    ep13_code_full,
     ep14_bucket,
     ep14_bucket_finger,
     ep14_code_touch,
