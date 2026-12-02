@@ -1,0 +1,204 @@
+{
+ "episode": "ep13",
+ "title": "I Built a Weather Station You Can Check from Your Phone (ESP32 + DHT11)",
+ "version": 2,
+ "draft": true,
+ "lead_in": 0.8,
+ "sting_after": "s03",
+ "scene_gap": 0.7,
+ "dub_stretch": false,
+ "segments": [
+  {
+   "id": "s01",
+   "vis": "b3d:open_breathe",
+   "text": "I breathe on this little blue box... and the humidity jumps from forty to ninety percent.",
+   "tr": "Bu küçük mavi kutuya nefes veriyorum... ve nem yüzde kırktan doksana fırlıyor.",
+   "dub": "Bu küçük mavi kutuya nefes veriyorum... ve nem yüzde kırktan doksana fırlıyor."
+  },
+  {
+   "id": "s02",
+   "vis": "b3d:open_phone",
+   "text": "My phone shows the same numbers, and they update by themselves. No app, no router.",
+   "tr": "Telefonum da aynı sayıları gösteriyor, üstelik kendiliğinden güncelleniyor. Uygulama yok, modem yok.",
+   "dub": "Telefonum da aynı sayıları gösteriyor, üstelik kendiliğinden güncelleniyor. Uygulama yok, modem yok."
+  },
+  {
+   "id": "s03",
+   "vis": "b3d:open_orbit",
+   "text": "One cheap sensor, one data wire, and three lines of code that do the real work.",
+   "tr": "Ucuz bir sensör, tek bir veri kablosu ve asıl işi yapan üç satır kod.",
+   "dub": "Ucuz bir sensör, tek bir veri kablosu ve asıl işi yapan üç satır kod."
+  },
+  {
+   "id": "s04",
+   "vis": "b3d:open_title",
+   "text": "Today we build a weather station for your room. The screen is from episode ten, the phone page from episode twelve.",
+   "tr": "Bugün odanız için bir hava istasyonu yapıyoruz. Ekran onuncu bölümden, telefon sayfası on ikinci bölümden.",
+   "dub": "Bugün odanız için bir hava istasyonu yapıyoruz. Ekran onuncu bölümden, telefon sayfası on ikinci bölümden."
+  },
+  {
+   "id": "s05",
+   "vis": "b3d:dht_cage",
+   "text": "This is the DHT eleven. Inside the blue cage there are two sensors: one for temperature, one for humidity.",
+   "tr": "Bu DHT on bir. Mavi kafesin içinde iki sensör var: biri sıcaklık, biri nem için.",
+   "dub": "Bu de ha te on bir. Mavi kafesin içinde iki sensör var: biri sıcaklık, biri nem için."
+  },
+  {
+   "id": "s06",
+   "vis": "b3d:dht_humid",
+   "text": "The humidity part is a small plate that soaks up water from the air. Wetter air, more water in the plate, and its electrical value changes.",
+   "tr": "Nem kısmı, havadaki suyu emen küçük bir plaka. Hava ne kadar nemliyse plakada o kadar su olur ve elektriksel değeri değişir.",
+   "dub": "Nem kısmı, havadaki suyu emen küçük bir plaka. Hava ne kadar nemliyse plakada o kadar su olur ve elektriksel değeri değişir."
+  },
+  {
+   "id": "s07",
+   "vis": "b3d:dht_therm",
+   "text": "The temperature part is a tiny thermistor: a resistor whose value changes with heat.",
+   "tr": "Sıcaklık kısmı minicik bir termistör: değeri ısıyla değişen bir direnç.",
+   "dub": "Sıcaklık kısmı minicik bir termistör: değeri ısıyla değişen bir direnç."
+  },
+  {
+   "id": "s08",
+   "vis": "b3d:dht_pulses",
+   "text": "A little chip inside measures both, and sends them down one wire as a fast row of short and long pulses.",
+   "tr": "İçerideki küçük bir çip ikisini de ölçüyor ve tek bir kablodan hızlı bir kısa uzun darbe dizisi olarak gönderiyor.",
+   "dub": "İçerideki küçük bir çip ikisini de ölçüyor ve tek bir kablodan hızlı bir kısa uzun darbe dizisi olarak gönderiyor."
+  },
+  {
+   "id": "s09",
+   "vis": "mc:library_phrasebook",
+   "text": "Decoding those pulses by hand is hard. So we use a library: a phrase book someone else wrote. The sensor speaks in pulses, the library turns them into numbers. The difference: the phrase book's code is copied into your sketch when you upload.",
+   "tr": "O darbeleri elle çözmek zor. Bu yüzden bir kütüphane kullanıyoruz: başkasının yazdığı bir konuşma kılavuzu. Sensör darbelerle konuşuyor, kütüphane bunları sayıya çeviriyor. Farkı şu: kılavuzun kodu, yüklerken sizin programınıza kopyalanıyor.",
+   "dub": "O darbeleri elle çözmek zor. Bu yüzden bir kütüphane kullanıyoruz: başkasının yazdığı bir konuşma kılavuzu. Sensör darbelerle konuşuyor, kütüphane bunları sayıya çeviriyor. Farkı şu: kılavuzun kodu, yüklerken sizin programınıza kopyalanıyor."
+  },
+  {
+   "id": "s10",
+   "vis": "mc:ide_library",
+   "text": "In the Arduino IDE, open the library manager, search DHT sensor library, and install the one by Adafruit. When it asks about Unified Sensor, say install all.",
+   "tr": "Arduino IDE'de kütüphane yöneticisini açın, DHT sensor library yazın ve Adafruit'in olanı kurun. Unified Sensor'ı sorarsa hepsini kur deyin.",
+   "dub": "Arduino IDE'de kütüphane yöneticisini açın, de ha te sensör laybrıri yazın ve Adafruit'in olanı kurun. Yunifayd sensörü sorarsa hepsini kur deyin."
+  },
+  {
+   "id": "s11",
+   "vis": "b3d:wire_keep",
+   "text": "Wiring. The screen stays on pins twenty one and twenty two, just like in episode ten.",
+   "tr": "Bağlantı. Ekran, onuncu bölümdeki gibi yirmi bir ve yirmi iki numaralı pinlerde kalıyor.",
+   "dub": "Bağlantı. Ekran, onuncu bölümdeki gibi yirmi bir ve yirmi iki numaralı pinlerde kalıyor."
+  },
+  {
+   "id": "s12",
+   "vis": "b3d:wire_dht",
+   "text": "The module has three pins: plus to three point three volts, minus to ground, and out to pin four.",
+   "tr": "Modülün üç pini var: artı üç virgül üç volta, eksi toprağa, out da dört numaralı pine.",
+   "dub": "Modülün üç pini var: artı üç virgül üç volta, eksi toprağa, aut da dört numaralı pine."
+  },
+  {
+   "id": "s13",
+   "vis": "b3d:wire_board",
+   "text": "The little resistor the data line needs is already on the module, so three wires are all it takes.",
+   "tr": "Veri hattının ihtiyaç duyduğu küçük direnç modülün üstünde zaten var, yani üç kablo yetiyor.",
+   "dub": "Veri hattının ihtiyaç duyduğu küçük direnç modülün üstünde zaten var, yani üç kablo yetiyor."
+  },
+  {
+   "id": "s14",
+   "vis": "mc:code_create",
+   "text": "In code, one line creates the sensor: which pin, and which model. In setup, DHT dot begin wakes it up.",
+   "tr": "Kodda tek satır sensörü oluşturuyor: hangi pin, hangi model. Setup'ta dht.begin onu uyandırıyor.",
+   "dub": "Kodda tek satır sensörü oluşturuyor: hangi pin, hangi model. Setap'ta de ha te nokta bigin onu uyandırıyor."
+  },
+  {
+   "id": "s15",
+   "vis": "mc:code_read",
+   "text": "Then the three lines that matter: read temperature, read humidity, and print them.",
+   "tr": "Sonra işin özü olan üç satır: sıcaklığı oku, nemi oku ve yazdır.",
+   "dub": "Sonra işin özü olan üç satır: sıcaklığı oku, nemi oku ve yazdır.",
+   "pad": 0.5
+  },
+  {
+   "id": "s16",
+   "vis": "mc:code_timer",
+   "text": "One rule: the DHT eleven is a slow talker. It can only answer about once every two seconds, so a millis timer asks it every two seconds, not faster.",
+   "tr": "Tek bir kural var: DHT on bir yavaş konuşur. Ancak yaklaşık iki saniyede bir cevap verebilir, bu yüzden millis zamanlayıcısı ona iki saniyede bir soruyor, daha sık değil.",
+   "dub": "Tek bir kural var: de ha te on bir yavaş konuşur. Ancak yaklaşık iki saniyede bir cevap verebilir, bu yüzden milis zamanlayıcısı ona iki saniyede bir soruyor, daha sık değil."
+  },
+  {
+   "id": "s17",
+   "vis": "mc:code_isnan",
+   "text": "Sometimes it doesn't answer at all. Then the value is not a number, and is N A N checks exactly that. We show no answer, instead of a wrong temperature.",
+   "tr": "Bazen hiç cevap vermez. O zaman değer bir sayı değildir ve isnan tam olarak bunu kontrol eder. Yanlış bir sıcaklık yerine cevap yok yazıyoruz.",
+   "dub": "Bazen hiç cevap vermez. O zaman değer bir sayı değildir ve iz nan tam olarak bunu kontrol eder. Yanlış bir sıcaklık yerine cevap yok yazıyoruz."
+  },
+  {
+   "id": "s18",
+   "vis": "b3d:oled_card",
+   "text": "On the screen: the temperature in big digits, the humidity under it, and a little face that smiles when the room feels nice.",
+   "tr": "Ekranda: büyük rakamlarla sıcaklık, altında nem ve oda rahat olduğunda gülümseyen küçük bir surat.",
+   "dub": "Ekranda: büyük rakamlarla sıcaklık, altında nem ve oda rahat olduğunda gülümseyen küçük bir surat."
+  },
+  {
+   "id": "s19",
+   "vis": "mc:code_comfort",
+   "text": "The face follows a simple rule: above twenty seven is hot, below eighteen is cold, then damp or dry. Change the numbers to your taste.",
+   "tr": "Surat basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. Sayıları zevkinize göre değiştirin.",
+   "dub": "Surat basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. Sayıları zevkinize göre değiştirin."
+  },
+  {
+   "id": "s20",
+   "vis": "b3d:phone_side",
+   "text": "The phone page is the episode twelve idea: the board opens its own Wi-Fi. At its house number, one nine two dot one six eight dot four dot one, you see the same values.",
+   "tr": "Telefon sayfası on ikinci bölümdeki fikir: kart kendi Wi-Fi ağını açıyor ve ev numarasında, yüz doksan iki nokta yüz altmış sekiz nokta dört nokta birde aynı değerleri görüyorsunuz.",
+   "dub": "Telefon sayfası on ikinci bölümdeki fikir: kart kendi vay fay ağını açıyor ve ev numarasında, yüz doksan iki nokta yüz altmış sekiz nokta dört nokta birde aynı değerleri görüyorsunuz."
+  },
+  {
+   "id": "s21",
+   "vis": "mc:code_refresh",
+   "text": "One extra line in the page makes it reload itself every five seconds, so you never tap refresh.",
+   "tr": "Sayfadaki tek bir ek satır, sayfanın her beş saniyede bir kendini yenilemesini sağlıyor. Yenileye hiç basmanız gerekmiyor.",
+   "dub": "Sayfadaki tek bir ek satır, sayfanın her beş saniyede bir kendini yenilemesini sağlıyor. Yenileye hiç basmanız gerekmiyor."
+  },
+  {
+   "id": "s22",
+   "vis": "b3d:breathe_test",
+   "text": "Now breathe on it, and watch the humidity climb: forty, sixty, ninety percent. Give it a minute, and it slowly dries back down.",
+   "tr": "Şimdi nefes verin ve nemin tırmanışını izleyin: yüzde kırk, altmış, doksan. Bir dakika bekleyin, yavaş yavaş yeniden kuruyor.",
+   "dub": "Şimdi nefes verin ve nemin tırmanışını izleyin: yüzde kırk, altmış, doksan. Bir dakika bekleyin, yavaş yavaş yeniden kuruyor."
+  },
+  {
+   "id": "s23",
+   "vis": "b3d:trouble_nan",
+   "text": "A common problem: the screen says no answer. Most of the time the data wire is not on pin four, or plus and minus are swapped.",
+   "tr": "Sık bir sorun: ekranda cevap yok yazıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile eksi yer değiştirmiştir.",
+   "dub": "Sık bir sorun: ekranda cevap yok yazıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile eksi yer değiştirmiştir."
+  },
+  {
+   "id": "s24",
+   "vis": "b3d:trouble_heat",
+   "text": "Another one: the temperature reads a bit high. The board warms the air around it, so give the sensor a little distance. And the DHT eleven is a rough sensor: give or take two degrees.",
+   "tr": "Bir diğeri: sıcaklık biraz yüksek çıkıyor. Kart etrafındaki havayı ısıtıyor, sensörü biraz uzağa koyun. Bir de DHT on bir kaba bir sensör: artı eksi iki derece.",
+   "dub": "Bir diğeri: sıcaklık biraz yüksek çıkıyor. Kart etrafındaki havayı ısıtıyor, sensörü biraz uzağa koyun. Bir de de ha te on bir kaba bir sensör: artı eksi iki derece."
+  },
+  {
+   "id": "s25",
+   "vis": "b3d:challenge",
+   "text": "Your turn: remember the highest and the lowest temperature since power-on, and show them on the phone page.",
+   "tr": "Sıra sizde: kart açıldığından beri en yüksek ve en düşük sıcaklığı hatırlayın ve telefon sayfasında gösterin.",
+   "dub": "Sıra sizde: kart açıldığından beri en yüksek ve en düşük sıcaklığı hatırlayın ve telefon sayfasında gösterin."
+  },
+  {
+   "id": "s26",
+   "vis": "mc:code_full",
+   "text": "The full code and the solution are in the lesson folder, linked below. What's the humidity in your room right now? Tell me in the comments.",
+   "tr": "Tam kod ve çözüm aşağıdaki bağlantıdaki ders klasöründe. Şu an odanızda nem kaç? Yorumlarda yazın.",
+   "dub": "Tam kod ve çözüm aşağıdaki bağlantıdaki ders klasöründe. Şu an odanızda nem kaç? Yorumlarda yazın.",
+   "pad": 28.0
+  },
+  {
+   "id": "s27",
+   "vis": "b3d:outro",
+   "text": "Next time, we turn bananas into a piano. See you there.",
+   "tr": "Bir dahaki sefere muzları piyanoya çeviriyoruz. Orada görüşürüz.",
+   "dub": "Bir dahaki sefere muzları piyanoya çeviriyoruz. Orada görüşürüz.",
+   "pad": 0.8
+  }
+ ]
+}
