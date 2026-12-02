@@ -18,7 +18,7 @@
   "s13": "La resistencia de datos ya viene en el módulo, así que tres cables bastan.",
   "s14": "Una línea crea el sensor con pin y modelo. En setup, DHT punto begin lo despierta.",
   "s15": "Luego las tres líneas clave: leer temperatura, humedad e imprimirlas.",
-  "s16": "Una regla: el DHT once habla lento. Solo responde cada dos segundos, así que millis pregunta así.",
+  "s16": "Una regla: el DHT once habla lento. Solo responde cada dos segundos, y millis le pregunta a ese ritmo.",
   "s17": "A veces no responde. Ese valor no es número y isnan lo revisa. Mostramos sin respuesta en vez de temperatura falsa.",
   "s18": "En pantalla: temperatura en grande, humedad abajo y una carita feliz si está bien.",
   "s19": "Regla simple: sobre veintisiete calor, bajo dieciocho frío, luego húmedo o seco.",

@@ -159,7 +159,7 @@ ES = [
     # s15
     "Luego las tres líneas clave: leer temperatura, humedad e imprimirlas.",
     # s16
-    "Una regla: el DHT once habla lento. Solo responde cada dos segundos, así que millis pregunta así.",
+    "Una regla: el DHT once habla lento. Solo responde cada dos segundos, y millis le pregunta a ese ritmo.",
     # s17
     "A veces no responde. Ese valor no es número y isnan lo revisa. Mostramos sin respuesta en vez de temperatura falsa.",
     # s18
