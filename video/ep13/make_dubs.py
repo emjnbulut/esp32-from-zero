@@ -3,7 +3,7 @@ Source of video/ep13/dub/{hi,pt,es}.json (the Turkish dub, spelled phonetically,
 Numbers are spelled out in words so the length check below measures what the voice really says (the IP address is said digit by digit, like the English).
 The same text is the subtitle for hi/pt/es (see make_subs.py: dub and subtitle must be the same sentences).
 Hindi: English tech terms are written in Devanagari (no Latin letters inside Hindi lines).
-Written tight like ep12 (mean <= 0.68, max <= 0.85): the voices pause at every punctuation mark, so prefer commas over full stops, few colons.
+Natural spoken sentences (aim mean 0.70-0.76, max <= 0.85): full stops where sentences end, avoid more than 3 commas per sentence.
 Analogies kept (video/ANALOGIES.md): phrase book (library), house number (IP address).
 Usage: python video/ep13/make_dubs.py"""
 import json
@@ -15,173 +15,173 @@ IDS = [s["id"] for s in json.loads((ROOT / "script.json").read_text(encoding="ut
 
 HI = [
     # s01
-    "नीले डिब्बे पर फूँक मारूँ, नमी चालीस से नब्बे प्रतिशत हो जाए।",
+    "मैं इस नीले डिब्बे पर फूँक मारता हूँ और नमी चालीस से नब्बे तक जाती है।",
     # s02
-    "फ़ोन में भी यही अंक अपने आप बदलें, न ऐप, न राउटर।",
+    "मेरा फ़ोन भी यही नंबर दिखाता है और ये खुद बदलते हैं। न ऐप, न राउटर।",
     # s03
-    "एक सस्ता सेंसर, एक तार, और तीन लाइन कोड काम करें।",
+    "एक सस्ता सेंसर, एक डेटा तार, और तीन लाइन कोड जो असली काम करते हैं।",
     # s04
-    "आज कमरे का मौसम स्टेशन बनाएँ, स्क्रीन दस से, फ़ोन पेज बारह से।",
+    "आज हम कमरे के लिए मौसम स्टेशन बनाते हैं। स्क्रीन दस से है और फ़ोन पेज बारह से।",
     # s05
-    "यह डी एच टी ग्यारह है, अंदर दो सेंसर, तापमान और नमी के।",
+    "यह डी एच टी ग्यारह है। इस नीले पिंजरे के अंदर दो सेंसर हैं, तापमान और नमी के।",
     # s06
-    "नमी वाली प्लेट हवा से पानी सोखे, ज़्यादा पानी से उसका मान बदलता है।",
+    "नमी वाला हिस्सा एक छोटी प्लेट है जो हवा से पानी सोखती है। इससे इसका बिजली मान बदलता है।",
     # s07
-    "तापमान का छोटा थर्मिस्टर है, गर्मी से बदलता रेज़िस्टर।",
+    "तापमान वाला एक छोटा थर्मिस्टर है, ऐसा रेज़िस्टर जो गर्मी से बदलता है।",
     # s08
-    "अंदर की चिप दोनों नापकर एक तार से छोटे लंबे पल्स भेजती है।",
+    "अंदर की छोटी चिप दोनों नापती है और एक तार से छोटे-लंबे पल्स की कतार भेजती है।",
     # s09
-    "पल्स हाथ से पढ़ना कठिन, इसलिए लाइब्रेरी लेते हैं, बोलचाल की किताब, सेंसर पल्स बोले, वो नंबर दे, फ़र्क यह, अपलोड पर कोड स्केच में कॉपी हो।",
+    "हाथ से पल्स समझना मुश्किल है। इसलिए हम लाइब्रेरी लेते हैं, किसी की लिखी बोलचाल की किताब। सेंसर पल्स में बोलता है और किताब नंबर बनाती है। फ़र्क यह कि इसका कोड स्केच में कॉपी होता है।",
     # s10
-    "आर्डुइनो आई डी ई में लाइब्रेरी मैनेजर खोलें, डी एच टी सेंसर लाइब्रेरी ऐडाफ्रूट डालें, यूनिफ़ाइड पर इंस्टॉल ऑल चुनें।",
+    "आर्डुइनो आई डी ई में लाइब्रेरी मैनेजर खोलें और ऐडाफ्रूट वाली डी एच टी लाइब्रेरी डालें। यूनिफ़ाइड पर इंस्टॉल ऑल चुनें।",
     # s11
-    "वायरिंग, स्क्रीन पिन इक्कीस, बाईस पर, दस जैसे।",
+    "वायरिंग देखें। स्क्रीन पिन इक्कीस और बाईस पर रहेगी, दस की तरह।",
     # s12
-    "तीन पिन, प्लस तीन दशमलव तीन वोल्ट, माइनस ग्राउंड, आउट चार।",
+    "मॉड्यूल के तीन पिन हैं। प्लस तीन तीन पर, माइनस ग्राउंड और आउट चार पर।",
     # s13
-    "डेटा का छोटा रेज़िस्टर मॉड्यूल पर है, बस तीन तार लगें।",
+    "डेटा लाइन का छोटा रेज़िस्टर मॉड्यूल पर पहले से लगा है, इसलिए तीन तार काफी हैं।",
     # s14
-    "एक लाइन सेंसर बनाए, पिन व मॉडल, सेटअप में डी एच टी डॉट बिगिन जगाए।",
+    "एक लाइन पिन और मॉडल से सेंसर बनाती है। सेटअप में डी एच टी डॉट बिगिन इसे जगाता है।",
     # s15
-    "फिर तीन ज़रूरी लाइनें, तापमान, नमी पढ़ें और प्रिंट करें।",
+    "फिर तीन ज़रूरी लाइनें हैं। तापमान पढ़ें, नमी पढ़ें और प्रिंट करें।",
     # s16
-    "नियम, डी एच टी ग्यारह धीमे बोले, दो सेकंड में एक जवाब, मिलिस टाइमर दो सेकंड पर पूछे।",
+    "एक नियम है। डी एच टी ग्यारह धीरे बोलता है और दो सेकंड में जवाब देता है। मिलिस टाइमर दो सेकंड में पूछता है।",
     # s17
-    "कभी जवाब न आए, मान संख्या नहीं, इज़ नैन यही जाँचे, गलत मान की जगह नो आंसर दिखे।",
+    "कभी जवाब नहीं आता। तब मान संख्या नहीं होता और इज़नैन यही जाँचता है। हम गलत तापमान की जगह कोई जवाब नहीं दिखाते।",
     # s18
-    "स्क्रीन पर बड़े अंकों में तापमान, नीचे नमी, और खुश चेहरा जब कमरा अच्छा हो।",
+    "स्क्रीन पर बड़े अंकों में तापमान, नीचे नमी और कमरा अच्छा हो तो खुश चेहरा दिखता है।",
     # s19
-    "सरल नियम, सत्ताईस से ऊपर गरम, अठारह नीचे ठंडा, फिर नम या सूखा, अंक खुद बदलें।",
+    "सरल नियम है। सत्ताईस के ऊपर गरम, अठारह के नीचे ठंडा, फिर नम या सूखा। अंक बदल सकते हैं।",
     # s20
-    "फ़ोन पेज बारह जैसा, बोर्ड वाई-फ़ाई खोले, घर के नंबर, एक नौ दो डॉट एक छह आठ डॉट चार डॉट एक पर वही मान।",
+    "फ़ोन पेज बारह जैसा है। बोर्ड अपना वाई-फ़ाई खोलता है। घर का नंबर एक नौ दो, एक छह आठ, चार, एक है और वहाँ यही मान दिखते हैं।",
     # s21
-    "एक लाइन पेज को हर पांच सेकंड रीलोड करे, दबाना नहीं पड़ता।",
+    "पेज की एक अतिरिक्त लाइन इसे हर पांच सेकंड में खुद रीलोड करती है।",
     # s22
-    "अब फूँक मारें, नमी बढ़े, चालीस, साठ, नब्बे प्रतिशत, एक मिनट में फिर सूख जाए।",
+    "अब फूँक मारें और नमी बढ़ते देखें। चालीस, साठ, नब्बे प्रतिशत। एक मिनट में यह सूख जाती है।",
     # s23
-    "आम समस्या, स्क्रीन पर नो आंसर, अक्सर डेटा तार चार पर नहीं, या प्लस माइनस उल्टे।",
+    "आम समस्या। स्क्रीन पर कोई जवाब नहीं दिखे, तो डेटा तार पिन चार पर नहीं है या प्लस माइनस उल्टे हैं।",
     # s24
-    "दूसरी बात, तापमान ज़्यादा दिखे, बोर्ड हवा गरम करे, सेंसर दूर रखें, डी एच टी ग्यारह दो डिग्री ऊपर नीचे।",
+    "दूसरी बात, तापमान ज़्यादा दिखता है। बोर्ड हवा गरम करता है, इसलिए सेंसर दूर रखें। डी एच टी ग्यारह दो डिग्री ऊपर-नीचे देता है।",
     # s25
-    "आपकी बारी, शुरू से अब तक का सबसे ऊँचा और कम तापमान फ़ोन पेज पर दिखाएँ।",
+    "आपकी बारी है। चालू होने के बाद का सबसे ऊँचा और कम तापमान फ़ोन पेज पर दिखाएँ।",
     # s26
-    "कोड और हल लेसन फ़ोल्डर में, लिंक नीचे, कमरे में नमी कितनी है? कमेंट में लिखें।",
+    "पूरा कोड और हल नीचे लेसन फ़ोल्डर में हैं। आपके कमरे में नमी कितनी है? कमेंट में बताएँ।",
     # s27
-    "अगली बार केलों से पियानो, वहीं मिलेंगे।",
+    "अगली बार केलों से पियानो बनाएँगे। मिलते हैं।",
 ]
 
 PT = [
     # s01
-    "Assopro na caixinha azul, umidade salta de quarenta a noventa por cento.",
+    "Eu assopro esta caixa azul e a umidade salta de quarenta a noventa.",
     # s02
-    "No celular muda igual, sozinho. Sem app, sem roteador.",
+    "Meu celular mostra o mesmo e atualiza só. Sem app, sem roteador.",
     # s03
-    "Um sensor barato, um fio de dados e três linhas de código.",
+    "Um sensor barato, um fio e três linhas de código que fazem tudo.",
     # s04
-    "Hoje uma estação pro quarto, tela do dez e página do doze.",
+    "Hoje montamos uma estação pro quarto. A tela é do dez e a página é do doze.",
     # s05
-    "Esse é o DHT onze, na gaiola azul tem temperatura e umidade.",
+    "Este é o DHT onze. Na gaiola azul há dois sensores: um de temperatura e um de umidade.",
     # s06
-    "A umidade tem uma placa que absorve água do ar, mudando seu valor elétrico.",
+    "A umidade usa uma placa que absorve água do ar. Mais água muda o seu valor elétrico.",
     # s07
-    "A temperatura é um termistor, resistor que muda no calor.",
+    "A temperatura usa um termistor, um resistor que muda com o calor.",
     # s08
-    "Um chip mede os dois e manda num fio pulsos curtos e longos.",
+    "Um chip mede os dois e manda num fio uma fila rápida de pulsos curtos e longos.",
     # s09
-    "Ler pulsos na mão é duro, usamos biblioteca, um livro de frases alheio, o sensor fala pulsos, ela dá números, o código dela vai pro sketch ao enviar.",
+    "Ler esses pulsos na mão é difícil. Por isso usamos uma biblioteca, um guia de conversação que alguém escreveu. O sensor fala em pulsos e ela os vira números. O código dela é copiado no envio.",
     # s10
-    "Na IDE, abra o gerenciador, busque DHT sensor library da Adafruit e instale tudo.",
+    "Na Arduino IDE, abra o gerenciador e instale a DHT sensor library da Adafruit. Aceite instalar tudo.",
     # s11
-    "Ligação, a tela fica nos vinte e um e vinte e dois, como no dez.",
+    "Fiação. A tela fica nos pinos vinte e um e vinte e dois, como no dez.",
     # s12
-    "Três pinos, mais no três ponto três volts, menos no terra, out no quatro.",
+    "O módulo tem três pinos: mais no três ponto três, menos no terra e out no quatro.",
     # s13
-    "O resistor de dados já vem no módulo, três fios bastam.",
+    "O resistor da linha de dados já está no módulo, então só três fios bastam.",
     # s14
-    "Uma linha cria o sensor, pino e modelo, DHT ponto begin acorda.",
+    "Uma linha cria o sensor com pino e modelo. No setup, o DHT ponto begin acorda ele.",
     # s15
-    "As três linhas chave, ler temperatura, umidade e exibir.",
+    "Depois as três linhas principais: ler temperatura, umidade e exibir.",
     # s16
-    "Regra, o DHT onze fala devagar, responde a cada dois segundos, então o millis pergunta nesse tempo.",
+    "Uma regra: o DHT onze fala devagar. Ele só responde a cada dois segundos, então o millis pergunta nesse ritmo.",
     # s17
-    "Às vezes falha, não vem número, e is N A N checa isso, mostramos sem resposta em vez de erro.",
+    "Às vezes ele não responde. O valor não é número e o isnan checa isso. Mostramos sem resposta em vez de temperatura errada.",
     # s18
-    "Na tela, temperatura grande, umidade abaixo e carinha sorrindo no clima bom.",
+    "Na tela: temperatura grande, umidade abaixo e um rostinho que sorri no clima bom.",
     # s19
-    "Regra simples, acima de vinte e sete quente, abaixo de dezoito frio, ou úmido e seco.",
+    "Regra simples: acima de vinte e sete é quente, abaixo de dezoito é frio, ou úmido e seco.",
     # s20
-    "Página do doze, a placa abre Wi-Fi, número da casa, um nove dois ponto um seis oito ponto quatro ponto um.",
+    "A página usa a ideia do doze: a placa abre seu Wi-Fi. O número da casa é um nove dois, um seis oito, quatro, um. Lá você vê os valores.",
     # s21
-    "Uma linha extra recarrega a página a cada cinco segundos.",
+    "Uma linha extra faz a página recarregar a cada cinco segundos.",
     # s22
-    "Assopre e veja subir, quarenta, sessenta, noventa, num minuto seca de novo.",
+    "Agora assopre e veja subir: quarenta, sessenta, noventa. Em um minuto ela seca.",
     # s23
-    "Falha comum, diz sem resposta, fio fora do pino quatro ou mais e menos trocados.",
+    "Problema comum: a tela diz sem resposta. Falta o fio no pino quatro ou mais e menos estão trocados.",
     # s24
-    "Outro erro, leitura alta, a placa esquenta o ar, afaste o sensor, o DHT onze varia dois graus.",
+    "Outro problema: temperatura um pouco alta. A placa aquece o ar, então afaste o sensor. E o DHT onze varia dois graus.",
     # s25
-    "Sua vez, guarde a maior e a menor temperatura desde que ligou e mostre na página.",
+    "Sua vez: guarde a maior e a menor temperatura desde que ligou e mostre na página.",
     # s26
-    "Código e solução na pasta, link abaixo, qual a umidade no seu quarto agora? Comente.",
+    "Código e solução estão na pasta abaixo. Qual a umidade no seu quarto agora? Comente.",
     # s27
-    "Na próxima, piano de bananas. Até lá.",
+    "Na próxima, faremos um piano de bananas. Até.",
 ]
 
 ES = [
     # s01
-    "Soplo en esta caja azul, la humedad sube de cuarenta a noventa por ciento.",
+    "Soplo en esta cajita azul y la humedad sube de cuarenta a noventa.",
     # s02
-    "El celular muestra igual y actualiza solo. Sin app ni router.",
+    "Mi celular muestra igual y se actualiza solo. Sin app ni router.",
     # s03
-    "Un sensor barato, un cable de datos y tres líneas de código.",
+    "Un sensor barato, un cable y tres líneas que hacen todo el trabajo.",
     # s04
-    "Hoy una estación del clima, pantalla del diez, página del doce.",
+    "Hoy armamos una estación para tu cuarto. La pantalla es del diez y la página del doce.",
     # s05
-    "Este es el DHT once, dentro trae sensores de temperatura y humedad.",
+    "Este es el DHT once. Dentro de la caja azul hay dos sensores: temperatura y humedad.",
     # s06
-    "La humedad usa una placa que absorbe agua del aire y cambia su valor eléctrico.",
+    "La humedad usa una placa que absorbe agua del aire. Más agua cambia su valor eléctrico.",
     # s07
-    "La temperatura usa un termistor, cambia con el calor.",
+    "La temperatura usa un termistor, resistencia que cambia con el calor.",
     # s08
-    "Un chip mide ambos y manda por un cable pulsos cortos y largos.",
+    "Un chip mide ambos valores y los manda por un cable en pulsos cortos y largos.",
     # s09
-    "Leer pulsos a mano cuesta, usamos librería, un libro de frases ajeno, el sensor habla pulsos, ella da números, su código se copia al sketch al subir.",
+    "Leer esos pulsos a mano cuesta. Por eso usamos una librería, una guía de conversación que alguien escribió. El sensor habla en pulsos y la guía da números. Su código se copia al subir.",
     # s10
-    "En la IDE abre el gestor, busca DHT sensor library de Adafruit e instala todo.",
+    "En Arduino IDE abre el gestor, busca DHT sensor library de Adafruit y acepta instalar todo.",
     # s11
-    "Conexión, pantalla en pines veintiuno y veintidós, como el diez.",
+    "Conexión. La pantalla sigue en los pines veintiuno y veintidós.",
     # s12
-    "Tres pines, más a tres punto tres voltios, menos a tierra, out al cuatro.",
+    "El módulo tiene tres pines: más a tres punto tres, menos a tierra y out al cuatro.",
     # s13
-    "La resistencia de datos ya viene en el módulo, tres cables bastan.",
+    "La resistencia de datos ya viene en el módulo, así que tres cables bastan.",
     # s14
-    "Una línea crea el sensor, pin y modelo, DHT punto begin lo despierta.",
+    "Una línea crea el sensor con pin y modelo. En setup, DHT punto begin lo despierta.",
     # s15
-    "Tres líneas clave, leer temperatura, humedad e imprimir.",
+    "Luego las tres líneas clave: leer temperatura, humedad e imprimirlas.",
     # s16
-    "Regla, el DHT once habla lento, responde cada dos segundos, millis pregunta a ese ritmo.",
+    "Una regla: el DHT once habla lento. Solo responde cada dos segundos, así que millis pregunta así.",
     # s17
-    "A veces no responde, no es número, is N A N lo revisa, mostramos sin respuesta en vez de error.",
+    "A veces no responde. Ese valor no es número y isnan lo revisa. Mostramos sin respuesta en vez de temperatura falsa.",
     # s18
-    "En pantalla, temperatura grande, humedad abajo y carita feliz si está agradable.",
+    "En pantalla: temperatura en grande, humedad abajo y una carita feliz si está bien.",
     # s19
-    "Regla simple, sobre veintisiete calor, bajo dieciocho frío, luego húmedo o seco.",
+    "Regla simple: sobre veintisiete calor, bajo dieciocho frío, luego húmedo o seco.",
     # s20
-    "Página del doce, abre su Wi-Fi, número de casa, uno nueve dos punto uno seis ocho punto cuatro punto uno.",
+    "La página usa la idea del doce: la placa abre su Wi-Fi. Su número de casa es uno nueve dos, uno seis ocho, cuatro, uno. Allí ves lo mismo.",
     # s21
-    "Una línea extra recarga la página cada cinco segundos, sin tocar.",
+    "Una línea extra hace que la página se recargue sola cada cinco segundos.",
     # s22
-    "Sóplale y mira subir, cuarenta, sesenta, noventa, en un minuto se seca.",
+    "Ahora sóplale y mira subir: cuarenta, sesenta, noventa. En un minuto se seca.",
     # s23
-    "Falla común, dice sin respuesta, falta cable en pin cuatro o están invertidos.",
+    "Problema común: la pantalla dice sin respuesta. Falta el cable en el cuatro o están invertidos.",
     # s24
-    "Otra, temperatura alta, la placa calienta el aire, aléjalo un poco, el DHT once varía dos grados.",
+    "Otro fallo: temperatura algo alta. La placa calienta el aire, así que aléjalo. Y el DHT once varía dos grados.",
     # s25
-    "Tu turno, guarda la temperatura máxima y mínima desde el inicio en la página.",
+    "Tu turno: guarda la temperatura máxima y mínima desde el inicio en la página.",
     # s26
-    "Código y solución en la carpeta, enlace abajo, ¿qué humedad hay en tu cuarto ahora? Comenta.",
+    "Código y solución en la carpeta abajo. ¿Qué humedad hay en tu cuarto ahora? Cuéntame.",
     # s27
-    "La próxima, piano con plátanos. ¡Nos vemos!",
+    "La próxima, un piano de plátanos. ¡Nos vemos!",
 ]
 
 # Lines shortened after the narrated fit report (dub.py --report): empty until ep13 is narrated.
@@ -191,7 +191,7 @@ HI_FIT = {}
 FIT = {"hi": HI_FIT, "pt": PT_FIT, "es": ES_FIT}
 
 TARGET = {"hi": 0.85, "pt": 0.85, "es": 0.85}
-MEAN_TARGET = 0.68
+MEAN_TARGET = 0.76
 
 
 def check(langs, english):
