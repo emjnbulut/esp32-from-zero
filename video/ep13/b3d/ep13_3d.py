@@ -132,7 +132,7 @@ def phone_img(state):
 
 
 # ======================================================================= scene
-k = pbl.Kit(fps=FPS, engine="CYCLES" if "--cycles" in argv else "EEVEE")
+k = pbl.Kit(fps=FPS, engine="CYCLES" if ("--cycles" in argv or os.environ.get("PBL_CYCLES")) else "EEVEE")  # PBL_CYCLES=1: blender itself grabs --cycles
 k.desk()
 F, B = k.boards()
 esp = k.esp32(hot={"3V3", "GND", "D21", "D22", "D4"})
@@ -511,6 +511,29 @@ STYLE = {"open_breathe": "push", "open_phone": "lock", "open_orbit": "orbit", "o
          "dht_humid": "lock", "dht_therm": "lock", "dht_pulses": "truck", "wire_keep": "lock", "wire_dht": "keep",
          "wire_board": "push", "oled_card": "push", "phone_side": "keep", "breathe_test": "keep", "trouble_nan": "keep",
          "trouble_heat": "truck", "challenge": "push", "outro": "orbit"}
+
+# ======================================================================= thumbnail hero frame
+if "--hero" in argv or "--hero2" in argv:
+    # --hero  -> ep13_hero.png  : DHT11 + OLED at 90 %, the breath rolling in (thumbnail C)
+    # --hero2 -> ep13_hero2.png : OLED + the phone page showing the same values (thumbnail D)
+    two = "--hero2" in argv
+    if not two:
+        subj = OC * 0.4 + DC * 0.6 + V((0, 0, 4))
+        aim = subj + V((-30, 0, 0))            # subject on the right half, the title goes on the left
+        base(0.0, hum=90, breath=(0.42, 1.0), show_phone=False, scr=card(T0, 90))
+        cam.location = (subj + V((34, -142, 74))) * MM
+    else:
+        subj = OC * 0.45 + SCRC * 0.55
+        aim = subj + V((-70, 0, 0))
+        base(0.0, hum=62, phone=PS.wstate(T0, 62), scr=card(T0, 62))
+        cam.location = (subj + V((10, -300, 150))) * MM
+    tgt.location = aim * MM
+    cam.data.dof.aperture_fstop = 9.0
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.filepath = os.path.join(ROOT, "video", "thumbs", "build", "ep13_hero2.png" if two else "ep13_hero.png")
+    bpy.ops.render.render(write_still=True)
+    print("hero ->", sc.render.filepath)
+    sys.exit(0)
 
 # ======================================================================= render
 os.makedirs(OUT, exist_ok=True)

@@ -231,6 +231,20 @@ const LOC = {
     pt: { title: ["CELULAR", "= CONTROLE"], maxW: 600 },
     es: { title: ["CELULAR", "= CONTROL"], maxW: 600 },
   },
+  ep13_C: {
+    enMaxW: 600,
+    tr: { title: ["NEFES", "VER!"], maxW: 600 },
+    hi: { title: ["फूँक", "मारो!"], maxW: 600 },
+    pt: { title: ["SOPRE", "NELE!"], maxW: 600 },
+    es: { title: ["¡SÓPLALE", "ENCIMA!"], maxW: 600 },
+  },
+  ep13_D: {
+    enMaxW: 600,
+    tr: { title: ["ODAM", "TELEFONDA"], maxW: 600 },
+    hi: { title: ["कमरा", "फ़ोन पर"], maxW: 600 },
+    pt: { title: ["MEU QUARTO", "NO CELULAR"], maxW: 600 },
+    es: { title: ["MI CUARTO", "EN EL CELULAR"], maxW: 600 },
+  },
   recap2_A: {
     enMaxW: 600,
     tr: { title: ["7/7 YAP", "BAKALIM!"], pills: ["PWM · map() · state"], words: { SCORE: "PUAN" }, maxW: 600 },
@@ -373,6 +387,16 @@ const V = {
   // C = the challenge, D = the record that survives unplugging.
   // Episode 11 draft (PIR motion alarm): both on the Blender hero frame (open_catch: warm hand at the cookie jar).
   // Episode 12 draft (phone remote): Blender hero frame open_tap (phone page + red LED).
+  // Episode 13 draft (DHT11 weather station): Cycles hero frame (ep13_3d.py --hero): DHT11 + OLED at 90 %, breath.
+  // C = the challenge (breathe on it), D = the phone page.
+  ep13_C() {
+    hero3d("build/ep13_hero.png", "50% 50%");
+    title([["BREATHE", "white"], ["ON IT!", "teal"]], 150, 176);
+  },
+  ep13_D() {
+    hero3d("build/ep13_hero2.png", "50% 50%");
+    title([["MY ROOM", "white"], ["ON MY PHONE", "amber", "font-size:96px"]], 150, 176);
+  },
   ep12_C() {
     hero3d("build/ep12_hero.png", "50% 50%");
     title([["NO APP", "white"], ["NEEDED!", "teal"]], 150, 176);
