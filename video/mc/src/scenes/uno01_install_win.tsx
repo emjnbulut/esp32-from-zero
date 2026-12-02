@@ -32,7 +32,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   const W = 1000;
 
   view.add(
-    <Rect ref={dlg} y={20} width={W} height={520} radius={16} fill={'#f2f4f8'} stroke={UT.line} lineWidth={3} shadowColor={'rgba(0,0,0,0.55)'} shadowBlur={36} shadowOffsetY={14} clip opacity={0}>
+    <Rect ref={dlg} y={40} width={W} height={520} radius={16} fill={'#f2f4f8'} stroke={UT.line} lineWidth={3} shadowColor={'rgba(0,0,0,0.55)'} shadowBlur={36} shadowOffsetY={14} clip opacity={0}>
       <Rect y={-232} width={W} height={56} fill={'#dfe4ec'} />
       <Txt x={-W / 2 + 28} y={-232} offsetX={-1} text={TXT.title} fontFamily={FONT.ui} fontWeight={600} fontSize={26} fill={UT.navy} />
       <AppIcon x={-330} y={-60} size={150} />
@@ -46,12 +46,12 @@ export default makeScene2D(exact(DUR, function* (view) {
       </Circle>
     </Rect>,
   );
-  view.add(<Chip refNode={time} text={TXT.time} color={UT.copperLight} x={0} y={330} size={36} hidden />);
+  view.add(<Chip refNode={time} text={TXT.time} color={UT.copperLight} x={0} y={430} size={40} hidden />);
   const h1 = unoHeadline(TXT.head);
   view.add(h1.node());
 
-  dlg().scale(0.9);
-  yield* all(dlg().opacity(1, 0.3), dlg().scale(1, 0.45, easeOutBack), delay(0.1, h1.in()));
+  dlg().scale(1.2); // polish 2 Dec: the dialog fills ~70 % of the width (was ~50 %)
+  yield* all(dlg().opacity(1, 0.3), dlg().scale(1.38, 0.45, easeOutBack), delay(0.1, h1.in()));
   // "run the file and follow the installer" - progress with a few stalls, like a real installer
   yield* atWord(T, 'run', 1.0, 0.5);
   const steps: [number, number][] = [[0.18, 0.5], [0.34, 0.45], [0.35, 0.3], [0.62, 0.6], [0.64, 0.3], [0.9, 0.7], [1, 0.3]];
