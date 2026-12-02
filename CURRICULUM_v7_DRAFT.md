@@ -1,4 +1,4 @@
-# Curriculum v7 — DRAFT (21 November 2026, not yet approved)
+# Curriculum v7 — DRAFT (21 November 2026) — SUPERSEDED by CURRICULUM_v8.md (2 Dec 2026: the course ends at Episode 18)
 
 Proposal for Episodes 10–30 after the creator's 21 Nov direction. Episodes 01–09 stay as published. Nothing in
 `CURRICULUM.md`, `PINMAP.md` or `video/YAYIN_TAKVIMI.md` is changed until the creator approves this draft.

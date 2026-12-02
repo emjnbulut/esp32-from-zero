@@ -8,7 +8,8 @@ If you know a little C, you can follow along.
   Turkish, Hindi, Portuguese and Spanish, subtitles in 12 languages
 - **Practice in the browser:** [Pin by Pin Lab Learning Lab](https://emjnbulut.github.io/esp32-learning-lab/), a free
   ESP32 simulator with missions for the episodes ([source](https://github.com/emjnbulut/esp32-learning-lab))
-- **Episode plan:** [CURRICULUM.md](CURRICULUM.md) · season pin plan: [PINMAP.md](PINMAP.md)
+- **Episode plan:** the course has **18 episodes**, all with one starter kit — [CURRICULUM_v8.md](CURRICULUM_v8.md)
+  (older plans: [CURRICULUM.md](CURRICULUM.md)) · pin plan: [PINMAP.md](PINMAP.md)
 
 ## Episodes
 
@@ -28,8 +29,12 @@ If you know a little C, you can follow along.
 | 12 | Control Your ESP32 from Your Phone — No App, No Router | coming soon | [12-phone-control](lessons/12-phone-control) |
 | 13 | A Weather Station You Can Check from Your Phone (DHT11) | coming soon | [13-weather-station](lessons/13-weather-station) |
 | 14–17 | Fruit piano (touch pins), drawer spy (LDR), basketball scoreboard (IR + interrupts), phone-controlled fan (relay) | in production | [14](lessons/14-fruit-piano) · [15](lessons/15-drawer-spy) · [16](lessons/16-basket-scoreboard) · [17](lessons/17-phone-fan) |
+| 18 | 🏆 Season finale: a smart room with the whole kit | planned | — |
 
 Lessons marked *DRAFT* in their README compile but have not been tested on a real board yet.
+
+After Episode 18, projects that need extra parts (servo, ultrasonic sensor, LED ring, joystick, MPU6050, soil
+sensor + pump) come as **standalone videos** outside the course, in no fixed order (ideas in CURRICULUM_v8.md).
 
 **Extra projects** built only with what the course has taught so far (the episode Shorts):
 [projects/](projects) — SOS beacon, Pomodoro light, sunrise light, candle light, treasure detector (1 and 2), secret
