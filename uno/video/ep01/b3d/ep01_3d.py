@@ -159,13 +159,47 @@ def tx_burst(t, period=1.0, width=0.06):
 
 # ---- laptop (stylised, no brand) behind the board, cable runs to it
 lap = k.empty("laptop", (-250, 170, 0))
-alu = k.mat("lap_alu", "#2a2f38", 0.35, metal=0.6)
+# polish pass 2 Dec (quality bar): lighter brushed aluminium that catches the rim light, real key grid, trackpad,
+# hinge, glass bezel around the panel - the old laptop was a dark slab that vanished on the navy mat
+alu = k.mat("lap_alu", "#5b6472", 0.28, metal=0.85)
 k.box("lap_base", (300, 210, 12), (0, 0, 6), alu, lap, bevel=6)
-k.box("lap_keys", (250, 95, 0.6), (0, 20, 12.3), k.mat("lap_keys", "#15181d", 0.6), lap, bevel=2)
+k.box("lap_well", (262, 104, 0.8), (0, 22, 12.1), k.mat("lap_well", "#1a1e25", 0.55), lap, bevel=2)
+_keym = k.mat("lap_key", "#262b33", 0.45)
+_bm = bmesh.new()
+for _r, (_n, _w) in enumerate(((14, 16.0), (14, 16.0), (13, 17.4), (12, 18.9), (11, 20.6))):
+    _x0 = -(_n * _w) / 2 + _w / 2
+    for _i in range(_n):
+        _t = k.bm_box(_w - 2.4, 15.0, 1.4)
+        bmesh.ops.translate(_t, verts=_t.verts, vec=(_x0 + _i * _w, 62 - _r * 19.0, 12.9))
+        _me = bpy.data.meshes.new("tmp")
+        _t.to_mesh(_me)
+        _t.free()
+        _bm.from_mesh(_me)
+        bpy.data.meshes.remove(_me)
+_t = k.bm_box(120, 15.0, 1.4)
+bmesh.ops.translate(_t, verts=_t.verts, vec=(0, 62 - 5 * 19.0, 12.9))
+_me = bpy.data.meshes.new("tmp")
+_t.to_mesh(_me)
+_t.free()
+_bm.from_mesh(_me)
+bpy.data.meshes.remove(_me)
+k.mesh("lap_keys", _bm, _keym, (0, 0, 0), lap, bevel=0.6)
+k.box("lap_pad", (110, 62, 0.4), (0, -64, 12.2), k.mat("lap_pad", "#4a525e", 0.22, metal=0.7), lap, bevel=3)
+k.cyl("lap_hinge", 5.5, 250, (0, 104, 12), k.mat("lap_hinge", "#1b1f25", 0.4), lap, segs=24).rotation_euler = (0, math.radians(90), 0)
 scr = k.empty("lap_scr", (0, 105, 12), lap)
 scr.rotation_euler = (math.radians(105), 0, 0)
 k.box("lap_lid", (300, 200, 6), (0, 100, 0), alu, scr, bevel=6)
-k.box("lap_panel", (280, 172, 0.5), (0, 104, 3.3), emit("lap_screen", "#10141b", 1.6), scr, bevel=2)
+k.box("lap_bezel", (292, 192, 0.6), (0, 100, 3.2), k.mat("lap_bezel", "#07090c", 0.12, coat=0.6), scr, bevel=4)
+k.box("lap_panel", (280, 172, 0.5), (0, 104, 3.3), emit("lap_screen", "#1a2333", 2.2), scr, bevel=2)
+# need_pc: the three systems, big enough to read in a wide shot (no logos: text only)
+OS_UI = []
+for _i, (_a, _b) in enumerate((("Windows", "10 or newer"), ("macOS", "Catalina or newer"), ("Linux", "64-bit"))):
+    _y = 150 - _i * 50
+    OS_UI.append(k.box(f"os_card{_i}", (236, 40, 0.4), (0, _y, 3.6), emit(f"os_card{_i}", "#243044", 2.0), scr, bevel=3))
+    OS_UI.append(k.text(f"os_name{_i}", _a, 19.0, (-104, _y, 3.9), emit(f"os_name{_i}", "#ffffff", 5.0), scr, align="LEFT", bold=True))
+    OS_UI.append(k.text(f"os_req{_i}", _b, 14.0, (104, _y, 3.9), emit(f"os_req{_i}", "#7fe8de", 5.0), scr, align="RIGHT", bold=False))
+OS_ALL = k.text("os_all", "all 64-bit", 13.0, (0, 14, 3.9), emit("os_all", "#ffb547", 5.0), scr, bold=True)
+OS_UI.append(OS_ALL)
 lap.rotation_euler = (0, 0, math.radians(-25))
 # laptop screen = a small Serial Monitor (cold_talk): readable lines appear one by one, like the real sketch output
 LAP_UI = [k.box("lap_bar", (280, 18, 0.4), (0, 181, 3.6), emit("lap_bar", "#232935", 1.6), scr, bevel=1)]
@@ -377,7 +411,7 @@ def base(t, plugged=True, on=True, lapon=False, clone_on=False, hc_on=False, xr=
     led("clone", "ON", clone_on, 9.0)
     for i, ln in enumerate(LINES):
         ln.hide_render = True
-    for ob in LAP_UI:
+    for ob in LAP_UI + OS_UI:
         ob.hide_render = True
 
 
@@ -471,11 +505,19 @@ def shot_spec(sh):
             TAGS["charge2"]["set"](fade(t, tx + 1.4, dur + 1), pop(t, tx + 1.4))
         return camf, st, sfx
 
-    if sid == "need_pc":          # the computer: wide view with the laptop
-        camf = orbit(V((-105, 95, 40)), 640, 300, -80, -64, dur)
+    if sid == "need_pc":          # the computer: straight push-in on the laptop, the three systems appear as named
+        c, n = screen_frame()
+        aim = c * 0.8 + BC * 0.2
+        camf = cam_path([(0, aim + n * 900 + V((0, 0, 120)), aim), (dur, aim + n * 560 + V((0, 0, 70)), aim)])
+        tw, tm, tl, ta = wt("windows"), wt("mac"), wt("linux"), wt("sixty")
 
         def st(t):
             base(t, plugged=False, on=False, lapon=True)
+            for ob in LAP_UI + LINES:
+                ob.hide_render = True
+            for i, ob in enumerate(OS_UI[:-1]):
+                ob.hide_render = t < (tw, tm, tl)[i // 3] - 0.15
+            OS_ALL.hide_render = t < ta - 0.15
         return camf, st, sfx
 
     if sid == "plug_in":          # the plug slides in (click), the ON light turns green

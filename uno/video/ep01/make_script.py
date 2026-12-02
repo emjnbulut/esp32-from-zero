@@ -284,6 +284,11 @@ here = Path(__file__).parent
 (here / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
 (here / "subs_en").mkdir(exist_ok=True)
 (here / "subs_en" / "tr.json").write_text(json.dumps({"lang": "tr", "segments": TR_FULL}, ensure_ascii=False, indent=1), encoding="utf-8")
+import importlib.util as _ilu  # written subtitle spelling (digits, IP, 3,3 V): subs_en_tr_fix.py
+_sp = _ilu.spec_from_file_location("subs_en_tr_fix", here / "subs_en_tr_fix.py")
+_fx = _ilu.module_from_spec(_sp)
+_sp.loader.exec_module(_fx)
+_fx.fix()
 (here / "dub").mkdir(exist_ok=True)
 (here / "dub" / "tr.json").write_text(json.dumps({"lang": "tr", "segments": {x["id"]: x["dub"] for x in S}},
                                                  ensure_ascii=False, indent=1), encoding="utf-8")
