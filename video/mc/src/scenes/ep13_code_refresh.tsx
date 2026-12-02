@@ -17,7 +17,7 @@ export default makeScene2D(exact(T.total, function* (view) {
   const grid = addBackdrop(view);
   yield drift(grid, T.total);
 
-  const code = new CodePanel({x: 0, y: -250, size: 42, code: LINE});
+  const code = new CodePanel({x: 0, y: -270, size: 50, code: LINE});
   view.add(code.node());
   const h1 = new Headline('The page *reloads* itself', {accent: C.teal});
   view.add(h1.node());
@@ -32,7 +32,7 @@ export default makeScene2D(exact(T.total, function* (view) {
   const phone = createRef<Node>();
 
   view.add(
-    <Node ref={phone} x={-330} y={130} opacity={0} scale={0.88}>
+    <Node ref={phone} x={-400} y={120} opacity={0} scale={1.3}>
       <Rect width={330} height={400} radius={[46, 46, 0, 0]} y={0} fill={'#0d1117'} stroke={'#3a4766'} lineWidth={6} />
       <Rect width={298} height={366} radius={[32, 32, 0, 0]} y={4} fill={'#0b1220'} clip>
         <Rect y={-150} width={250} height={34} radius={17} fill={'#1e2a40'}>
@@ -46,18 +46,18 @@ export default makeScene2D(exact(T.total, function* (view) {
     </Node>,
   );
   view.add(
-    <Node ref={arrow} x={330} y={110} opacity={0}>
-      <Circle size={230} stroke={C.line} lineWidth={20} />
-      <Circle size={230} stroke={C.teal} lineWidth={20} startAngle={-90} endAngle={() => -90 + 360 * prog()} lineCap={'round'} />
+    <Node ref={arrow} x={400} y={90} opacity={0}>
+      <Circle size={340} stroke={C.line} lineWidth={28} />
+      <Circle size={340} stroke={C.teal} lineWidth={28} startAngle={-90} endAngle={() => -90 + 360 * prog()} lineCap={'round'} />
       <Node rotation={() => -90 + 360 * prog()}>
-        <Line points={[[115 - 22, -22], [115, 4], [115 + 22, -22]]} stroke={C.teal} lineWidth={14} lineCap={'round'} lineJoin={'round'} />
+        <Line points={[[170 - 32, -32], [170, 6], [170 + 32, -32]]} stroke={C.teal} lineWidth={20} lineCap={'round'} lineJoin={'round'} />
       </Node>
-      <Txt text={() => `${Math.max(1, Math.ceil(5 - prog() * 5))}`} fontFamily={FONT.code} fontWeight={900} fontSize={96} fill={C.text} />
+      <Txt text={() => `${Math.max(1, Math.ceil(5 - prog() * 5))}`} fontFamily={FONT.code} fontWeight={900} fontSize={140} fill={C.text} />
     </Node>,
   );
   view.add(
-    <Rect ref={every} x={330} y={290} layout padding={[6, 24]} radius={40} fill={'rgba(45,212,191,0.16)'} stroke={C.teal} lineWidth={3} opacity={0} scale={0.5}>
-      <Txt text={'every 5 s'} fontFamily={FONT.ui} fontWeight={800} fontSize={48} fill={C.teal} />
+    <Rect ref={every} x={400} y={330} layout padding={[6, 24]} radius={40} fill={'rgba(45,212,191,0.16)'} stroke={C.teal} lineWidth={3} opacity={0} scale={0.5}>
+      <Txt text={'every 5 s'} fontFamily={FONT.ui} fontWeight={800} fontSize={62} fill={C.teal} />
     </Rect>,
   );
 

@@ -19,7 +19,7 @@ export default makeScene2D(exact(T.total, function* (view) {
   const grid = addBackdrop(view);
   yield drift(grid, T.total);
 
-  const code = new CodePanel({x: -420, y: 20, size: 40, code: CODE});
+  const code = new CodePanel({x: -330, y: 0, size: 50, code: CODE});
   view.add(code.node());
   const h1 = new Headline('No answer = *NAN*', {accent: C.red});
   view.add(h1.node());
@@ -30,17 +30,17 @@ export default makeScene2D(exact(T.total, function* (view) {
   const oled = createRef<Node>();
   const o1 = createRef<Txt>();
   view.add(
-    <Rect ref={nan} x={560} y={-150} width={280} height={120} radius={24} fill={'rgba(255,93,108,0.16)'} stroke={C.red} lineWidth={5} opacity={0} scale={0.4}>
-      <Txt text={'NAN'} fontFamily={FONT.code} fontWeight={900} fontSize={80} fill={C.red} />
+    <Rect ref={nan} x={650} y={-175} width={400} height={160} radius={30} fill={'rgba(255,93,108,0.16)'} stroke={C.red} lineWidth={5} opacity={0} scale={0.4}>
+      <Txt text={'NAN'} fontFamily={FONT.code} fontWeight={900} fontSize={110} fill={C.red} />
     </Rect>,
   );
   view.add(
-    <Node ref={wrong} x={560} y={-10} opacity={0}>
-      <Txt text={'-999 °C'} fontFamily={FONT.code} fontWeight={800} fontSize={64} fill={C.dim} />
-      <Line ref={strike} points={[[-140, 0], [140, 0]]} stroke={C.red} lineWidth={10} end={0} />
+    <Node ref={wrong} x={650} y={-20} opacity={0}>
+      <Txt text={'-999 °C'} fontFamily={FONT.code} fontWeight={800} fontSize={88} fill={C.dim} />
+      <Line ref={strike} points={[[-200, 0], [200, 0]]} stroke={C.red} lineWidth={14} end={0} />
     </Node>,
   );
-  view.add(<OledBox refNode={oled} x={560} y={150} w={380} h={140} lines={[o1]} texts={['no answer']} size={54} />);
+  view.add(<OledBox refNode={oled} x={650} y={190} w={500} h={190} lines={[o1]} texts={['no answer']} size={72} />);
   oled().opacity(0);
   oled().scale(0.5);
 

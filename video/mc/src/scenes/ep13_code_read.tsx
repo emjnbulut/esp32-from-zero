@@ -21,7 +21,7 @@ export default makeScene2D(exact(T.total, function* (view) {
   const grid = addBackdrop(view);
   yield drift(grid, T.total);
 
-  const code = new CodePanel({x: -330, y: 30, size: 50, code: CODE});
+  const code = new CodePanel({x: -370, y: 30, size: 56, code: CODE});
   view.add(code.node());
   const h1 = new Headline('Three lines that *matter*', {accent: C.teal});
   view.add(h1.node());
@@ -32,17 +32,17 @@ export default makeScene2D(exact(T.total, function* (view) {
   const m1 = createRef<Txt>();
   const m2 = createRef<Txt>();
   const badge = (r: typeof tBox, y: number, big: string, small: string, col: string) => (
-    <Rect ref={r} x={640} y={y} width={360} height={130} radius={22} fill={'rgba(13,22,40,0.95)'} stroke={col} lineWidth={4} opacity={0} scale={0.5}>
-      <Txt y={-8} text={big} fontFamily={FONT.code} fontWeight={800} fontSize={66} fill={col} />
-      <Txt y={44} text={small} fontFamily={FONT.ui} fontWeight={700} fontSize={28} fill={C.dim} />
+    <Rect ref={r} x={615} y={y} width={540} height={190} radius={30} fill={'rgba(13,22,40,0.95)'} stroke={col} lineWidth={4} opacity={0} scale={0.5}>
+      <Txt y={-16} text={big} fontFamily={FONT.code} fontWeight={800} fontSize={96} fill={col} />
+      <Txt y={62} text={small} fontFamily={FONT.ui} fontWeight={700} fontSize={38} fill={C.dim} />
     </Rect>
   );
-  view.add(badge(tBox, -130, '23.0 °C', 'temperature', C.amber));
-  view.add(badge(hBox, 30, '45 %', 'humidity', C.teal));
+  view.add(badge(tBox, -150, '23.0 °C', 'temperature', C.amber));
+  view.add(badge(hBox, 70, '45 %', 'humidity', C.teal));
   view.add(
-    <Rect ref={mon} x={640} y={215} width={420} height={110} radius={14} fill={'#05070c'} stroke={C.metal} lineWidth={3} opacity={0} scale={0.5} layout direction="column" alignItems="center" justifyContent="center">
-      <Txt ref={m1} text={'23.0 C   45 %'} fontFamily={FONT.code} fontWeight={700} fontSize={40} fill={C.oledOn} />
-      <Txt text={'Serial Monitor'} fontFamily={FONT.ui} fontWeight={700} fontSize={24} fill={C.dim} />
+    <Rect ref={mon} x={615} y={265} width={540} height={130} radius={18} fill={'#05070c'} stroke={C.metal} lineWidth={3} opacity={0} scale={0.5} layout direction="column" alignItems="center" justifyContent="center">
+      <Txt ref={m1} text={'23.0 C   45 %'} fontFamily={FONT.code} fontWeight={700} fontSize={52} fill={C.oledOn} />
+      <Txt text={'Serial Monitor'} fontFamily={FONT.ui} fontWeight={700} fontSize={32} fill={C.dim} />
     </Rect>,
   );
 

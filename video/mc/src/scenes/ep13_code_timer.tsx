@@ -19,7 +19,7 @@ export default makeScene2D(exact(T.total, function* (view) {
   const grid = addBackdrop(view);
   yield drift(grid, T.total);
 
-  const code = new CodePanel({x: -430, y: 20, size: 40, code: CODE});
+  const code = new CodePanel({x: -340, y: 0, size: 52, code: CODE});
   view.add(code.node());
   const h1 = new Headline('A *slow* talker', {accent: C.amber});
   view.add(h1.node());
@@ -30,17 +30,17 @@ export default makeScene2D(exact(T.total, function* (view) {
   const bubble = createRef<Rect>();
   const pill = createRef<Rect>();
   view.add(
-    <Node ref={ring} x={520} y={20} opacity={0}>
-      <Circle size={300} stroke={C.line} lineWidth={22} />
-      <Circle size={300} stroke={C.amber} lineWidth={22} startAngle={-90} endAngle={() => -90 + 360 * prog()} lineCap={'round'} />
-      <Txt y={-6} text={() => (prog() * 2).toFixed(1)} fontFamily={FONT.code} fontWeight={800} fontSize={76} fill={C.text} />
-      <Txt y={62} text={'seconds'} fontFamily={FONT.ui} fontWeight={700} fontSize={30} fill={C.dim} />
-      <Rect ref={bubble} y={-215} layout padding={[6, 22]} radius={26} fill={C.teal} opacity={0} scale={0.4}>
-        <Txt text={'ask!'} fontFamily={FONT.ui} fontWeight={900} fontSize={44} fill={C.bg} />
+    <Node ref={ring} x={640} y={10} opacity={0}>
+      <Circle size={440} stroke={C.line} lineWidth={30} />
+      <Circle size={440} stroke={C.amber} lineWidth={30} startAngle={-90} endAngle={() => -90 + 360 * prog()} lineCap={'round'} />
+      <Txt y={-10} text={() => (prog() * 2).toFixed(1)} fontFamily={FONT.code} fontWeight={800} fontSize={120} fill={C.text} />
+      <Txt y={90} text={'seconds'} fontFamily={FONT.ui} fontWeight={700} fontSize={42} fill={C.dim} />
+      <Rect ref={bubble} y={-290} layout padding={[6, 22]} radius={26} fill={C.teal} opacity={0} scale={0.4}>
+        <Txt text={'ask!'} fontFamily={FONT.ui} fontWeight={900} fontSize={60} fill={C.bg} />
       </Rect>
     </Node>,
   );
-  view.add(<Pill refNode={pill} text={'slow talker: once every 2 s'} color={C.amber} x={80} y={300} size={44} />);
+  view.add(<Pill refNode={pill} text={'slow talker: once every 2 s'} color={C.amber} x={-260} y={345} size={54} />);
 
   yield* delay(0.1, h1.in());
   yield* code.panel().opacity(1, 0.25);
