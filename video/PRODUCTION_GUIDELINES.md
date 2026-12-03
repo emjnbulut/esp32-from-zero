@@ -230,6 +230,26 @@ Kullanıcı kararı (19 Kasım 2026): "artık C çekimleri olmayacak". Bölüm 9
 ### 12.7 Ölçüm
 - Her yeni bölümden 7 ve 28 gün sonra: CTR, ortalama izlenme yüzdesi, abone/izlenme, arama payı; 17 Kasım değerleriyle karşılaştırılır. Short'larda İlgili video üzerinden derse geçiş izlenir.
 
+## 13. 3D dönemindeki izleyici kaybı, okunur kablolama, sete uygunluk — 4 Aralık 2026
+
+Ölçülen (Studio, 4 Ara): 30. saniyede kalan izleyici 2D bölümlerde %47–57 (Ep6 %55,4, Ep7 %57,0, Ep8 %47,4,
+Ep9 %55,3), 3D bölümlerde %38–40 (Ep10 %37,8, Ep11 %40,4); sonrası düz. 3D bölümler daha çok izlenme alıyor ama
+ortalama süre 1:11–1:16. Kanal saatinin %46'sı Ep1'den; Short'lar izlenmenin %38'i, saatin %6'sı.
+Kreatörün tezgâh deneyimi: Ep11'i videodan kuramadı (pin yerleri belli değil), OLED lehimsiz geldi, modüller
+breadboard'a oturmadı.
+
+- **Açılış gerçek görüntü:** her bölümün ilk 5–10 saniyesi kreatörün telefonla çektiği bitmiş proje (segment
+  alanı `"real": "C0"` → `footage/<ep>/C0.mp4`; dosya yoksa 3D açılış kalır). Logo/sting ve uzun 3D gezintisi
+  sonra gelir.
+- **Kablolama okunur:** tam tepeden (b3d `wire_top`) çekim, parçalar ve kablolar konuşulan kelimede tek tek
+  gelir, ESP32 pin adları büyük etiket olarak ekranda kalır; ardından en az 5 saniyelik "Every connection" kartı
+  (`img:wiring`, `<ep>/make_cards.py`). Telefon boyunda okunur olmalı.
+- **Sete uygun:** yalnızca kitte olan ve kutudan çıktığı haliyle kullanılabilen parçalar. OLED yok (lehimsiz
+  geliyor). Modüllerin pin yazısını oku dedirt; pinler oturmuyorsa kitteki dişi-erkek kablolar. 3 pinli buzzer
+  kartı: S/I-O → pin, GND → GND, VCC varsa 3V3.
+- **Kod çalışma kontrolü:** derlemek yetmez; döngüde her turda tekrarlanan `tone()`, ekran çizimi, flash yazma
+  aranır, girişe özel pinlere (34–39) buton bağlanmaz (bkz. hafıza: verify-sketches-and-hardware).
+
 ## Yüklemede yapay zekâ etiketi tercihi — 23 Ekim 2026
 
 Kullanıcı, videolar yüklenirken yapay zekâ etiketi görünmesini istemiyor. Gelecek yüklemelerde sırf üretimde AI araçları kullanıldı diye otomatik `Evet / Yes` seçme.

@@ -116,7 +116,7 @@ s("s15d", "b3d:wire_top", "Each color leg gets a two hundred twenty ohm resistor
   "Her renk bacağına, ortadaki boşluğun üstünden iki yüz yirmi omluk bir direnç. Sonra üç kablo: yirmi beşten "
   "kırmızı, yirmi altıdan yeşil, yirmi yediden mavi.")
 s("s15e", "b3d:wire_top", "The buzzer: its plus leg gets a wire from pin thirty-two, its minus leg goes to the blue "
-  "line. Buzzer on a little board? Read its labels: S to thirty-two, GND to the blue line.",
+  "line. Buzzer on a little board? Read its labels: the pin marked S goes to thirty-two, GND to the blue line.",
   "Buzzer: artı bacağına otuz iki numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Buzzer küçük bir kartın "
   "üstündeyse yazılarına bakın: S otuz ikiye, GND mavi çizgiye.",
   "Bazır: artı bacağına otuz iki numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Bazır küçük bir kartın "

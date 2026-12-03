@@ -1,3 +1,25 @@
+# Update - 4 December 2026 night (read first)
+
+Creator decisions/feedback tonight: (1) watch time per view dropped since the 3D episodes -> analysis in
+video/PRODUCTION_GUIDELINES.md section 13 (30 s retention 2D 47-57 % vs 3D 38-40 %); (2) the 3D wiring was never
+readable, he could not build Ep11 from the video; (3) the kit's OLED came unsoldered and is now broken -> NO OLED in
+Ep12/Ep13 and later; (4) he will film a 5-10 s real opening clip per episode (footage/<ep>/C0.mp4, landscape) -
+assemble.py swaps it in for the 3D cold open automatically ("real": "C0" on s01-s03).
+
+Done: all 48 lesson sketches compile; Ep11/Ep15 tone() crash fix committed; Ep4 challenge restored; Ep12 + Ep13 v3
+(sketches, scripts, 12 languages, 3D shot code, MC scenes, wiring cards, READMEs, descriptions) - commit 1bc28da.
+Uno Ep1 v4 built (8:16); v5 fixes: need_pc 5 s black at 1:00, two MC text overflows.
+
+Chains (sequential, resumable, each waits for the previous; done marks build/*.done):
+  build/ep12_v3.sh  -> narrate (done) -> MC -> stills -> render (old OLED frames kept in shots_v2_oled) -> compose
+                       -> dubs report.   log build/ep12_v3.log
+  build/uno_v5.sh   -> need_pc re-render -> assemble/compose/dubs -> TASLAK/uno01_taslak_v5.mp4.  log build/uno_v5.log
+  build/ep13_v3.sh  -> same as Ep12 + hero/thumbs (old thumbs showed the OLED).  log build/ep13_v3.log
+If one dies: `bash build/<name>.sh >> build/<name>.log 2>&1` again.
+After the chains: dub fits (TR_FIT / *_FIT) for the changed lines, dub tracks, YAYIN/ep12 + YAYIN/ep13 packages,
+re-run make_localize.py (chapter times), review stills of wire_top (pin labels readable at phone size).
+Ep13 Short (breathe): agent files in video/short3d/breathe are UNTRACKED and still assume the OLED - rework later.
+
 # Update - 2 December 2026 afternoon (read first)
 
 Creator decisions today: **ESP32 From Zero ends at Episode 18** (kit only; CURRICULUM_v8.md; bought-module ideas =
