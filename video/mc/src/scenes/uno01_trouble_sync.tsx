@@ -7,7 +7,7 @@ import {timingUno} from '../lib/uno';
 import {troubleCard} from '../lib/unoCards';
 import {SyncIcon} from '../lib/uno';
 
-export const TXT = {title: 'Not in sync', chips: ['Tools: right board + port?', 'Close other programs, press RESET', 'Pins 0 and 1: nothing attached']};
+export const TXT = {title: 'Not in sync', chips: ['Tools: right board + port?', 'Close other apps, press RESET', 'Pins 0 and 1: nothing attached']};
 const T = timingUno('trouble_sync');
 const DUR = T.total;
 

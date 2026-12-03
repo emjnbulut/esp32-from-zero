@@ -12,7 +12,7 @@ import {addCodeLabel, BUTTONS, glimpse12, Phone, showLabel, timing12} from '../l
 import {C} from '../style';
 
 const T = timing12('code_answer');
-const LINE = 'server.send(200, "text/html", PAGE);';
+const LINE = 'server.send(200, "text/html", page);';
 
 export default makeScene2D(exact(T.total, function* (view) {
   const grid = addBackdrop(view);
@@ -42,19 +42,19 @@ export default makeScene2D(exact(T.total, function* (view) {
   view.add(h1.node());
 
   const ZOOM_AT = 1.0;
-  yield glimpse12(view, {from: 66, to: 68, match: LINE}, () => toView(view, code.code().absolutePosition()), 52, ZOOM_AT);
+  yield glimpse12(view, {from: 54, to: 58, match: LINE}, () => toView(view, code.code().absolutePosition()), 52, ZOOM_AT);
 
   phone.page().opacity(0.25);
   yield* delay(0.1, h1.in());
   yield* until(ZOOM_AT + 0.3);
   yield* code.panel().opacity(1, 0.2);
   const lOk = addCodeLabel(view, code.code(), '200', 'OK', C.teal, 0, 30);
-  const lPage = addCodeLabel(view, code.code(), 'PAGE', 'the page', C.amber, 0, 30);
+  const lPage = addCodeLabel(view, code.code(), 'page', 'the page', C.amber, 0, 30);
   yield* all(code.code().selection(code.code().findFirstRange(lit('server.send')), 0.25), showLabel(lOk));
 
   // the same page, again: it flies back to the phone
   yield* until(Math.max(useTime(), T.word('same', 1.9) - 0.2));
-  yield* all(code.code().selection(code.code().findFirstRange('PAGE'), 0.25), showLabel(lPage));
+  yield* all(code.code().selection(code.code().findFirstRange('page'), 0.25), showLabel(lPage));
   doc().position([-500, 60]).scale(0.6);
   yield* all(doc().opacity(1, 0.15), doc().scale(1, 0.3, easeOutBack));
   const target = toView(view, phone.screen().absolutePosition());

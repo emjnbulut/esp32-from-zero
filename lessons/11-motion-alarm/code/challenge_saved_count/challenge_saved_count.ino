@@ -39,6 +39,7 @@ int state = 0;
 unsigned long stateStart = 0;
 unsigned long lastMotion = 0;            // the moment the PIR last said "yes" (0 = never)
 int caught = 0;                          // how many times the alarm went off
+int lastNote = 0;                        // the siren note playing now (0 = silent)
 
 unsigned long lastDraw = 0;              // when the "off" screen was last redrawn
 int lastButton = HIGH;
@@ -139,9 +140,14 @@ void loop() {
     }
   } else if (state == 4) {                       // alarm: a two-tone siren until the button or 15 s
     if (motion) lastMotion = now;                // keep the "last seen" time fresh
-    tone(BUZZER_PIN, (inState / 250) % 2 ? 2600 : 1800);   // switch the note every quarter second
+    int note = (inState / 250) % 2 ? 2600 : 1800;   // switch the note every quarter second
+    if (note != lastNote) {                          // call tone() only when the note changes:
+      lastNote = note;                               // thousands of calls a second crash the ESP32
+      tone(BUZZER_PIN, note);
+    }
     if (pressed || inState >= SIREN_MS) {
       noTone(BUZZER_PIN);
+      lastNote = 0;
       show(("seen " + String(caught) + "x, last:").c_str(), ago(now - lastMotion));
       goTo(1, now);
     }

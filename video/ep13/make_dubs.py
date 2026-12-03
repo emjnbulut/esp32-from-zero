@@ -21,7 +21,7 @@ HI = [
     # s03
     "एक सस्ता सेंसर, एक डेटा तार, और तीन लाइन कोड जो असली काम करते हैं।",
     # s04
-    "आज हम कमरे के लिए मौसम स्टेशन बनाते हैं। स्क्रीन दस से है और फ़ोन पेज बारह से।",
+    "आज हम कमरे का मौसम स्टेशन बनाते हैं। रंगीन एलईडी छह से है और फ़ोन पेज बारह से।",
     # s05
     "यह डी एच टी ग्यारह है। इस नीले पिंजरे के अंदर दो सेंसर हैं, तापमान और नमी के।",
     # s06
@@ -35,11 +35,15 @@ HI = [
     # s10
     "आर्डुइनो आई डी ई में लाइब्रेरी मैनेजर खोलें और ऐडाफ्रूट वाली डी एच टी लाइब्रेरी डालें। यूनिफ़ाइड पर इंस्टॉल ऑल चुनें।",
     # s11
-    "वायरिंग देखें। स्क्रीन पिन इक्कीस और बाईस पर रहेगी, दस की तरह।",
+    "ऊपर से वायरिंग देखें। रंगीन एलईडी आगे वाले ब्रेडबोर्ड पर, पिन पच्चीस, छब्बीस, सत्ताईस।",
     # s12
-    "मॉड्यूल के तीन पिन हैं। प्लस तीन तीन पर, माइनस ग्राउंड और आउट चार पर।",
+    "डी एच टी ग्यारह पीछे वाले ब्रेडबोर्ड पर। प्लस तीन तीन पर, माइनस ग्राउंड और आउट चार पर।",
+    # s12b
+    "सीधे पिन हों तो दबा दें। वरना किट के तीन फीमेल-टू-मेल तार लें।",
     # s13
     "डेटा लाइन का छोटा रेज़िस्टर मॉड्यूल पर पहले से लगा है, इसलिए तीन तार काफी हैं।",
+    # s13b
+    "साथ बना रहे हैं? रुकें, ये सारे कनेक्शन हैं।",
     # s14
     "एक लाइन पिन और मॉडल से सेंसर बनाती है। सेटअप में डी एच टी डॉट बिगिन इसे जगाता है।",
     # s15
@@ -49,17 +53,17 @@ HI = [
     # s17
     "कभी जवाब नहीं आता। तब मान संख्या नहीं होता और इज़नैन यही जाँचता है। हम गलत तापमान की जगह कोई जवाब नहीं दिखाते।",
     # s18
-    "स्क्रीन पर बड़े अंकों में तापमान, नीचे नमी और कमरा अच्छा हो तो खुश चेहरा दिखता है।",
+    "रंगीन एलईडी बताती है कि कमरा कैसा है। हरा अच्छा, लाल गरम, नीला ठंडा, बैंगनी नम, पीला सूखा।",
     # s19
-    "सरल नियम है। सत्ताईस के ऊपर गरम, अठारह के नीचे ठंडा, फिर नम या सूखा। अंक बदल सकते हैं।",
+    "नियम सरल है। सत्ताईस से ऊपर गरम, अठारह से नीचे ठंडा, फिर नम या सूखा। अंक बदल सकते हैं।",
     # s20
     "फ़ोन पेज बारह जैसा है। बोर्ड अपना वाई-फ़ाई खोलता है। घर का नंबर एक नौ दो, एक छह आठ, चार, एक है और वहाँ यही मान दिखते हैं।",
     # s21
     "पेज की एक अतिरिक्त लाइन इसे हर पांच सेकंड में खुद रीलोड करती है।",
     # s22
-    "अब फूँक मारें और नमी बढ़ते देखें। चालीस, साठ, नब्बे प्रतिशत। एक मिनट में यह सूख जाती है।",
+    "अब फूँक मारें, फ़ोन पर नमी बढ़ते देखें। चालीस, साठ, नब्बे प्रतिशत, और बत्ती बैंगनी हो जाती है।",
     # s23
-    "आम समस्या। स्क्रीन पर कोई जवाब नहीं दिखे, तो डेटा तार पिन चार पर नहीं है या प्लस माइनस उल्टे हैं।",
+    "आम समस्या। पेज पर कोई जवाब नहीं और बत्ती बंद, तो डेटा तार पिन चार पर नहीं है या प्लस माइनस उल्टे हैं।",
     # s24
     "दूसरी बात, तापमान ज़्यादा दिखता है। बोर्ड हवा गरम करता है, इसलिए सेंसर दूर रखें। डी एच टी ग्यारह दो डिग्री ऊपर-नीचे देता है।",
     # s25
@@ -78,7 +82,7 @@ PT = [
     # s03
     "Um sensor barato, um fio e três linhas de código que fazem tudo.",
     # s04
-    "Hoje montamos uma estação pro quarto. A tela é do dez e a página é do doze.",
+    "Hoje montamos uma estação pro quarto. O LED colorido é do seis e a página é do doze.",
     # s05
     "Este é o DHT onze. Na gaiola azul há dois sensores: um de temperatura e um de umidade.",
     # s06
@@ -92,11 +96,15 @@ PT = [
     # s10
     "Na Arduino IDE, abra o gerenciador e instale a DHT sensor library da Adafruit. Aceite instalar tudo.",
     # s11
-    "Fiação. A tela fica nos pinos vinte e um e vinte e dois, como no dez.",
+    "Fiação vista de cima. O LED colorido fica na protoboard da frente, nos pinos vinte e cinco, vinte e seis e vinte e sete.",
     # s12
-    "O módulo tem três pinos: mais no três ponto três, menos no terra e out no quatro.",
+    "O DHT onze vai na protoboard de trás: mais no três ponto três, menos no terra e out no quatro.",
+    # s12b
+    "Pinos retos? Encaixe direto. Senão, use três fios fêmea-macho do kit.",
     # s13
     "O resistor da linha de dados já está no módulo, então só três fios bastam.",
+    # s13b
+    "Montando junto? Pause: são todas as conexões.",
     # s14
     "Uma linha cria o sensor com pino e modelo. No setup, o DHT ponto begin acorda ele.",
     # s15
@@ -106,17 +114,17 @@ PT = [
     # s17
     "Às vezes ele não responde. O valor não é número e o isnan checa isso. Mostramos sem resposta em vez de temperatura errada.",
     # s18
-    "Na tela: temperatura grande, umidade abaixo e um rostinho que sorri no clima bom.",
+    "O LED colorido mostra o clima: verde bom, vermelho quente, azul frio, roxo úmido e amarelo seco.",
     # s19
-    "Regra simples: acima de vinte e sete é quente, abaixo de dezoito é frio, ou úmido e seco.",
+    "Regra simples: acima de vinte e sete é quente, abaixo de dezoito é frio, depois úmido ou seco.",
     # s20
     "A página usa a ideia do doze: a placa abre seu Wi-Fi. O número da casa é um nove dois, um seis oito, quatro, um. Lá você vê os valores.",
     # s21
     "Uma linha extra faz a página recarregar a cada cinco segundos.",
     # s22
-    "Agora assopre e veja subir: quarenta, sessenta, noventa. Em um minuto ela seca.",
+    "Agora assopre e veja a umidade subir no celular: quarenta, sessenta, noventa, e a luz fica roxa.",
     # s23
-    "Problema comum: a tela diz sem resposta. Falta o fio no pino quatro ou mais e menos estão trocados.",
+    "Problema comum: a página diz sem resposta e a luz apaga. Falta o fio no pino quatro ou mais e menos estão trocados.",
     # s24
     "Outro problema: temperatura um pouco alta. A placa aquece o ar, então afaste o sensor. E o DHT onze varia dois graus.",
     # s25
@@ -135,7 +143,7 @@ ES = [
     # s03
     "Un sensor barato, un cable y tres líneas que hacen todo el trabajo.",
     # s04
-    "Hoy armamos una estación para tu cuarto. La pantalla es del diez y la página del doce.",
+    "Hoy armamos una estación para tu cuarto. El LED de color es del seis y la página del doce.",
     # s05
     "Este es el DHT once. Dentro de la caja azul hay dos sensores: temperatura y humedad.",
     # s06
@@ -149,11 +157,15 @@ ES = [
     # s10
     "En Arduino IDE abre el gestor, busca DHT sensor library de Adafruit y acepta instalar todo.",
     # s11
-    "Conexión. La pantalla sigue en los pines veintiuno y veintidós.",
+    "Conexión vista desde arriba. El LED de color sigue en la protoboard de adelante, pines veinticinco, veintiséis y veintisiete.",
     # s12
-    "El módulo tiene tres pines: más a tres punto tres, menos a tierra y out al cuatro.",
+    "El DHT once va en la protoboard de atrás: más a tres punto tres, menos a tierra y out al cuatro.",
+    # s12b
+    "¿Pines rectos? Insértalo directo. Si no, usa tres cables hembra-macho del kit.",
     # s13
     "La resistencia de datos ya viene en el módulo, así que tres cables bastan.",
+    # s13b
+    "¿Armando? Pausa: estas son las conexiones.",
     # s14
     "Una línea crea el sensor con pin y modelo. En setup, DHT punto begin lo despierta.",
     # s15
@@ -163,7 +175,7 @@ ES = [
     # s17
     "A veces no responde. Ese valor no es número y isnan lo revisa. Mostramos sin respuesta en vez de temperatura falsa.",
     # s18
-    "En pantalla: temperatura en grande, humedad abajo y una carita feliz si está bien.",
+    "El LED de color indica el clima: verde bien, rojo calor, azul frío, morado húmedo y amarillo seco.",
     # s19
     "Regla simple: sobre veintisiete calor, bajo dieciocho frío, luego húmedo o seco.",
     # s20
@@ -171,9 +183,9 @@ ES = [
     # s21
     "Una línea extra hace que la página se recargue sola cada cinco segundos.",
     # s22
-    "Ahora sóplale y mira subir: cuarenta, sesenta, noventa. En un minuto se seca.",
+    "Ahora sóplale y mira la humedad subir en el celular: cuarenta, sesenta, noventa, y la luz se pone morada.",
     # s23
-    "Problema común: la pantalla dice sin respuesta. Falta el cable en el cuatro o están invertidos.",
+    "Problema común: la página dice sin respuesta y la luz se apaga. Falta el cable en el cuatro o están invertidos.",
     # s24
     "Otro fallo: temperatura algo alta. La placa calienta el aire, así que aléjalo. Y el DHT once varía dos grados.",
     # s25

@@ -21,7 +21,7 @@ L["id"] = [
     # s03
     "Satu sensor murah, satu kabel data, dan tiga baris kode yang mengerjakan tugas utamanya.",
     # s04
-    "Hari ini kita membuat stasiun cuaca untuk kamarmu. Layarnya dari episode sepuluh, halaman ponselnya dari episode dua belas.",
+    "Hari ini kita membuat stasiun cuaca untuk kamarmu. LED warnanya dari episode enam, halaman ponselnya dari episode dua belas.",
     # s05
     "Ini DHT11. Di dalam sangkar birunya ada dua sensor: satu untuk suhu, satu untuk kelembapan.",
     # s06
@@ -35,11 +35,15 @@ L["id"] = [
     # s10
     "Di Arduino IDE, buka Library Manager, cari DHT sensor library, dan pasang yang dibuat oleh Adafruit. Saat ditanya soal Unified Sensor, pilih install all.",
     # s11
-    "Pengkabelan. Layar tetap di pin dua puluh satu dan dua puluh dua, sama seperti di episode sepuluh.",
+    "Ini pengkabelannya dari tepat di atas. LED warna tetap di breadboard depan, persis seperti episode lalu: pin 25, 26, dan 27.",
     # s12
-    "Modul ini punya tiga pin: plus ke tiga koma tiga volt, minus ke ground, dan out ke pin empat.",
+    "DHT11 dipasang di breadboard belakang. Baca label pada tiga pinnya: plus ke 3,3 volt, minus ke ground, dan out ke pin 4.",
+    # s12b
+    "Pin lurus? Tekan saja langsung. Pin bengkok atau pendek? Pakai tiga kabel female-to-male dari kit.",
     # s13
     "Resistor kecil yang dibutuhkan jalur data sudah ada di modulnya, jadi cukup tiga kabel saja.",
+    # s13b
+    "Sedang merakit bersama? Jeda di sini: ini semua sambungannya.",
     # s14
     "Di kode, satu baris membuat sensornya: pin mana, dan model apa. Di setup, dht.begin membangunkannya.",
     # s15
@@ -49,17 +53,17 @@ L["id"] = [
     # s17
     "Kadang ia tidak menjawab sama sekali. Saat itu nilainya bukan angka, dan isnan memeriksa tepat hal itu. Kita tampilkan tidak ada jawaban, alih-alih suhu yang salah.",
     # s18
-    "Di layar: suhu dengan angka besar, kelembapan di bawahnya, dan wajah kecil yang tersenyum saat ruangan terasa nyaman.",
+    "LED warna memberi tahu bagaimana rasanya ruangan sekilas saja: hijau nyaman, merah panas, biru dingin, ungu lembap, dan kuning kering.",
     # s19
-    "Wajah itu mengikuti aturan sederhana: di atas dua puluh tujuh itu panas, di bawah delapan belas itu dingin, lalu lembap atau kering. Ubah angkanya sesuai seleramu.",
+    "Warnanya mengikuti aturan sederhana: di atas 27 itu panas, di bawah 18 itu dingin, lalu lembap atau kering. Ubah angkanya sesuai seleramu.",
     # s20
     "Halaman ponselnya memakai ide episode dua belas: board membuka Wi-Fi sendiri. Di nomor rumahnya, satu sembilan dua titik satu enam delapan titik empat titik satu, kamu melihat nilai yang sama.",
     # s21
     "Satu baris tambahan di halaman membuatnya memuat ulang sendiri setiap lima detik, jadi kamu tidak pernah menekan segarkan.",
     # s22
-    "Sekarang tiup sensornya, dan lihat kelembapan naik: empat puluh, enam puluh, sembilan puluh persen. Tunggu semenit, dan ia perlahan mengering kembali.",
+    "Sekarang tiup sensornya, dan lihat kelembapan naik di ponsel: 40, 60, 90 persen, dan lampunya berubah ungu. Tunggu semenit, dan ia perlahan mengering kembali.",
     # s23
-    "Masalah umum: layar bilang tidak ada jawaban. Sering kali kabel datanya tidak di pin empat, atau plus dan minus tertukar.",
+    "Masalah umum: halaman bilang tidak ada jawaban, dan lampunya tetap mati. Sering kali kabel datanya tidak di pin 4, atau plus dan minus tertukar.",
     # s24
     "Satu lagi: suhunya terbaca agak tinggi. Board menghangatkan udara di sekitarnya, jadi beri sensor sedikit jarak. Dan DHT11 adalah sensor kasar: kurang lebih selisih dua derajat.",
     # s25
@@ -77,7 +81,7 @@ L["ar"] = [
     # s03
     "حساس رخيص واحد، وسلك بيانات واحد، وثلاثة أسطر برمجية تؤدي العمل الحقيقي.",
     # s04
-    "اليوم نبني محطة طقس لغرفتك. الشاشة من الحلقة العاشرة، وصفحة الهاتف من الحلقة الثانية عشرة.",
+    "اليوم نبني محطة طقس لغرفتك. الـ LED الملوّن من الحلقة السادسة، وصفحة الهاتف من الحلقة الثانية عشرة.",
     # s05
     "هذا هو DHT11. داخل القفص الأزرق يوجد حساسان: واحد للحرارة وواحد للرطوبة.",
     # s06
@@ -91,11 +95,15 @@ L["ar"] = [
     # s10
     "في Arduino IDE، افتح Library Manager، وابحث عن DHT sensor library، وثبّت المكتبة التي من Adafruit. وعندما يسأل عن Unified Sensor، اختر install all.",
     # s11
-    "التوصيل. تبقى الشاشة على الطرفين واحد وعشرين واثنين وعشرين، تمامًا كما في الحلقة العاشرة.",
+    "هذه هي التوصيلات من الأعلى مباشرة. يبقى الـ LED الملوّن على لوحة التجارب الأمامية تمامًا كما في الحلقة الماضية: الأطراف 25 و26 و27.",
     # s12
-    "للوحدة ثلاثة أطراف: الموجب إلى ثلاثة فاصلة ثلاثة فولت، والسالب إلى الأرضي، وout إلى الطرف أربعة.",
+    "يوضع DHT11 على لوحة التجارب الخلفية. اقرأ الكتابة على أطرافه الثلاثة: الموجب إلى 3,3 فولت، والسالب إلى GND، وout إلى الطرف 4.",
+    # s12b
+    "الأطراف مستقيمة؟ ادفعه مباشرة. معوجّة أو قصيرة؟ استخدم ثلاثة أسلاك أنثى-ذكر من الطقم.",
     # s13
     "المقاومة الصغيرة التي يحتاجها خط البيانات موجودة بالفعل على الوحدة، لذا تكفي ثلاثة أسلاك فقط.",
+    # s13b
+    "تبني معي؟ توقف هنا: هذه كل التوصيلات.",
     # s14
     "في الكود، سطر واحد ينشئ الحساس: أي طرف، وأي طراز. وفي setup، يوقظه dht.begin.",
     # s15
@@ -105,17 +113,17 @@ L["ar"] = [
     # s17
     "أحيانًا لا يجيب إطلاقًا. عندها تكون القيمة ليست رقمًا، وisnan تتحقق من ذلك تمامًا. نعرض لا توجد إجابة، بدلًا من حرارة خاطئة.",
     # s18
-    "على الشاشة: الحرارة بأرقام كبيرة، والرطوبة تحتها، ووجه صغير يبتسم عندما يكون الجو لطيفًا في الغرفة.",
+    "يخبرك الـ LED الملوّن بحال الغرفة بنظرة واحدة: الأخضر مريح، والأحمر حار، والأزرق بارد، والبنفسجي رطب، والأصفر جاف.",
     # s19
-    "يتبع الوجه قاعدة بسيطة: فوق سبعة وعشرين حار، وتحت ثمانية عشر بارد، ثم رطب أو جاف. غيّر الأرقام حسب ذوقك.",
+    "تتبع الألوان قاعدة بسيطة: فوق 27 حار، وتحت 18 بارد، ثم رطب أو جاف. غيّر الأرقام حسب ذوقك.",
     # s20
     "صفحة الهاتف هي فكرة الحلقة الثانية عشرة: تفتح اللوحة شبكة Wi-Fi خاصة بها. وعلى رقم بيتها، واحد تسعة اثنان نقطة واحد ستة ثمانية نقطة أربعة نقطة واحد، ترى القيم نفسها.",
     # s21
     "سطر إضافي واحد في الصفحة يجعلها تعيد تحميل نفسها كل خمس ثوانٍ، فلا تضغط تحديث أبدًا.",
     # s22
-    "الآن انفخ عليه، وشاهد الرطوبة تصعد: أربعين، ستين، تسعين في المئة. امنحه دقيقة، وسيجف ببطء عائدًا للأسفل.",
+    "الآن انفخ عليه وشاهد الرطوبة ترتفع على الهاتف: 40 ثم 60 ثم 90 في المئة، ويتحول الضوء إلى البنفسجي. انتظر دقيقة فتجف ببطء من جديد.",
     # s23
-    "مشكلة شائعة: تقول الشاشة لا توجد إجابة. في معظم الأحيان لا يكون سلك البيانات على الطرف أربعة، أو أن الموجب والسالب معكوسان.",
+    "مشكلة شائعة: تقول الصفحة لا توجد إجابة، ويبقى الضوء مطفأً. في الغالب سلك البيانات ليس على الطرف 4، أو الموجب والسالب مقلوبان.",
     # s24
     "مشكلة أخرى: قراءة الحرارة أعلى قليلًا. فاللوحة تسخّن الهواء حولها، لذا امنح الحساس مسافة صغيرة. وDHT11 حساس تقريبي: بزيادة أو نقصان درجتين.",
     # s25
@@ -133,7 +141,7 @@ L["ru"] = [
     # s03
     "Один недорогой датчик, один провод данных и три строки кода, которые делают главную работу.",
     # s04
-    "Сегодня мы соберём метеостанцию для вашей комнаты. Экран из десятого эпизода, страница для телефона из двенадцатого.",
+    "Сегодня мы собираем метеостанцию для твоей комнаты. Цветной светодиод из шестого выпуска, страница на телефоне из двенадцатого.",
     # s05
     "Это DHT11. Внутри синей решётки два датчика: один для температуры, другой для влажности.",
     # s06
@@ -147,11 +155,15 @@ L["ru"] = [
     # s10
     "В Arduino IDE откройте Library Manager, найдите DHT sensor library и установите библиотеку от Adafruit. Когда спросит про Unified Sensor, выберите install all.",
     # s11
-    "Подключение. Экран остаётся на пинах двадцать один и двадцать два, как в десятом эпизоде.",
+    "Вот подключение строго сверху. Цветной светодиод остаётся на передней макетной плате, как в прошлом выпуске: пины 25, 26 и 27.",
     # s12
-    "У модуля три вывода: плюс к трём целым трём десятым вольта, минус к земле, а out к четвёртому пину.",
+    "DHT11 ставим на заднюю макетную плату. Прочитай надписи на его трёх выводах: плюс к 3,3 В, минус к GND, а out к пину 4.",
+    # s12b
+    "Выводы прямые? Просто вставь. Погнутые или короткие? Возьми три провода «мама-папа» из набора.",
     # s13
     "Маленький резистор, нужный линии данных, уже стоит на самом модуле, так что достаточно трёх проводов.",
+    # s13b
+    "Собираешь вместе со мной? Поставь на паузу: вот все соединения.",
     # s14
     "В коде одна строка создаёт датчик: какой пин и какая модель. В setup его будит dht.begin.",
     # s15
@@ -161,17 +173,17 @@ L["ru"] = [
     # s17
     "Иногда он вообще не отвечает. Тогда значение не является числом, и isnan проверяет именно это. Мы показываем нет ответа вместо неверной температуры.",
     # s18
-    "На экране: температура крупными цифрами, влажность под ней и маленькая рожица, которая улыбается, когда в комнате комфортно.",
+    "Цветной светодиод с одного взгляда показывает, каково в комнате: зелёный — приятно, красный — жарко, синий — холодно, фиолетовый — сыро, жёлтый — сухо.",
     # s19
-    "Рожица следует простому правилу: выше двадцати семи жарко, ниже восемнадцати холодно, дальше сыро или сухо. Меняйте числа по своему вкусу.",
+    "Цвета подчиняются простому правилу: выше 27 — жарко, ниже 18 — холодно, дальше сыро или сухо. Поменяй числа под себя.",
     # s20
     "Страница на телефоне это идея из двенадцатого эпизода: плата открывает собственный Wi-Fi. По её номеру дома, один девять два точка один шесть восемь точка четыре точка один, вы видите те же значения.",
     # s21
     "Одна дополнительная строка на странице заставляет её перезагружаться каждые пять секунд, так что вам не нужно нажимать обновление.",
     # s22
-    "Теперь подышите на датчик и смотрите, как растёт влажность: сорок, шестьдесят, девяносто процентов. Подождите минуту, и она медленно вернётся назад.",
+    "Теперь подуй на датчик и смотри, как растёт влажность на телефоне: 40, 60, 90 процентов, и свет становится фиолетовым. Подожди минуту, и она медленно снова падает.",
     # s23
-    "Частая проблема: экран пишет нет ответа. Чаще всего провод данных не на четвёртом пине или перепутаны плюс и минус.",
+    "Частая проблема: страница пишет «нет ответа», а светодиод не горит. Чаще всего провод данных не на пине 4, или перепутаны плюс и минус.",
     # s24
     "Ещё одна: температура чуть завышена. Плата нагревает воздух вокруг себя, поэтому отодвиньте датчик немного в сторону. Да и DHT11 грубый датчик: плюс-минус два градуса.",
     # s25
@@ -189,7 +201,7 @@ L["de"] = [
     # s03
     "Ein günstiger Sensor, eine Datenleitung und drei Zeilen Code, die die eigentliche Arbeit machen.",
     # s04
-    "Heute bauen wir eine Wetterstation für dein Zimmer. Das Display kommt aus Folge zehn, die Handyseite aus Folge zwölf.",
+    "Heute bauen wir eine Wetterstation für dein Zimmer. Die Farb-LED kommt aus Folge sechs, die Handy-Seite aus Folge zwölf.",
     # s05
     "Das ist der DHT11. Im blauen Käfig sitzen zwei Sensoren: einer für Temperatur, einer für Luftfeuchtigkeit.",
     # s06
@@ -203,11 +215,15 @@ L["de"] = [
     # s10
     "Öffne in der Arduino IDE den Library Manager, suche nach DHT sensor library und installiere die von Adafruit. Wenn nach Unified Sensor gefragt wird, wähle install all.",
     # s11
-    "Verkabelung. Das Display bleibt an den Pins einundzwanzig und zweiundzwanzig, genau wie in Folge zehn.",
+    "Hier ist die Verkabelung von direkt oben. Die Farb-LED bleibt auf dem vorderen Breadboard, genau wie in der letzten Folge: Pins 25, 26 und 27.",
     # s12
-    "Das Modul hat drei Pins: Plus an drei Komma drei Volt, Minus an Ground und out an Pin vier.",
+    "Der DHT11 kommt auf das hintere Breadboard. Lies die Beschriftung an seinen drei Pins: Plus an 3,3 Volt, Minus an GND und out an Pin 4.",
+    # s12b
+    "Gerade Pins? Einfach reindrücken. Verbogene oder kurze Pins? Nimm drei Buchse-Stecker-Kabel aus dem Set.",
     # s13
     "Der kleine Widerstand, den die Datenleitung braucht, sitzt schon auf dem Modul, also reichen drei Kabel.",
+    # s13b
+    "Baust du mit? Pausiere hier: Das sind alle Verbindungen.",
     # s14
     "Im Code legt eine Zeile den Sensor an: welcher Pin und welches Modell. Im setup weckt dht.begin ihn auf.",
     # s15
@@ -217,17 +233,17 @@ L["de"] = [
     # s17
     "Manchmal antwortet er gar nicht. Dann ist der Wert keine Zahl, und isnan prüft genau das. Wir zeigen keine Antwort statt einer falschen Temperatur.",
     # s18
-    "Auf dem Display: die Temperatur in großen Ziffern, darunter die Luftfeuchtigkeit und ein kleines Gesicht, das lächelt, wenn sich der Raum gut anfühlt.",
+    "Die Farb-LED zeigt dir auf einen Blick, wie sich das Zimmer anfühlt: Grün ist angenehm, Rot ist heiß, Blau ist kalt, Lila ist feucht und Gelb ist trocken.",
     # s19
-    "Das Gesicht folgt einer einfachen Regel: über siebenundzwanzig ist heiß, unter achtzehn ist kalt, dann feucht oder trocken. Ändere die Zahlen nach deinem Geschmack.",
+    "Die Farben folgen einer einfachen Regel: über 27 ist heiß, unter 18 ist kalt, dann feucht oder trocken. Ändere die Zahlen nach deinem Geschmack.",
     # s20
     "Die Handyseite ist die Idee aus Folge zwölf: Das Board öffnet sein eigenes Wi-Fi. Unter seiner Hausnummer, eins neun zwei Punkt eins sechs acht Punkt vier Punkt eins, siehst du dieselben Werte.",
     # s21
     "Eine extra Zeile in der Seite lässt sie sich alle fünf Sekunden selbst neu laden, du tippst also nie auf Aktualisieren.",
     # s22
-    "Hauche jetzt darauf und sieh zu, wie die Feuchtigkeit steigt: vierzig, sechzig, neunzig Prozent. Gib ihr eine Minute, und sie trocknet langsam wieder herunter.",
+    "Jetzt puste darauf und sieh zu, wie die Luftfeuchtigkeit auf dem Handy steigt: 40, 60, 90 Prozent, und das Licht wird lila. Warte eine Minute, dann trocknet es langsam wieder ab.",
     # s23
-    "Ein häufiges Problem: Auf dem Display steht keine Antwort. Meist steckt die Datenleitung nicht an Pin vier, oder Plus und Minus sind vertauscht.",
+    "Ein häufiges Problem: Die Seite zeigt keine Antwort, und das Licht bleibt aus. Meistens liegt die Datenleitung nicht an Pin 4, oder Plus und Minus sind vertauscht.",
     # s24
     "Noch eines: Die Temperatur wirkt etwas zu hoch. Das Board wärmt die Luft um sich herum, gib dem Sensor also etwas Abstand. Und der DHT11 ist ein grober Sensor: plus oder minus zwei Grad.",
     # s25
@@ -245,7 +261,7 @@ L["fr"] = [
     # s03
     "Un capteur bon marché, un fil de données, et trois lignes de code qui font le vrai travail.",
     # s04
-    "Aujourd'hui, on construit une station météo pour ta chambre. L'écran vient de l'épisode dix, la page téléphone de l'épisode douze.",
+    "Aujourd'hui, nous construisons une station météo pour ta chambre. La LED de couleur vient de l'épisode six, la page du téléphone de l'épisode douze.",
     # s05
     "Voici le DHT11. Dans la cage bleue il y a deux capteurs : un pour la température, un pour l'humidité.",
     # s06
@@ -259,11 +275,15 @@ L["fr"] = [
     # s10
     "Dans Arduino IDE, ouvre le Library Manager, cherche DHT sensor library et installe celle d'Adafruit. Quand il demande pour Unified Sensor, choisis install all.",
     # s11
-    "Câblage. L'écran reste sur les broches vingt et un et vingt-deux, comme dans l'épisode dix.",
+    "Voici le câblage vu de dessus. La LED de couleur reste sur la plaque d'essai avant, exactement comme dans l'épisode précédent : broches 25, 26 et 27.",
     # s12
-    "Le module a trois broches : plus sur trois virgule trois volts, moins à la masse, et out sur la broche quatre.",
+    "Le DHT11 se place sur la plaque d'essai arrière. Lis les inscriptions de ses trois broches : plus au 3,3 V, moins à GND, et out à la broche 4.",
+    # s12b
+    "Broches droites ? Enfonce-le directement. Broches tordues ou courtes ? Utilise trois fils femelle-mâle du kit.",
     # s13
     "La petite résistance dont la ligne de données a besoin est déjà sur le module, donc trois fils suffisent.",
+    # s13b
+    "Tu construis en même temps ? Mets en pause : voici toutes les connexions.",
     # s14
     "Dans le code, une ligne crée le capteur : quelle broche et quel modèle. Dans setup, dht.begin le réveille.",
     # s15
@@ -273,17 +293,17 @@ L["fr"] = [
     # s17
     "Parfois il ne répond pas du tout. Alors la valeur n'est pas un nombre, et isnan vérifie exactement cela. On affiche pas de réponse au lieu d'une fausse température.",
     # s18
-    "À l'écran : la température en grands chiffres, l'humidité dessous, et un petit visage qui sourit quand la pièce est agréable.",
+    "La LED de couleur te dit d'un coup d'œil comment se sent la pièce : vert, agréable ; rouge, chaud ; bleu, froid ; violet, humide ; jaune, sec.",
     # s19
-    "Le visage suit une règle simple : au-dessus de vingt-sept il fait chaud, sous dix-huit il fait froid, puis humide ou sec. Change les chiffres à ton goût.",
+    "Les couleurs suivent une règle simple : au-dessus de 27, c'est chaud ; en dessous de 18, c'est froid ; ensuite humide ou sec. Change les chiffres selon tes goûts.",
     # s20
     "La page téléphone reprend l'idée de l'épisode douze : la carte ouvre son propre Wi-Fi. À son numéro de maison, un neuf deux point un six huit point quatre point un, tu vois les mêmes valeurs.",
     # s21
     "Une ligne en plus dans la page la fait se recharger toute seule toutes les cinq secondes, donc tu n'appuies jamais sur actualiser.",
     # s22
-    "Maintenant souffle dessus et regarde l'humidité grimper : quarante, soixante, quatre-vingt-dix pour cent. Laisse-lui une minute, et elle redescend doucement.",
+    "Maintenant souffle dessus et regarde l'humidité grimper sur le téléphone : 40, 60, 90 pour cent, et la lumière devient violette. Attends une minute, elle redescend doucement.",
     # s23
-    "Un problème courant : l'écran indique pas de réponse. La plupart du temps, le fil de données n'est pas sur la broche quatre, ou le plus et le moins sont inversés.",
+    "Un problème courant : la page affiche pas de réponse, et la lumière reste éteinte. Le plus souvent, le fil de données n'est pas sur la broche 4, ou le plus et le moins sont inversés.",
     # s24
     "Un autre : la température paraît un peu élevée. La carte réchauffe l'air autour d'elle, alors éloigne un peu le capteur. Et le DHT11 est un capteur approximatif : à deux degrés près.",
     # s25
@@ -301,7 +321,7 @@ L["vi"] = [
     # s03
     "Một cảm biến rẻ tiền, một dây dữ liệu, và ba dòng mã làm phần việc chính.",
     # s04
-    "Hôm nay chúng ta làm một trạm thời tiết cho phòng của bạn. Màn hình từ tập mười, trang điện thoại từ tập mười hai.",
+    "Hôm nay chúng ta làm một trạm thời tiết cho căn phòng của bạn. Đèn LED màu lấy từ tập sáu, trang điện thoại lấy từ tập mười hai.",
     # s05
     "Đây là DHT11. Bên trong lồng xanh có hai cảm biến: một cho nhiệt độ, một cho độ ẩm.",
     # s06
@@ -315,11 +335,15 @@ L["vi"] = [
     # s10
     "Trong Arduino IDE, mở Library Manager, tìm DHT sensor library và cài bản của Adafruit. Khi nó hỏi về Unified Sensor, hãy chọn install all.",
     # s11
-    "Đấu dây. Màn hình vẫn ở chân hai mươi mốt và hai mươi hai, giống như ở tập mười.",
+    "Đây là cách đấu dây nhìn thẳng từ trên xuống. Đèn LED màu vẫn ở breadboard phía trước, y như tập trước: chân 25, 26 và 27.",
     # s12
-    "Mô-đun có ba chân: cộng vào ba phẩy ba vôn, trừ vào đất, và out vào chân bốn.",
+    "DHT11 được cắm lên breadboard phía sau. Đọc nhãn trên ba chân của nó: cực dương nối 3,3 V, cực âm nối GND, và out nối chân 4.",
+    # s12b
+    "Chân thẳng à? Cứ ấn thẳng vào. Chân cong hoặc ngắn? Dùng ba dây cái-đực trong bộ kit.",
     # s13
     "Điện trở nhỏ mà đường dữ liệu cần đã có sẵn trên mô-đun, nên chỉ cần ba dây là đủ.",
+    # s13b
+    "Bạn đang làm theo? Hãy tạm dừng ở đây: đây là tất cả các kết nối.",
     # s14
     "Trong mã, một dòng tạo cảm biến: chân nào và mẫu nào. Trong setup, dht.begin đánh thức nó.",
     # s15
@@ -329,17 +353,17 @@ L["vi"] = [
     # s17
     "Đôi khi nó không trả lời chút nào. Khi đó giá trị không phải là số, và isnan kiểm tra đúng điều đó. Ta hiện không có câu trả lời thay vì nhiệt độ sai.",
     # s18
-    "Trên màn hình: nhiệt độ bằng số lớn, độ ẩm ở dưới, và một khuôn mặt nhỏ mỉm cười khi phòng dễ chịu.",
+    "Đèn LED màu cho bạn biết căn phòng thế nào chỉ trong một cái nhìn: xanh lá là dễ chịu, đỏ là nóng, xanh dương là lạnh, tím là ẩm, và vàng là khô.",
     # s19
-    "Khuôn mặt tuân theo quy tắc đơn giản: trên hai mươi bảy là nóng, dưới mười tám là lạnh, rồi ẩm hoặc khô. Hãy đổi các con số theo ý bạn.",
+    "Các màu theo một quy tắc đơn giản: trên 27 là nóng, dưới 18 là lạnh, rồi đến ẩm hoặc khô. Hãy đổi các con số theo ý bạn.",
     # s20
     "Trang điện thoại là ý tưởng từ tập mười hai: bo mạch tự mở Wi-Fi riêng. Ở số nhà của nó, một chín hai chấm một sáu tám chấm bốn chấm một, bạn thấy cùng các giá trị đó.",
     # s21
     "Một dòng thêm trong trang giúp nó tự tải lại mỗi năm giây, nên bạn không bao giờ phải bấm làm mới.",
     # s22
-    "Bây giờ hãy thổi vào nó, và xem độ ẩm leo lên: bốn mươi, sáu mươi, chín mươi phần trăm. Chờ một phút, nó sẽ từ từ khô trở lại.",
+    "Giờ hãy thổi vào nó và xem độ ẩm tăng trên điện thoại: 40, 60, 90 phần trăm, và đèn chuyển sang màu tím. Chờ một phút, nó sẽ từ từ khô lại.",
     # s23
-    "Một lỗi thường gặp: màn hình báo không có câu trả lời. Phần lớn là do dây dữ liệu không ở chân bốn, hoặc cộng và trừ bị đảo ngược.",
+    "Một vấn đề thường gặp: trang báo không có phản hồi, và đèn vẫn tắt. Thường thì dây dữ liệu không ở chân 4, hoặc cực dương và cực âm bị đảo.",
     # s24
     "Một lỗi nữa: nhiệt độ đọc hơi cao. Bo mạch làm ấm không khí xung quanh nó, nên hãy đặt cảm biến cách ra một chút. Và DHT11 là cảm biến thô: sai số khoảng hai độ.",
     # s25
@@ -357,7 +381,7 @@ L["ja"] = [
     # s03
     "安いセンサーひとつ、データ線一本、そして肝心な働きをするコード三行だけです。",
     # s04
-    "今日は部屋用の気象ステーションを作ります。画面は第十回、スマホのページは第十二回のものです。",
+    "今日は部屋用の気象ステーションを作ります。カラーLEDは第六回、スマホのページは第十二回のものです。",
     # s05
     "これがDHT11です。青いケージの中に、温度用と湿度用の二つのセンサーが入っています。",
     # s06
@@ -371,11 +395,15 @@ L["ja"] = [
     # s10
     "Arduino IDEでLibrary Managerを開き、DHT sensor libraryを検索してAdafruitのものを入れます。Unified Sensorについて聞かれたらinstall allを選びます。",
     # s11
-    "配線です。画面は第十回と同じく二十一番と二十二番ピンのままにします。",
+    "真上から見た配線です。カラーLEDは前回と同じく手前のブレッドボードに残し、25番、26番、27番ピンにつなぎます。",
     # s12
-    "モジュールには三本のピンがあります。プラスを三・三ボルト、マイナスをGND、outを四番ピンにつなぎます。",
+    "DHT11は奥のブレッドボードに挿します。三本のピンの表示を読んでください。プラスは3.3V、マイナスはGND、outは4番ピンです。",
+    # s12b
+    "ピンがまっすぐなら、そのまま差し込みます。曲がっていたり短かったりしたら、キットのメス-オスワイヤーを三本使います。",
     # s13
     "データ線に必要な小さな抵抗はモジュールにすでに付いているので、三本の線だけで足ります。",
+    # s13b
+    "一緒に作っていますか？ ここで一時停止してください。これが接続のすべてです。",
     # s14
     "コードでは、一行でピンと機種を指定してセンサーを作ります。setupの中でdht.beginがセンサーを起こします。",
     # s15
@@ -385,17 +413,17 @@ L["ja"] = [
     # s17
     "ときにはまったく答えないこともあります。そのとき値は数値ではなくなり、isnanがまさにそれを調べます。間違った温度の代わりに「応答なし」と表示します。",
     # s18
-    "画面には大きな数字の温度、その下に湿度、そして部屋が快適なときに微笑む小さな顔を出します。",
+    "カラーLEDが部屋の状態をひと目で教えてくれます。緑は快適、赤は暑い、青は寒い、紫は湿気、黄色は乾燥です。",
     # s19
-    "顔は単純なルールに従います。二十七度より上なら暑い、十八度より下なら寒い、その次は湿気か乾燥です。数字は好みに合わせて変えてください。",
+    "色は単純なルールに従います。27度より上なら暑い、18度より下なら寒い、その次は湿気か乾燥です。数字は好みに合わせて変えてください。",
     # s20
     "スマホのページは第十二回のアイデアです。ボードが自分のWi-Fiを開き、家の番地であるいち・きゅう・に・ドット・いち・ろく・はち・ドット・よん・ドット・いちで同じ値を見られます。",
     # s21
     "ページに一行足すだけで五秒ごとに自動で再読み込みされるので、更新をタップする必要はありません。",
     # s22
-    "さあ息を吹きかけて、湿度が四十、六十、九十パーセントと上がるのを見てください。一分ほど待つとゆっくり乾いて戻ります。",
+    "さあ息を吹きかけて、スマホで湿度が40、60、90パーセントと上がるのを見てください。ライトは紫になります。一分ほど待つと、ゆっくり乾いて戻ります。",
     # s23
-    "よくある問題です。画面に応答なしと出たら、たいていデータ線が四番ピンにないか、プラスとマイナスが逆です。",
+    "よくある問題です。ページに応答なしと出て、ライトも消えたままなら、たいていデータ線が4番ピンにないか、プラスとマイナスが逆です。",
     # s24
     "もうひとつ、温度が少し高めに読まれることがあります。ボードが周りの空気を温めるので、センサーを少し離してください。またDHT11は大まかなセンサーで、誤差は二度ほどあります。",
     # s25

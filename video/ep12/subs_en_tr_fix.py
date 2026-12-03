@@ -8,8 +8,10 @@ from pathlib import Path
 FIXES = {
     "s05": "ESP32'nin içinde Wi-Fi var. Anteni de burada, karttaki şu zikzak çizgi.",
     "s07": "Telefonunuz bu ağa herhangi bir Wi-Fi gibi bağlanıyor. İçeride kartın adresi hep aynı: 192.168.4.1.",
-    "s15": "Kırmızı, yeşil ve mavi bacaklar 25, 26 ve 27 numaralı pinlerde, her biri kendi direncinden geçerek.",
-    "s19": "Kırmızıya dokunun: bağlantı havadan gidiyor, yardımcı rengi ayarlıyor, ekran 1 numaralı komutu sayıyor.",
+    "s15": "İşte tam yukarıdan. Bugün sadece öndeki breadboard'u kullanıyoruz.",
+    "s15d": "Her renk bacağına, ortadaki boşluğun üstünden 220 ohm'luk bir direnç. Sonra üç kablo: 25'ten kırmızı, 26'dan yeşil, 27'den mavi.",
+    "s15e": "Buzzer: artı bacağına 32 numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Buzzer küçük bir kartın üstündeyse yazılarına bakın: S 32'ye, GND mavi çizgiye.",
+    "s19": "Kırmızıya dokunun: mesaj havadan gidiyor, renk değişiyor, sayfa sayıyor.",
     "s22": "Bir de şifre en az 8 karakter olmalı, yoksa ağ hiç görünmüyor.",
 }
 

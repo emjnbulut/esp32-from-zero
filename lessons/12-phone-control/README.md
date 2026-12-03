@@ -1,18 +1,26 @@
 # Episode 12 — Control Your ESP32 from Your Phone (No App, No Router)
 
-> DRAFT (24 Nov 2026). The sketch compiles (esp32 core 3.3.12) but has not been tested on a real board yet.
+> v3 (4 Dec 2026): **no OLED screen** any more (the kit's OLED often comes without soldered pins). The sketch compiles
+> (esp32 core 3.3.12, no warnings) but has not been tested on a real board yet.
 
-Your phone becomes a remote control: tap RED and the color LED turns red, tap RING and the buzzer plays a doorbell, and the screen
-shows every command as it arrives. No app to install and no home Wi-Fi needed: the board opens its **own** small Wi-Fi network and
+Your phone becomes a remote control: tap RED and the color LED turns red, tap RING and the buzzer plays a doorbell, and the page
+itself shows every command as it arrives (`command #3: green`). No app to install and no home Wi-Fi needed: the board opens its **own** small Wi-Fi network and
 serves a tiny web page.
 
-**You need:** nothing new. The RGB LED (Episode 6), the OLED screen and the passive buzzer (Episode 10).
+**You need:** nothing new, and no screen. The RGB LED (Episode 6) and the passive buzzer (Episode 10), all on the front
+breadboard.
 
 | Part | Pin |
 |---|---|
-| RGB LED red / green / blue | GPIO 25 / 26 / 27 (220 Ω each, common cathode to GND) |
-| OLED `SDA` / `SCL` | GPIO 21 / GPIO 22 |
-| Passive buzzer `+` | GPIO 32 |
+| ESP32 `GND` | blue (−) line of the front breadboard: ground for everything |
+| RGB LED red / green / blue leg | 220 Ω → GPIO 25 / 26 / 27 |
+| RGB LED longest leg (common cathode) | blue (−) line |
+| Buzzer `+` (3-pin buzzer board: `S` or `I/O`) | GPIO 32 |
+| Buzzer `−` (3-pin buzzer board: `GND`) | blue (−) line |
+| Buzzer board `VCC` (only if it has one) | 3V3 |
+
+Modules whose pins do not fit the breadboard: use the kit's female-to-male wires. Read the labels printed on the module,
+not the order in a picture.
 
 ## 1. The board opens its own Wi-Fi
 
@@ -25,7 +33,8 @@ network the board always has the same address, **192.168.4.1** — think of it a
 
 ## 2. A web page where every button is a link
 
-The page is a ready template in the sketch (`PAGE`). You only change labels and colors. Each button is a link:
+The page is a ready template in the sketch (`PAGE`). You only change labels and colors. `%STATUS%` in it is a placeholder:
+`sendPage()` puts the last command there. Each button is a link:
 
 | Button | Link | What the board does |
 |---|---|---|
@@ -51,9 +60,10 @@ void loop() {
 
 ## 3. Try it
 
-1. Upload, open the Serial Monitor (115200): it prints `192.168.4.1`. The OLED says `open 192.168.4.1`.
+1. Upload, open the Serial Monitor (115200): it prints `Join the Wi-Fi PinByPin-ESP32, then open http://192.168.4.1`,
+   and later one line per command.
 2. On the phone: Wi-Fi settings → **PinByPin-ESP32**, password **esp32lab**. The phone may warn "no internet": stay connected.
-3. Open the browser and type `192.168.4.1`. Tap the buttons.
+3. Open the browser and type `192.168.4.1`. Tap the buttons: the line under the title counts your commands.
 
 ## 4. Common problems
 
@@ -72,4 +82,4 @@ in the page.
 - [`code/phone_remote`](code/phone_remote/phone_remote.ino) — the episode's sketch
 - [`code/challenge_party`](code/challenge_party/challenge_party.ino) — challenge solution
 
-Libraries: **Adafruit SSD1306** and **Adafruit GFX** (Episode 10). `WiFi` and `WebServer` come with the ESP32 core.
+Nothing to install: `WiFi` and `WebServer` come with the ESP32 core.

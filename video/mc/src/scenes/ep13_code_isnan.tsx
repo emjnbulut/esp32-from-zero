@@ -1,5 +1,5 @@
 /**
- * Ep13 s17 - "Sometimes it doesn't answer at all. Then the value is not a
+ * Ep13 s17 (v3: no OLED, the page says no answer) - "Sometimes it doesn't answer at all. Then the value is not a
  * number, and isnan checks exactly that. We show no answer, instead of a wrong
  * temperature."
  */
@@ -8,12 +8,13 @@ import {all, createRef, delay, linear, useTime} from '@motion-canvas/core';
 import {addBackdrop, drift} from '../lib/backdrop';
 import {Headline} from '../lib/kinetic';
 import {CodePanel, exact, popIn, until} from '../lib/ep10';
-import {OledBox, pick, timing13} from '../lib/ep13';
+import {pick, timing13} from '../lib/ep13';
 import {C, FONT} from '../style';
 
 const T = timing13('code_isnan');
 const IF = 'if (isnan(t) || isnan(h)) {';
-const CODE = `${IF}\n  Serial.println("DHT11 did not answer");\n  temperature = NAN;\n}`;
+const SAY = 'Serial.println("DHT11 did not answer");';
+const CODE = `${IF}\n  ${SAY}\n  temperature = NAN;\n}`;
 
 export default makeScene2D(exact(T.total, function* (view) {
   const grid = addBackdrop(view);
@@ -40,7 +41,15 @@ export default makeScene2D(exact(T.total, function* (view) {
       <Line ref={strike} points={[[-200, 0], [200, 0]]} stroke={C.red} lineWidth={14} end={0} />
     </Node>,
   );
-  view.add(<OledBox refNode={oled} x={650} y={190} w={500} h={190} lines={[o1]} texts={['no answer']} size={72} />);
+  // v3 (no OLED): the phone page says "no answer" and the color LED stays off
+  view.add(
+    <Node ref={oled} x={650} y={190}>
+      <Rect width={520} height={190} radius={28} fill={'#0b1220'} stroke={C.line} lineWidth={4} />
+      <Txt y={-50} text={'page'} fontFamily={FONT.ui} fontSize={30} fill={C.dim} />
+      <Txt ref={o1} y={10} text={'no answer'} fontFamily={FONT.ui} fontWeight={800} fontSize={72} fill={C.text} />
+      <Txt y={66} text={'LED off'} fontFamily={FONT.ui} fontSize={30} fill={C.dim} />
+    </Node>,
+  );
   oled().opacity(0);
   oled().scale(0.5);
 
@@ -51,7 +60,7 @@ export default makeScene2D(exact(T.total, function* (view) {
   yield* until(Math.max(useTime(), T.word('isnan', 6.2, undefined, 0) - 0.1));
   yield* pick(code.code(), IF, 0.25);
   yield* until(Math.max(useTime(), T.word('show', 8.5) - 0.1));
-  yield* all(popIn(oled(), 0.35), pick(code.code(), '"DHT11 did not answer"', 0.25));
+  yield* all(popIn(oled(), 0.35), pick(code.code(), SAY, 0.25));
   yield* until(Math.max(useTime(), T.word('wrong', 10.5) - 0.2));
   yield* wrong().opacity(1, 0.2);
   yield* strike().end(1, 0.35);

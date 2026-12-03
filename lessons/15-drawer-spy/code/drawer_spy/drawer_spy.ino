@@ -27,6 +27,7 @@ const int CLOSED_AT = 1200;
 Adafruit_SSD1306 screen(128, 64, &Wire, -1);
 Preferences prefs;
 bool isOpen = false;
+int lastNote = 0;                         // the note playing now (0 = silent)
 int openings = 0;
 unsigned long openedAt = 0;
 unsigned long buttonDown = 0;
@@ -73,14 +74,15 @@ void loop() {
     show("DRAWER OPEN!", "opened " + String(openings) + "x");
   } else if (isOpen && light < CLOSED_AT) { // dark again: closed
     isOpen = false;
-    noTone(BUZZER_PIN);
     show("drawer spy", "opened " + String(openings) + "x");
   }
 
-  if (isOpen && now - openedAt < 5000) {    // scream for 5 s: a fast up-and-down whoop
-    tone(BUZZER_PIN, 1500 + (now % 400) * 3);
-  } else if (isOpen) {
-    noTone(BUZZER_PIN);
+  int note = 0;                             // scream for 5 s: a fast up-and-down whoop
+  if (isOpen && now - openedAt < 5000) note = 1500 + ((now / 20) % 20) * 60;
+  if (note != lastNote) {                   // call tone() only when the note changes:
+    lastNote = note;                        // thousands of calls a second crash the ESP32
+    if (note) tone(BUZZER_PIN, note);
+    else noTone(BUZZER_PIN);
   }
 
   if (now - lastDraw >= 500) {              // the light number for tuning, twice a second

@@ -82,7 +82,7 @@ export default makeScene2D(exact(T.total, function* (view) {
     return toView(view, box.center.transformAsPoint(c.localToWorld()));
   };
   const ZOOM_AT = 1.1;
-  yield glimpse12(view, {from: 106, to: 108, match: 'server.handleClient();'}, lineCenter, 46, ZOOM_AT);
+  yield glimpse12(view, {from: 101, to: 103, match: 'server.handleClient();'}, lineCenter, 46, ZOOM_AT);
 
   yield* delay(0.1, h1.in());
   yield* until(ZOOM_AT + 0.3);

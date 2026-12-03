@@ -31,7 +31,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   const board = new BoardIcon({x: 250, y: 90, scale: 0.62});
   view.add(board.node());
   board.root().opacity(0);
-  const call = new Callout({label: TXT.label, at: [270, -150], to: [262, -60], size: 44});
+  const call = new Callout({label: TXT.label, at: [10, -30], to: [262, -60], size: 44});
   view.add(call.node());
 
   const cam = codeCam(view, [grid]);

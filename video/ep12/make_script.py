@@ -12,7 +12,12 @@ full-code glimpses, buzzer = shrill piezo + rings, no "subscribe" in narration, 
 Analogies (video/ANALOGIES.md): NEW phone hotspot (softAP), NEW restaurant menu where every dish has a number you
 call out (page buttons = links = commands), NEW order slip with a note (?c=red = the detail of the order);
 REUSED night guard doing rounds (loop + handleClient).
-Segment keys: id, vis, text (EN narration), tr (TR subtitle), dub (TR spoken, if different), sub, pad.
+Segment keys: id, vis, text (EN narration), tr (TR subtitle), dub (TR spoken, if different), sub, pad, real.
+v3 (4 Dec 2026, creator feedback): NO OLED (the kit's OLED came without soldered pins and is broken now) -> the page
+itself shows the last command ("command #3: green"), the Serial Monitor prints the address. The wiring is shown from
+straight above (b3d:wire_top), one wire at a time with big pin labels, plus a full wiring card to pause on
+(img:wiring). Cold open: "real": "C0" -> the creator's own phone clip footage/ep12/C0.mp4 replaces the 3D cold open
+when it exists (video/b3d/assemble.py); without it the 3D shots stay.
 """
 import json
 from pathlib import Path
@@ -35,8 +40,8 @@ s("s01", "b3d:open_tap", "I tap red on my phone... and the light on my desk turn
   "Telefonda kırmızıya dokunuyorum... ve masamdaki ışık kırmızı oluyor.")
 s("s02", "b3d:open_ring", "I tap ring, and it plays a doorbell. No app, no cable, no home Wi-Fi.",
   "Zile dokunuyorum, kapı zili çalıyor. Uygulama yok, kablo yok, ev interneti yok.")
-s("s03", "b3d:open_count", "And the little screen counts every command my phone sends.",
-  "Küçük ekran da telefonun gönderdiği her komutu sayıyor.")
+s("s03", "b3d:open_count", "And the page on my phone counts every command it sends.",
+  "Telefondaki sayfa da gönderdiği her komutu sayıyor.")
 s("s04", "b3d:open_orbit", "Today the board gets a remote control: your phone. And you don't add a single new part.",
   "Bugün kartın bir uzaktan kumandası oluyor: telefonunuz. Üstelik tek bir yeni parça bile eklemiyorsunuz.")
 
@@ -90,32 +95,52 @@ s("s13", "mc:page_template", "The page itself is a ready template in the sketch.
   "Sayfanın kendisi koddaki hazır bir şablon. Sadece yazıları ve renkleri değiştiriyorsunuz.")
 
 # ---- wiring: nothing new
-s("s14", "b3d:wire_same", "The circuit? It's already on your desk: the color LED from episode six, the screen and the "
-  "buzzer from episode ten.",
-  "Devre mi? Zaten masanızda: altıncı bölümün renkli LED'i, onuncu bölümün ekranı ve buzzer'ı.",
-  "Devre mi? Zaten masanızda: altıncı bölümün renkli LED'i, onuncu bölümün ekranı ve bazırı.")
-s("s15", "b3d:wire_rgb", "Red, green and blue legs on pins twenty-five, twenty-six and twenty-seven, each through "
-  "its resistor.",
-  "Kırmızı, yeşil ve mavi bacaklar yirmi beş, yirmi altı ve yirmi yedi numaralı pinlerde, her biri kendi "
-  "direncinden geçerek.")
+s("s14", "b3d:wire_same", "The circuit is tiny: the color LED from episode six and the buzzer from episode ten. "
+  "No screen this time.",
+  "Devre çok küçük: altıncı bölümün renkli LED'i ve onuncu bölümün buzzer'ı. Bu sefer ekran yok.",
+  "Devre çok küçük: altıncı bölümün renkli LED'i ve onuncu bölümün bazırı. Bu sefer ekran yok.")
+# v3: the wiring from straight above, one wire at a time (creator: "which pin goes where was never clear")
+s("s15", "b3d:wire_top", "Here it is from straight above. Today we only use the front breadboard.",
+  "İşte tam yukarıdan. Bugün sadece öndeki breadboard'u kullanıyoruz.",
+  "İşte tam yukarıdan. Bugün sadece öndeki breadbordu kullanıyoruz.")
+s("s15b", "b3d:wire_top", "First, a black wire from a GND pin to the blue line. That line is now ground for "
+  "everything.",
+  "Önce bir GND pininden mavi çizgiye siyah bir kablo. O çizgi artık her şeyin toprağı.",
+  "Önce bir Ge En De pininden mavi çizgiye siyah bir kablo. O çizgi artık her şeyin toprağı.")
+s("s15c", "b3d:wire_top", "The color LED: its longest leg gets a black wire to the blue line.",
+  "Renkli LED: en uzun bacağından mavi çizgiye siyah bir kablo.")
+s("s15d", "b3d:wire_top", "Each color leg gets a two hundred twenty ohm resistor across the middle gap. Then three "
+  "wires: red from pin twenty-five, green from twenty-six, blue from twenty-seven.",
+  "Her renk bacağına, ortadaki boşluğun üstünden iki yüz yirmi ohm'luk bir direnç. Sonra üç kablo: yirmi beşten "
+  "kırmızı, yirmi altıdan yeşil, yirmi yediden mavi.",
+  "Her renk bacağına, ortadaki boşluğun üstünden iki yüz yirmi omluk bir direnç. Sonra üç kablo: yirmi beşten "
+  "kırmızı, yirmi altıdan yeşil, yirmi yediden mavi.")
+s("s15e", "b3d:wire_top", "The buzzer: its plus leg gets a wire from pin thirty-two, its minus leg goes to the blue "
+  "line. Buzzer on a little board? Read its labels: S to thirty-two, GND to the blue line.",
+  "Buzzer: artı bacağına otuz iki numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Buzzer küçük bir kartın "
+  "üstündeyse yazılarına bakın: S otuz ikiye, GND mavi çizgiye.",
+  "Bazır: artı bacağına otuz iki numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Bazır küçük bir kartın "
+  "üstündeyse yazılarına bakın: Es otuz ikiye, Ge En De mavi çizgiye.")
+s("s15f", "img:wiring", "Building along? Pause here: these are all the connections.",
+  "Birlikte mi kuruyorsunuz? Burada durdurun: bütün bağlantılar bunlar.", pad=5.0)
 
 # ---- try it
-s("s16", "b3d:try_upload", "Upload, and the screen shows the address to open.",
-  "Yükleyin, ekran açmanız gereken adresi gösteriyor.")
+s("s16", "b3d:try_upload", "Upload, and the board opens its network. The Serial Monitor prints the address too.",
+  "Yükleyin, kart ağını açıyor. Seri port ekranı da adresi yazıyor.")
 s("s17", "b3d:try_join", "On the phone, open Wi-Fi settings and join the board's network with its password.",
   "Telefonda Wi-Fi ayarlarını açın ve şifresiyle kartın ağına bağlanın.")
 s("s18", "b3d:try_page", "Type the address in the browser, and there's your remote: four colors and a ring button.",
   "Adresi tarayıcıya yazın, işte kumandanız: dört renk ve bir zil düğmesi.")
-s("s19", "b3d:try_red", "Tap red: the link travels through the air, the helper sets the color, and the screen counts "
+s("s19", "b3d:try_red", "Tap red: the link travels through the air, the helper sets the color, and the page shows "
   "command number one.",
-  "Kırmızıya dokunun: bağlantı havadan gidiyor, yardımcı rengi ayarlıyor, ekran bir numaralı komutu sayıyor.")
+  "Kırmızıya dokunun: bağlantı havadan gidiyor, yardımcı rengi ayarlıyor, sayfa bir numaralı komutu gösteriyor.")
 s("s19b", "b3d:try_packet", "What really happens: the phone sends a tiny message through the air, the board reads it, "
   "changes the light, and sends the page back. All in a blink.",
   "Aslında olan şu: telefon havadan küçük bir mesaj gönderiyor, kart okuyor, ışığı değiştiriyor ve sayfayı "
   "geri gönderiyor. Hepsi bir göz kırpmasında.")
-s("s19c", "b3d:try_colors", "Green, blue, off. Every tap is a new command, and the counter on the screen keeps "
+s("s19c", "b3d:try_colors", "Green, blue, off. Every tap is a new command, and the counter on the page keeps "
   "going up.",
-  "Yeşil, mavi, kapalı. Her dokunuş yeni bir komut ve ekrandaki sayaç artmaya devam ediyor.")
+  "Yeşil, mavi, kapalı. Her dokunuş yeni bir komut ve sayfadaki sayaç artmaya devam ediyor.")
 s("s20", "b3d:try_ring", "Tap ring, and the buzzer plays two notes, like a doorbell.",
   "Zile dokunun, buzzer kapı zili gibi iki nota çalıyor.",
   "Zile dokunun, bazır kapı zili gibi iki nota çalıyor.")
@@ -138,10 +163,15 @@ s("s24", "mc:code_full", "The full code and the solution are in the lesson folde
   "control with your phone? Tell me in the comments.",
   "Tam kod ve çözüm aşağıdaki bağlantıdaki ders klasöründe. Siz telefonunuzla neyi kontrol ederdiniz? "
   "Yorumlarda yazın.")
-s("s25", "b3d:outro", "Next time, a weather station: temperature and humidity on the screen and on this very phone "
-  "page. See you there.",
-  "Bir dahaki sefere hava istasyonu: sıcaklık ve nem hem ekranda hem bu telefon sayfasında. Orada görüşürüz.",
+s("s25", "b3d:outro", "Next time, a weather station: temperature and humidity right on this phone page. See you "
+  "there.",
+  "Bir dahaki sefere hava istasyonu: sıcaklık ve nem tam bu telefon sayfasında. Orada görüşürüz.",
   pad=0.8)
+
+# v3: the creator's real clip replaces the 3D cold open when footage/ep12/C0.mp4 exists
+for _d in S:
+    if _d["id"] in ("s01", "s02", "s03"):
+        _d["real"] = "C0"
 
 # Creator 2026-11-25: the full code must stay on screen long enough to read/copy -> the code_full scene pages through
 # the sketch (about 24 lines a page, 4 s each) after the narration; this silent pad (music only) is that time.
@@ -161,9 +191,8 @@ TR_FIT = {
     "s12b": "Bazı bağlantılar, sipariş fişindeki not gibi bir ayrıntı taşır: Kalır soru işareti si eşittir red, "
             "hangi renk olduğunu söylüyor.",
     "s13": "Sayfa hazır bir şablon, sadece yazıları ve renkleri değiştirin.",
-    "s15": "Kırmızı, yeşil, mavi bacaklar yirmi beş, yirmi altı, yirmi yedide, dirençleriyle.",
     "s18": "Adresi yazın, işte kumanda: dört renk ve zil.",
-    "s19": "Kırmızıya dokunun: mesaj havadan gidiyor, renk değişiyor, ekran sayıyor.",
+    "s19": "Kırmızıya dokunun: mesaj havadan gidiyor, renk değişiyor, sayfa sayıyor.",
     "s23": "Sıra sizde: kırmızı, yeşil, maviyi üç kez yakan bir parti düğmesi ekleyin, yeni bir bağlantı ve "
            "yardımcıyla.",
 }
@@ -176,7 +205,7 @@ SCRIPT = {
     "subs_follow": "en",  # creator 2 Dec 2026: every subtitle language follows the ENGLISH audio (subs_en/)
     "episode": "ep12",
     "title": "Control Your ESP32 from Your Phone - No App, No Router",
-    "version": 2,
+    "version": 3,
     "draft": True,
     "lead_in": 0.8,
     "sting_after": "s03",

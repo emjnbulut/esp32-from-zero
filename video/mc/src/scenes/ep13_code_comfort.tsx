@@ -1,8 +1,8 @@
 /**
- * Ep13 s19 - "The face follows a simple rule: above twenty seven is hot, below
+ * Ep13 s19 (v3: the color LED instead of the face) - "The colors follow a simple rule: above twenty seven is hot, below
  * eighteen is cold, then damp or dry. Change the numbers to your taste."
  */
-import {Circle, Line, makeScene2D, Node, Rect, Txt} from '@motion-canvas/2d';
+import {Circle, makeScene2D, Node, Rect, Txt} from '@motion-canvas/2d';
 import {all, createRef, delay, easeOutBack, linear, useTime} from '@motion-canvas/core';
 import {addBackdrop, drift} from '../lib/backdrop';
 import {Headline} from '../lib/kinetic';
@@ -18,6 +18,8 @@ const L = [
   'if (humidity < 30) return "DRY";',
   'return "NICE";',
 ];
+
+const MOOD = ['#ff4b4b', '#3b82f6', '#a855f7', '#ffc83a', '#2fbf71'];
 
 export default makeScene2D(exact(T.total, function* (view) {
   const grid = addBackdrop(view);
@@ -41,19 +43,20 @@ export default makeScene2D(exact(T.total, function* (view) {
       <Txt text={'23 °C · 45 %'} fontFamily={FONT.code} fontWeight={800} fontSize={50} fill={C.bg} />
     </Rect>,
   );
-  const markRefs = L.map(() => createRef<Txt>());
+  // the LED color each line sets in showComfort(): red HOT, blue COLD, purple DAMP, yellow DRY, green NICE
+  const markRefs = L.map(() => createRef<Node>());
   L.forEach((_, i) =>
     view.add(
-      <Txt ref={markRefs[i]} x={MX} y={boxes[i].cy} text={i < 4 ? '✗' : '✓'} fontFamily={FONT.ui} fontWeight={900} fontSize={56} fill={i < 4 ? C.red : C.teal} opacity={0} />,
+      <Node ref={markRefs[i]} x={MX} y={boxes[i].cy} opacity={0}>
+        <Txt text={i < 4 ? '✗' : '✓'} fontFamily={FONT.ui} fontWeight={900} fontSize={56} fill={i < 4 ? C.red : C.teal} />
+        <Circle x={70} size={44} fill={MOOD[i]} shadowColor={MOOD[i]} shadowBlur={24} />
+      </Node>,
     ),
   );
   view.add(
     <Node ref={nice} x={CHX + 60} y={boxes[4].cy + 150} opacity={0} scale={0.4}>
-      <Circle x={-220} size={150} fill={'#ffd35c'} stroke={'#e6a800'} lineWidth={5}>
-        <Circle x={-28} y={-20} size={20} fill={'#3a2a00'} />
-        <Circle x={28} y={-20} size={20} fill={'#3a2a00'} />
-        <Line points={[[-36, 20], [-14, 40], [14, 40], [36, 20]]} stroke={'#3a2a00'} lineWidth={9} lineCap={'round'} lineJoin={'round'} />
-      </Circle>
+      {/* v3 (no OLED): the color LED glows green for NICE */}
+      <Circle x={-220} size={150} fill={'#2fbf71'} shadowColor={'#2fbf71'} shadowBlur={60} stroke={'#c9f7dc'} lineWidth={5} />
       <Txt x={60} text={'NICE'} fontFamily={FONT.ui} fontWeight={900} fontSize={130} fill={C.teal} />
     </Node>,
   );

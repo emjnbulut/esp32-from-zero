@@ -54,7 +54,7 @@ export default makeScene2D(exact(T.total, function* (view) {
     return toView(view, box.center.transformAsPoint(c.localToWorld()));
   };
   const ZOOM_AT = 1.0;
-  yield glimpse12(view, {from: 33, to: 46, match: LINKS[0]}, firstLine, 31, ZOOM_AT);
+  yield glimpse12(view, {from: 32, to: 46, match: LINKS[0]}, firstLine, 31, ZOOM_AT);
 
   phone.root().opacity(0);
   yield* delay(0.1, h1.in());

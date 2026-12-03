@@ -2,7 +2,7 @@
  "subs_follow": "en",
  "episode": "ep13",
  "title": "I Built a Weather Station You Can Check from Your Phone (ESP32 + DHT11)",
- "version": 2,
+ "version": 3,
  "draft": true,
  "lead_in": 0.8,
  "sting_after": "s03",
@@ -14,28 +14,31 @@
    "vis": "b3d:open_breathe",
    "text": "I breathe on this little blue box... and the humidity jumps from forty to ninety percent.",
    "tr": "Bu küçük mavi kutuya nefes veriyorum... ve nem yüzde kırktan doksana fırlıyor.",
-   "dub": "Bu küçük mavi kutuya nefes veriyorum... ve nem yüzde kırktan doksana fırlıyor."
+   "dub": "Bu küçük mavi kutuya nefes veriyorum... ve nem yüzde kırktan doksana fırlıyor.",
+   "real": "C0"
   },
   {
    "id": "s02",
    "vis": "b3d:open_phone",
    "text": "My phone shows the same numbers, and they update by themselves. No app, no router.",
    "tr": "Telefonum da aynı sayıları gösteriyor, üstelik kendiliğinden güncelleniyor. Uygulama yok, modem yok.",
-   "dub": "Telefonum da aynı sayıları gösteriyor, üstelik kendiliğinden güncelleniyor. Uygulama yok, modem yok."
+   "dub": "Telefonum da aynı sayıları gösteriyor, üstelik kendiliğinden güncelleniyor. Uygulama yok, modem yok.",
+   "real": "C0"
   },
   {
    "id": "s03",
    "vis": "b3d:open_orbit",
    "text": "One cheap sensor, one data wire, and three lines of code that do the real work.",
    "tr": "Ucuz bir sensör, tek bir veri kablosu ve asıl işi yapan üç satır kod.",
-   "dub": "Ucuz bir sensör, tek bir veri kablosu ve asıl işi yapan üç satır kod."
+   "dub": "Ucuz bir sensör, tek bir veri kablosu ve asıl işi yapan üç satır kod.",
+   "real": "C0"
   },
   {
    "id": "s04",
    "vis": "b3d:open_title",
-   "text": "Today we build a weather station for your room. The screen is from episode ten, the phone page from episode twelve.",
-   "tr": "Bugün odanız için bir hava istasyonu yapıyoruz. Ekran onuncu bölümden, telefon sayfası on ikinci bölümden.",
-   "dub": "Bugün odanız için bir hava istasyonu yapıyoruz. Ekran onuncu bölümden, telefon sayfası on ikinci bölümden."
+   "text": "Today we build a weather station for your room. The color LED is from episode six, the phone page from episode twelve.",
+   "tr": "Bugün odanız için bir hava istasyonu yapıyoruz. Renkli LED altıncı bölümden, telefon sayfası on ikinci bölümden.",
+   "dub": "Bugün odanız için bir hava istasyonu yapıyoruz. Renkli LED altıncı bölümden, telefon sayfası on ikinci bölümden."
   },
   {
    "id": "s05",
@@ -81,17 +84,24 @@
   },
   {
    "id": "s11",
-   "vis": "b3d:wire_keep",
-   "text": "Wiring. The screen stays on pins twenty one and twenty two, just like in episode ten.",
-   "tr": "Bağlantı. Ekran, onuncu bölümdeki gibi yirmi bir ve yirmi iki numaralı pinlerde kalıyor.",
-   "dub": "Bağlantı. Ekran, onuncu bölümdeki gibi yirmi bir ve yirmi iki numaralı pinlerde kalıyor."
+   "vis": "b3d:wire_top",
+   "text": "Here's the wiring from straight above. The color LED stays on the front breadboard, exactly like last episode: pins twenty-five, twenty-six and twenty-seven.",
+   "tr": "İşte bağlantılar, tam yukarıdan. Renkli LED, geçen bölümdeki gibi öndeki breadboard'da kalıyor: yirmi beş, yirmi altı ve yirmi yedi numaralı pinler.",
+   "dub": "İşte bağlantılar, tam yukarıdan. Renkli LED, geçen bölümdeki gibi öndeki breadbordda kalıyor: yirmi beş, yirmi altı ve yirmi yedi numaralı pinler."
   },
   {
    "id": "s12",
-   "vis": "b3d:wire_dht",
-   "text": "The module has three pins: plus to three point three volts, minus to ground, and out to pin four.",
-   "tr": "Modülün üç pini var: artı üç virgül üç volta, eksi toprağa, out da dört numaralı pine.",
-   "dub": "Modülün üç pini var: artı üç virgül üç volta, eksi toprağa, aut da dört numaralı pine."
+   "vis": "b3d:wire_top",
+   "text": "The DHT eleven goes on the back breadboard. Read the labels on its three pins: plus to three point three volts, minus to ground, and out to pin four.",
+   "tr": "DHT on bir arkadaki breadboard'a gidiyor. Üç pininin yazılarına bakın: artı üç virgül üç volta, eksi toprağa, out da dört numaralı pine.",
+   "dub": "De ha te on bir arkadaki breadborda gidiyor. Üç pininin yazılarına bakın: artı üç virgül üç volta, eksi toprağa, aut da dört numaralı pine."
+  },
+  {
+   "id": "s12b",
+   "vis": "b3d:wire_top",
+   "text": "Straight pins? Push it right in. Bent or short pins? Use three female-to-male wires from the kit.",
+   "tr": "Pinleri düz mü? Doğrudan takın. Eğri ya da kısa mı? Setteki üç dişi-erkek kabloyu kullanın.",
+   "dub": "Pinleri düz mü? Doğrudan takın. Eğri ya da kısa mı? Setteki üç dişi-erkek kabloyu kullanın."
   },
   {
    "id": "s13",
@@ -99,6 +109,14 @@
    "text": "The little resistor the data line needs is already on the module, so three wires are all it takes.",
    "tr": "Veri hattının ihtiyaç duyduğu küçük direnç modülün üstünde zaten var, yani üç kablo yetiyor.",
    "dub": "Veri hattının ihtiyaç duyduğu küçük direnç modülün üstünde zaten var, yani üç kablo yetiyor."
+  },
+  {
+   "id": "s13b",
+   "vis": "img:wiring",
+   "text": "Building along? Pause here: these are all the connections.",
+   "tr": "Birlikte mi kuruyorsunuz? Burada durdurun: bütün bağlantılar bunlar.",
+   "dub": "Birlikte mi kuruyorsunuz? Burada durdurun: bütün bağlantılar bunlar.",
+   "pad": 5.0
   },
   {
    "id": "s14",
@@ -131,17 +149,17 @@
   },
   {
    "id": "s18",
-   "vis": "b3d:oled_card",
-   "text": "On the screen: the temperature in big digits, the humidity under it, and a little face that smiles when the room feels nice.",
-   "tr": "Ekranda: büyük rakamlarla sıcaklık, altında nem ve oda rahat olduğunda gülümseyen küçük bir surat.",
-   "dub": "Ekranda: büyük rakamlarla sıcaklık, altında nem ve oda rahat olduğunda gülümseyen küçük bir surat."
+   "vis": "b3d:led_comfort",
+   "text": "The color LED tells you how the room feels at a glance: green is nice, red is hot, blue is cold, purple is damp, and yellow is dry.",
+   "tr": "Renkli LED odanın nasıl olduğunu bir bakışta söylüyor: yeşil rahat, kırmızı sıcak, mavi soğuk, mor nemli, sarı da kuru.",
+   "dub": "Renkli LED odanın nasıl olduğunu bir bakışta söylüyor: yeşil rahat, kırmızı sıcak, mavi soğuk, mor nemli, sarı da kuru."
   },
   {
    "id": "s19",
    "vis": "mc:code_comfort",
-   "text": "The face follows a simple rule: above twenty seven is hot, below eighteen is cold, then damp or dry. Change the numbers to your taste.",
-   "tr": "Surat basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. Sayıları zevkinize göre değiştirin.",
-   "dub": "Surat basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. Sayıları zevkinize göre değiştirin."
+   "text": "The colors follow a simple rule: above twenty seven is hot, below eighteen is cold, then damp or dry. Change the numbers to your taste.",
+   "tr": "Renkler basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. Sayıları zevkinize göre değiştirin.",
+   "dub": "Renkler basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. Sayıları zevkinize göre değiştirin."
   },
   {
    "id": "s20",
@@ -160,16 +178,16 @@
   {
    "id": "s22",
    "vis": "b3d:breathe_test",
-   "text": "Now breathe on it, and watch the humidity climb: forty, sixty, ninety percent. Give it a minute, and it slowly dries back down.",
-   "tr": "Şimdi nefes verin ve nemin tırmanışını izleyin: yüzde kırk, altmış, doksan. Bir dakika bekleyin, yavaş yavaş yeniden kuruyor.",
-   "dub": "Şimdi nefes verin ve nemin tırmanışını izleyin: yüzde kırk, altmış, doksan. Bir dakika bekleyin, yavaş yavaş yeniden kuruyor."
+   "text": "Now breathe on it, and watch the humidity climb on the phone: forty, sixty, ninety percent, and the light turns purple. Give it a minute, and it slowly dries back down.",
+   "tr": "Şimdi nefes verin ve telefonda nemin tırmanışını izleyin: yüzde kırk, altmış, doksan, ışık da mora dönüyor. Bir dakika bekleyin, yavaş yavaş yeniden kuruyor.",
+   "dub": "Şimdi nefes verin ve telefonda nemin tırmanışını izleyin: yüzde kırk, altmış, doksan, ışık da mora dönüyor. Bir dakika bekleyin, yavaş yavaş yeniden kuruyor."
   },
   {
    "id": "s23",
    "vis": "b3d:trouble_nan",
-   "text": "A common problem: the screen says no answer. Most of the time the data wire is not on pin four, or plus and minus are swapped.",
-   "tr": "Sık bir sorun: ekranda cevap yok yazıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile eksi yer değiştirmiştir.",
-   "dub": "Sık bir sorun: ekranda cevap yok yazıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile eksi yer değiştirmiştir."
+   "text": "A common problem: the page says no answer, and the light stays off. Most of the time the data wire is not on pin four, or plus and minus are swapped.",
+   "tr": "Sık bir sorun: sayfada cevap yok yazıyor ve ışık sönük kalıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile eksi yer değiştirmiştir.",
+   "dub": "Sık bir sorun: sayfada cevap yok yazıyor ve ışık sönük kalıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile eksi yer değiştirmiştir."
   },
   {
    "id": "s24",
@@ -191,7 +209,7 @@
    "text": "The full code and the solution are in the lesson folder, linked below. What's the humidity in your room right now? Tell me in the comments.",
    "tr": "Tam kod ve çözüm aşağıdaki bağlantıdaki ders klasöründe. Şu an odanızda nem kaç? Yorumlarda yazın.",
    "dub": "Tam kod ve çözüm aşağıdaki bağlantıdaki ders klasöründe. Şu an odanızda nem kaç? Yorumlarda yazın.",
-   "pad": 28.0
+   "pad": 22.0
   },
   {
    "id": "s27",

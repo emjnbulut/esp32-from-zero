@@ -508,7 +508,8 @@ def shot_spec(sh):
     if sid == "need_pc":          # the computer: straight push-in on the laptop, the three systems appear as named
         c, n = screen_frame()
         aim = c * 0.8 + BC * 0.2
-        camf = cam_path([(0, aim + n * 900 + V((0, 0, 120)), aim), (dur, aim + n * 560 + V((0, 0, 70)), aim)])
+        # 4 Dec: the old start (n * 900) sat outside the lit area -> ~5 s of black at the start of the shot
+        camf = cam_path([(0, aim + n * 700 + V((0, 0, 95)), aim), (dur, aim + n * 540 + V((0, 0, 66)), aim)])
         tw, tm, tl, ta = wt("windows"), wt("mac"), wt("linux"), wt("sixty")
 
         def st(t):

@@ -7,6 +7,11 @@ Phone page = Ep 12 softAP idea + <meta refresh>. Sketch: lessons/13-weather-stat
 Rules as Ep 10-14 v2 (>= half 3D, MC for the few code lines, readable full-code pages at the end, no "subscribe" in
 narration, comments question at the end).
 Analogies: NEW library = phrase book (registry row added 2 Dec); softAP + house number reused from Ep 12 (same words).
+v3 (4 Dec 2026, creator: the kit's OLED came unsoldered and broke; wiring was never readable): NO OLED. The color LED
+(Ep 6, GPIO 25/26/27) shows the comfort (green NICE, red HOT, blue COLD, purple DAMP, yellow DRY, off = no answer),
+the numbers are on the phone page + Serial Monitor. Wiring from straight above (b3d:wire_top) + a card (img:wiring);
+kit note: straight module pins go into the breadboard, otherwise the kit's female-to-male wires.
+Cold open "real": "C0" = the creator's phone clip footage/ep13/C0.mp4 when it exists (video/b3d/assemble.py).
 """
 import json
 from pathlib import Path
@@ -31,9 +36,9 @@ s("s02", "b3d:open_phone", "My phone shows the same numbers, and they update by 
   "Telefonum da aynı sayıları gösteriyor, üstelik kendiliğinden güncelleniyor. Uygulama yok, modem yok.")
 s("s03", "b3d:open_orbit", "One cheap sensor, one data wire, and three lines of code that do the real work.",
   "Ucuz bir sensör, tek bir veri kablosu ve asıl işi yapan üç satır kod.")
-s("s04", "b3d:open_title", "Today we build a weather station for your room. The screen is from episode ten, the phone "
-  "page from episode twelve.",
-  "Bugün odanız için bir hava istasyonu yapıyoruz. Ekran onuncu bölümden, telefon sayfası on ikinci bölümden.")
+s("s04", "b3d:open_title", "Today we build a weather station for your room. The color LED is from episode six, the "
+  "phone page from episode twelve.",
+  "Bugün odanız için bir hava istasyonu yapıyoruz. Renkli LED altıncı bölümden, telefon sayfası on ikinci bölümden.")
 
 # ---- the DHT11
 s("s05", "b3d:dht_cage", "This is the DHT eleven. Inside the blue cage there are two sensors: one for temperature, "
@@ -66,15 +71,26 @@ s("s10", "mc:ide_library", "In the Arduino IDE, open the library manager, search
   "Yunifayd sensörü sorarsa hepsini kur deyin.")
 
 # ---- wiring
-s("s11", "b3d:wire_keep", "Wiring. The screen stays on pins twenty one and twenty two, just like in episode ten.",
-  "Bağlantı. Ekran, onuncu bölümdeki gibi yirmi bir ve yirmi iki numaralı pinlerde kalıyor.")
-s("s12", "b3d:wire_dht", "The module has three pins: plus to three point three volts, minus to ground, and out to "
-  "pin four.",
-  "Modülün üç pini var: artı üç virgül üç volta, eksi toprağa, out da dört numaralı pine.",
-  "Modülün üç pini var: artı üç virgül üç volta, eksi toprağa, aut da dört numaralı pine.")
+s("s11", "b3d:wire_top", "Here's the wiring from straight above. The color LED stays on the front breadboard, "
+  "exactly like last episode: pins twenty-five, twenty-six and twenty-seven.",
+  "İşte bağlantılar, tam yukarıdan. Renkli LED, geçen bölümdeki gibi öndeki breadboard'da kalıyor: yirmi beş, "
+  "yirmi altı ve yirmi yedi numaralı pinler.",
+  "İşte bağlantılar, tam yukarıdan. Renkli LED, geçen bölümdeki gibi öndeki breadbordda kalıyor: yirmi beş, "
+  "yirmi altı ve yirmi yedi numaralı pinler.")
+s("s12", "b3d:wire_top", "The DHT eleven goes on the back breadboard. Read the labels on its three pins: plus to "
+  "three point three volts, minus to ground, and out to pin four.",
+  "DHT on bir arkadaki breadboard'a gidiyor. Üç pininin yazılarına bakın: artı üç virgül üç volta, eksi toprağa, "
+  "out da dört numaralı pine.",
+  "De ha te on bir arkadaki breadborda gidiyor. Üç pininin yazılarına bakın: artı üç virgül üç volta, eksi "
+  "toprağa, aut da dört numaralı pine.")
+s("s12b", "b3d:wire_top", "Straight pins? Push it right in. Bent or short pins? Use three female-to-male wires from "
+  "the kit.",
+  "Pinleri düz mü? Doğrudan takın. Eğri ya da kısa mı? Setteki üç dişi-erkek kabloyu kullanın.")
 s("s13", "b3d:wire_board", "The little resistor the data line needs is already on the module, so three wires are all "
   "it takes.",
   "Veri hattının ihtiyaç duyduğu küçük direnç modülün üstünde zaten var, yani üç kablo yetiyor.")
+s("s13b", "img:wiring", "Building along? Pause here: these are all the connections.",
+  "Birlikte mi kuruyorsunuz? Burada durdurun: bütün bağlantılar bunlar.", pad=5.0)
 
 # ---- code
 s("s14", "mc:code_create", "In code, one line creates the sensor: which pin, and which model. In setup, DHT dot begin "
@@ -96,13 +112,14 @@ s("s17", "mc:code_isnan", "Sometimes it doesn't answer at all. Then the value is
   "Bazen hiç cevap vermez. O zaman değer bir sayı değildir ve iz nan tam olarak bunu kontrol eder. Yanlış bir "
   "sıcaklık yerine cevap yok yazıyoruz.")
 
-# ---- screen card
-s("s18", "b3d:oled_card", "On the screen: the temperature in big digits, the humidity under it, and a little face "
-  "that smiles when the room feels nice.",
-  "Ekranda: büyük rakamlarla sıcaklık, altında nem ve oda rahat olduğunda gülümseyen küçük bir surat.")
-s("s19", "mc:code_comfort", "The face follows a simple rule: above twenty seven is hot, below eighteen is cold, then "
+# ---- comfort light (v3: the color LED instead of the OLED card)
+s("s18", "b3d:led_comfort", "The color LED tells you how the room feels at a glance: green is nice, red is hot, "
+  "blue is cold, purple is damp, and yellow is dry.",
+  "Renkli LED odanın nasıl olduğunu bir bakışta söylüyor: yeşil rahat, kırmızı sıcak, mavi soğuk, mor nemli, "
+  "sarı da kuru.")
+s("s19", "mc:code_comfort", "The colors follow a simple rule: above twenty seven is hot, below eighteen is cold, then "
   "damp or dry. Change the numbers to your taste.",
-  "Surat basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. "
+  "Renkler basit bir kurala uyuyor: yirmi yedinin üstü sıcak, on sekizin altı soğuk, sonra nemli ya da kuru. "
   "Sayıları zevkinize göre değiştirin.")
 
 # ---- phone page
@@ -118,16 +135,16 @@ s("s21", "mc:code_refresh", "One extra line in the page makes it reload itself e
   "gerekmiyor.")
 
 # ---- test
-s("s22", "b3d:breathe_test", "Now breathe on it, and watch the humidity climb: forty, sixty, ninety percent. Give it a "
-  "minute, and it slowly dries back down.",
-  "Şimdi nefes verin ve nemin tırmanışını izleyin: yüzde kırk, altmış, doksan. Bir dakika bekleyin, yavaş yavaş "
-  "yeniden kuruyor.")
+s("s22", "b3d:breathe_test", "Now breathe on it, and watch the humidity climb on the phone: forty, sixty, ninety "
+  "percent, and the light turns purple. Give it a minute, and it slowly dries back down.",
+  "Şimdi nefes verin ve telefonda nemin tırmanışını izleyin: yüzde kırk, altmış, doksan, ışık da mora dönüyor. "
+  "Bir dakika bekleyin, yavaş yavaş yeniden kuruyor.")
 
 # ---- common problems
-s("s23", "b3d:trouble_nan", "A common problem: the screen says no answer. Most of the time the data wire is not on "
-  "pin four, or plus and minus are swapped.",
-  "Sık bir sorun: ekranda cevap yok yazıyor. Çoğu zaman veri kablosu dört numaralı pinde değildir ya da artı ile "
-  "eksi yer değiştirmiştir.")
+s("s23", "b3d:trouble_nan", "A common problem: the page says no answer, and the light stays off. Most of the time the "
+  "data wire is not on pin four, or plus and minus are swapped.",
+  "Sık bir sorun: sayfada cevap yok yazıyor ve ışık sönük kalıyor. Çoğu zaman veri kablosu dört numaralı pinde "
+  "değildir ya da artı ile eksi yer değiştirmiştir.")
 s("s24", "b3d:trouble_heat", "Another one: the temperature reads a bit high. The board warms the air around it, so "
   "give the sensor a little distance. And the DHT eleven is a rough sensor: give or take two degrees.",
   "Bir diğeri: sıcaklık biraz yüksek çıkıyor. Kart etrafındaki havayı ısıtıyor, sensörü biraz uzağa koyun. Bir de "
@@ -145,11 +162,16 @@ s("s26", "mc:code_full", "The full code and the solution are in the lesson folde
 s("s27", "b3d:outro", "Next time, we turn bananas into a piano. See you there.",
   "Bir dahaki sefere muzları piyanoya çeviriyoruz. Orada görüşürüz.", pad=0.8)
 
+# v3: the creator's real clip replaces the 3D cold open when footage/ep13/C0.mp4 exists
+for _d in S:
+    if _d["id"] in ("s01", "s02", "s03"):
+        _d["real"] = "C0"
+
 # Full code must stay readable (creator 2026-11-25): pages after the narration, about 4 s per 24-line page.
-# weather_station.ino is ~150 lines -> 7 pages -> 28 s.
+# weather_station.ino v3 is ~120 lines -> 5 pages -> 20 s (+ margin).
 for _d in S:
     if _d["id"] == "s26":
-        _d["pad"] = 28.0
+        _d["pad"] = 22.0
 
 TR_FULL = {_d["id"]: _d["tr"] for _d in S}  # full TR subtitle (follows the English audio)
 
@@ -157,7 +179,7 @@ SCRIPT = {
     "subs_follow": "en",  # creator 2 Dec 2026: every subtitle language follows the ENGLISH audio (subs_en/)
     "episode": "ep13",
     "title": "I Built a Weather Station You Can Check from Your Phone (ESP32 + DHT11)",
-    "version": 2,
+    "version": 3,
     "draft": True,
     "lead_in": 0.8,
     "sting_after": "s03",

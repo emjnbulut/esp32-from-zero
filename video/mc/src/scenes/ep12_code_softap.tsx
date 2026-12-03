@@ -57,7 +57,7 @@ export default makeScene2D(exact(T.total, function* (view) {
   view.add(h1.node());
 
   const ZOOM_AT = 1.1;
-  yield glimpse12(view, {from: 95, to: 96, match: LINE}, () => toView(view, code.code().absolutePosition()), 56, ZOOM_AT);
+  yield glimpse12(view, {from: 88, to: 89, match: LINE}, () => toView(view, code.code().absolutePosition()), 56, ZOOM_AT);
 
   esp().scale(0.4).opacity(0);
   yield* all(esp().scale(0.75, 0.4, easeOutBack), esp().opacity(1, 0.3), delay(0.1, h1.in()));

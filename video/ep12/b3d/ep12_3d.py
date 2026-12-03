@@ -11,7 +11,11 @@ OLED screens exactly as lessons/12-phone-control/code/phone_remote/phone_remote.
 at (0,0), size-2 line at (0,28)): "open 192.168.4.1" / "READY", "command #N" / red|green|blue|off, "RING!";
 the challenge (challenge_party) adds "PARTY!" and flashes red, green, blue three times, 200 ms each.
 Ring = tone(1319, 180), delay(200), tone(1047, 300).
-Circuit = the Ep 10 layout + the RGB LED of the treasure Short (no PIR):
+v3 (4 Dec 2026, creator: the kit's OLED came unsoldered and broke; "which pin goes where was never clear"): NO OLED,
+no button, nothing on the back breadboard. The page shows the sketch's status line ("command #N: what"): the old screen
+values SCR_READY / SCR_CMD() are now that status ("ready" / "3-green") and pick the phone image "<page>@<status>".
+New shot wire_top: straight from above, parts and wires appear one by one on the spoken words, ESP32 pin names as big
+labels that stay. Circuit used: front breadboard only (below). The old Ep 10 layout notes stay for reference:
   Ep 10: B4e->B r+ 4 (3V3)  B5d->B r- 5 (GND)  OLED B34f..37f, B34j->r- 34, B35j->r+ 35  B17e->B36h green SCL (D22)
          B14e->B37g blue SDA (D21)  button B24/26 e,f; B13d->B24d yellow (D19); B26j->r- 26
          buzzer F30c(+)/F33c; F13i->F30a orange (D32); F5h->F l- 5 (GND); F33a->F l- 33
@@ -129,7 +133,7 @@ ensure_phone_screens()
 k = pbl.Kit(fps=FPS, engine="CYCLES" if "--cycles" in argv else "EEVEE")
 k.desk()
 F, B = k.boards()
-esp = k.esp32(hot={"3V3", "GND", "D21", "D22", "D19", "D32", "D25", "D26", "D27"})
+esp = k.esp32(hot={"GND", "D32", "D25", "D26", "D27"})
 usb = k.usb_cable()
 cam, tgt = k.camera(lens=50, fstop=10.0)
 oled = k.oled(B, (34, 35, 36, 37), "f")
@@ -168,7 +172,13 @@ PKT = p12.packet(k)
 k.lights(center=(0.045, -0.02, 0.0), key=2.2)
 k.glare(threshold=2.5)
 sc = k.scene
-IMG = {s: bpy.data.images.load(os.path.join(PHONE_DIR, s + ".png"), check_existing=True) for s in PS.STATES}
+class _LazyImages(dict):  # 432 phone states (v3 status line): load each only when a shot needs it
+    def __missing__(self, s):
+        self[s] = bpy.data.images.load(os.path.join(PHONE_DIR, s + ".png"), check_existing=True)
+        return self[s]
+
+
+IMG = _LazyImages()
 
 TAGS = {}
 
@@ -212,9 +222,9 @@ tag("norouter", "no router needed", ROUTER["top"], "#ff6b6b", lift=8)
 tag("hotspot", "like a phone hotspot", PTOP, "#ffd166", lift=8)
 tag("addr", "192.168.4.1", ESPC, "#ffd166", lift=34)
 tag("ep6", "Ep 6", LED, "#ff6b8b", lift=10)
-tag("ep10_oled", "Ep 10", OC + Vector((0, 4, 0)), "#2dd4bf", lift=12)
+tag("noscreen", "no screen needed", ESPC, "#ff6b6b", lift=26)
 tag("ep10_bz", "Ep 10", BZ, "#ff8a2a", lift=10)
-tag("nonew", "no new parts", OC + Vector((0, 4, 0)), "#2dd4bf", lift=16)
+tag("nonew", "no new parts", LED, "#2dd4bf", lift=16)
 tag("remote", "the remote: your phone", PTOP, "#ffd166", lift=6)
 tag("leg_r", "red  F 22b", F.hole(22, "b") + Vector((0, 0, 4)), "#ff6b6b", lift=12)
 tag("leg_g", "green  F 24b", F.hole(24, "b") + Vector((0, 0, 4)), "#2fbf71", lift=16)
@@ -230,6 +240,31 @@ tag("ringbtn", "ring button", tapw("ring"), "#f59e0b", lift=6)
 tag("newlink", "new link: /party", tapw("party"), "#ffd166", lift=6)
 tag("newhelper", "new helper: handleParty()", ESPC, "#2dd4bf", lift=20)
 tag("ip_phone", "192.168.4.1", tapw("addr"), "#2fbf71", lift=6)
+tag("serial", "Serial Monitor: http://192.168.4.1", ESPC, "#ffd166", lift=30)
+tag("status", "the page counts: command #N", tapw("red") + (PHONE["world"](0.5, 0.21) - tapw("red")), "#7fe8de", lift=6)
+
+# ---- v3 wire_top: pin labels seen from straight above (the leader goes sideways, not up into the camera)
+TOP = {}
+
+
+def top_tag(name, text, at, color, dx=0.0, dy=-14.0, size=1.0):
+    tg = tag(name, text, at, color, lift=0.0)
+    tg["top"] = Vector(at) + Vector((dx, dy, 0))
+    tg["lift"] = 0.0
+    TOP[name] = size
+    return tg
+
+
+top_tag("p_gnd", "GND pin", F.hole(5, "j"), "#cbd5e1", dx=-6, dy=16)
+top_tag("p_d25", "D25", F.hole(11, "j"), "#ff6b6b", dx=-2, dy=16)
+top_tag("p_d26", "D26", F.hole(10, "j"), "#2fbf71", dx=-10, dy=24)
+top_tag("p_d27", "D27", F.hole(9, "j"), "#5b9cff", dx=-18, dy=32)
+top_tag("p_d32", "D32", F.hole(13, "j"), "#ff8a2a", dx=6, dy=24)
+top_tag("t_blue", "blue line = GND", F.rail(18, "l", "-"), "#5b9cff", dx=0, dy=-12)
+top_tag("t_long", "longest leg", F.hole(23, "b"), "#e2e8f0", dx=4, dy=-16)
+top_tag("t_res", "220 Ω across the gap", (F.hole(22, "e") + F.hole(25, "f")) / 2, "#e9bd55", dx=24, dy=0)
+top_tag("t_plus", "+  (module: S)", F.hole(30, "c"), "#ff8a2a", dx=-4, dy=-18)
+top_tag("t_minus", "−  (module: GND)", F.hole(33, "c"), "#cbd5e1", dx=10, dy=-14)
 
 # ======================================================================= helpers
 PARTS = {"oled": oled["group"], "button": btn["group"], "buzzer": bz["group"], "rgb": rgb["group"]}
@@ -238,8 +273,9 @@ for n, r in RES.items():
 press_obj = btn["press"]
 PRESS_Z = press_obj.location.z
 BASE_Z = {n: g.location.z for n, g in PARTS.items()}
-ALL_P = set(PARTS)
-ALL_W = {n: 1.0 for n in W}
+ALL_P = {"buzzer", "rgb", "res_r", "res_g", "res_b"}  # v3: no OLED, no button
+FRONT_W = ["bz_gnd1", "rgb_k", "rgb_r", "rgb_g", "rgb_b", "bz", "bz_gnd2"]
+ALL_W = {n: 1.0 for n in FRONT_W}
 COL = {"red": (1, 0, 0), "green": (0, 1, 0), "blue": (0, 0, 1), "off": (0, 0, 0)}
 STATE = {"anchor": BZ}
 V = Vector
@@ -284,19 +320,12 @@ def fade(t, t0, t1, ramp=0.25):
     return smooth((t - t0) / ramp) * (1 - smooth((t - t1) / ramp))
 
 
-def show(top, big):
-    """the sketch's show(): textSize(1) at (0,0), textSize(2) at (0,28)"""
-    s = Screen()
-    s.text(0, 0, top, 1)
-    s.text(0, 28, big, 2)
-    return s
-
-
-SCR_READY = show("open 192.168.4.1", "READY")
+# v3: no OLED. The "screen" values are now the page's status line (phone image "<page>@<status>")
+SCR_READY = "ready"
 
 
 def SCR_CMD(n, what):
-    return show("command #%d" % n, what)
+    return "%d-%s" % (n, what.lower().strip("!"))
 
 
 def cam_path(keys):
@@ -413,7 +442,10 @@ def shot_spec(sh):
         press_obj.location.z = PRESS_Z
         set_usb(pull)
         set_pwr(pwr)
-        k.set_screen(scr)
+        k.set_screen(None)  # v3: no OLED
+        status = scr if isinstance(scr, str) else "ready"
+        if phone.startswith("page") and "@" not in phone:
+            phone = phone + "@" + status
         rgb["set"](led, 1.0 if any(led) else 0.0)
         STATE["anchor"] = BZ
         set_rings(t, beeps)
@@ -463,11 +495,12 @@ def shot_spec(sh):
         cs = [Cmd(-0.4, "blue", 3), Cmd(wt("command") - 0.75, "green", 4), Cmd(wt("sends") - 0.75, "red", 5)]
         for c in cs[1:]:
             sfx.append((c.t, "tap"))
-        camf = cam_path([(0, OC + V((-10, -46, 40)), OC + V((-3, 0, 0))), (dur, OC + V((0, -36, 32)), OC + V((0, 0, 0)))])
+        camf = cam_path([(0, *phone_cam(250, -34, 14)), (dur, *phone_cam(222, -20, 10))])  # v3: the page counts
 
         def st(t):
-            led, scr, _, _, _ = apply_cmds(t, cs, scr0=SCR_CMD(2, "RING!"))
-            base_state(t, scr, led=led)
+            led, scr, pressed, _, _ = apply_cmds(t, cs, scr0=SCR_CMD(2, "RING!"))
+            base_state(t, scr, led=led, phone="page_" + pressed if pressed else "page", board_rip=0.2)
+            taps_dot(t, cs)
         return camf, st, sfx
 
     if sid == "open_orbit":
@@ -547,13 +580,13 @@ def shot_spec(sh):
 
     # ---------------- the circuit
     if sid == "wire_same":
-        tled, tscr, tbz = wt("LED"), wt("screen"), wt("buzzer")
+        tled, tscr, tbz = wt("LED"), wt("screen"), wt("buzzer")  # "No screen this time."
         camf = cam_path([(0, V((20, -240, 220)), V((25, -10, 5))), (dur, V((25, -210, 200)), V((27, -8, 6)))])
 
         def st(t):
             base_state(t, SCR_READY, show_phone=False)
             TAGS["ep6"]["set"](fade(t, tled - 0.1, dur), 1.0)
-            TAGS["ep10_oled"]["set"](fade(t, tscr - 0.1, dur), 1.0)
+            TAGS["noscreen"]["set"](fade(t, tscr - 0.2, dur), 1.0)
             TAGS["ep10_bz"]["set"](fade(t, tbz - 0.1, dur), 1.0)
         return camf, st, sfx
 
@@ -573,16 +606,67 @@ def shot_spec(sh):
             TAGS["res"]["set"](fade(t, tres - 0.4, dur), 1.0)
         return camf, st, sfx
 
+    # ---------------- v3: the wiring from straight above, one step per sentence
+    if sid == "wire_top":
+        seg_t = {x: SEGS[x]["start"] - sh["start"] for x in sh["segs"]}
+
+        def wseg(word, seg, n=0):
+            return word_t(sh, word, n, seg=seg)
+        t_gnd = wseg("black", "s15b")
+        t_led, t_long = wseg("LED", "s15c"), wseg("black", "s15c")
+        t_res = wseg("resistor", "s15d")
+        t_r, t_g, t_b = wseg("red", "s15d"), wseg("green", "s15d"), wseg("blue", "s15d")
+        t_bz, t_32, t_min = wseg("buzzer", "s15e"), wseg("thirty", "s15e"), wseg("minus", "s15e")
+        t_mod = wseg("board", "s15e")
+        mid = (F.hole(5, "j") + F.hole(33, "a")) / 2 + V((0, 2, 0))
+        camf = cam_path([(0, mid + V((0, -1.0, 175)), mid), (dur, mid + V((0, -1.0, 162)), mid)])  # straight down
+
+        def drawn(t, t0, span=0.8):
+            return smooth((t - t0) / span)
+
+        def st(t):
+            parts = set()
+            if t >= t_led - 0.3:
+                parts.add("rgb")
+            if t >= t_res - 0.3:
+                parts |= {"res_r", "res_g", "res_b"}
+            if t >= t_bz - 0.3:
+                parts.add("buzzer")
+            wires = {"bz_gnd1": drawn(t, t_gnd), "rgb_k": drawn(t, t_long), "rgb_r": drawn(t, t_r),
+                     "rgb_g": drawn(t, t_g), "rgb_b": drawn(t, t_b), "bz": drawn(t, t_32), "bz_gnd2": drawn(t, t_min)}
+            base_state(t, SCR_READY, parts=parts, wires=wires, show_phone=False)
+            for n, t0 in (("rgb", t_led), ("res_r", t_res), ("res_g", t_res), ("res_b", t_res), ("buzzer", t_bz)):
+                PARTS[n].location.z = BASE_Z[n] + 14 * (1 - smooth((t - t0 + 0.3) / 0.5))  # drops in
+            on = lambda t0: smooth((t - t0 + 0.1) / 0.3)  # noqa: E731
+            TAGS["p_gnd"]["set"](on(t_gnd), 1.35)
+            TAGS["t_blue"]["set"](on(t_gnd + 0.6) * (1 - smooth((t - t_led) / 0.3)), 1.2)
+            TAGS["t_long"]["set"](on(t_long - 0.6) * (1 - smooth((t - t_res + 0.2) / 0.3)), 1.2)
+            TAGS["t_res"]["set"](on(t_res) * (1 - smooth((t - t_r + 0.1) / 0.3)), 1.2)
+            TAGS["p_d25"]["set"](on(t_r), 1.35)
+            TAGS["p_d26"]["set"](on(t_g), 1.35)
+            TAGS["p_d27"]["set"](on(t_b), 1.35)
+            TAGS["p_d32"]["set"](on(t_32), 1.35)
+            TAGS["t_plus"]["set"](on(t_32 - 0.2) * (1 - smooth((t - dur + 0.2) / 0.3)), 1.2)
+            TAGS["t_minus"]["set"](on(t_min), 1.2)
+            if t >= t_mod:
+                TAGS["t_plus"]["text"] = "S → D32"
+                TAGS["t_minus"]["text"] = "GND → blue line"
+        return camf, st, sfx
+
     # ---------------- try it
-    if sid == "try_upload":
-        tscr = wt("screen")
+    if sid == "try_upload":  # v3: no screen; the network ripples out, the Serial Monitor line as a label
+        topen, tser = wt("opens"), wt("Serial")
         sfx += [(0.25, "plug")]
-        camf = cam_path([(0, V((-10, -170, 140)), (OC + V(( -60, 0, 0)))), (dur, OC + V((-6, -48, 42)), OC + V((-2, 0, 0)))])
+        camf = cam_path([(0, V((-10, -170, 140)), ESPC + V((-10, 0, 0))), (dur, ANT + V((-24, -86, 70)), ANT + V((0, 0, 4)))])
 
         def st(t):
             on = t >= 0.3
-            base_state(t, SCR_READY if t >= tscr else (Screen() if on else None), pull=1 - smooth((t - 0.05) / 0.3),
-                       pwr=on, show_phone=False)
+            base_state(t, SCR_READY, pull=1 - smooth((t - 0.05) / 0.3), pwr=on, show_phone=False,
+                       board_rip=0.6 if t >= topen - 0.2 else 0.0)
+            TAGS["net"]["text"] = "Wi-Fi: PinByPin-ESP32"
+            move_tag("net", ANT)
+            TAGS["net"]["set"](fade(t, topen, dur), 1.0)
+            TAGS["serial"]["set"](fade(t, tser - 0.2, dur), 1.1)
         return camf, st, sfx
 
     if sid == "try_join":
@@ -627,7 +711,7 @@ def shot_spec(sh):
         c.events(sfx, beeps)
         tcount = wt("counts")
         camf = cam_path([(0, DESK_P + V((40, 40, -20)), DESK_Q + V((10, 0, 0))), (c.arrive - 0.6, DESK_P, DESK_Q),
-                         (tcount - 0.6, V((80, -200, 140)), V((35, -10, 16))), (dur, OC + V((-10, -70, 60)), OC + V((-2, -4, 0)))])
+                         (tcount - 0.6, *phone_cam(250, -30, 12)), (dur, *phone_cam(228, -18, 8))])
         return camf, lambda t: cmd_state(t, [c], SCR_READY), sfx
 
     if sid == "try_packet":
@@ -676,7 +760,7 @@ def shot_spec(sh):
             c.events(sfx, beeps)
         tcnt = wt("counter")
         camf = cam_path([(0, DESK_P + V((30, 40, -15)), DESK_Q), (tcnt - 1.2, DESK_P + V((10, 50, -15)), DESK_Q + V((-5, 0, 0))),
-                         (dur, V((60, -170, 140)), OC + V((-10, -25, 0)))])
+                         (dur, *phone_cam(240, -26, 10))])
         return camf, lambda t: cmd_state(t, cs, SCR_CMD(1, "red"), led0=COL["red"]), sfx
 
     if sid == "try_ring":
@@ -752,7 +836,7 @@ def shot_spec(sh):
         camf = orbit(V((78, -25, 0)), 345, 230, -72, -118, dur, lift_target=16.0)
 
         def st(t):
-            base_state(t, show("see you in", "ep 13"), led=COL["blue"], board_rip=0.25)
+            base_state(t, SCR_CMD(6, "blue"), led=COL["blue"], board_rip=0.25)
         return camf, st, sfx
 
     raise KeyError("no spec for shot " + sid)
@@ -761,12 +845,12 @@ def shot_spec(sh):
 # ======================================================================= render
 os.makedirs(OUT, exist_ok=True)
 sc.render.image_settings.file_format = "PNG"
-FSTOP = {"open_count": 22.0, "try_upload": 16.0, "wifi_rings": 16.0}
+FSTOP = {"open_count": 22.0, "try_upload": 16.0, "wifi_rings": 16.0, "wire_top": 40.0}
 DEFAULT_FSTOP = 18.0  # board and phone sit at different depths: keep both readable
 # camera grammar (creator 2 Dec: "the 3D scenes always move by rotating"): one distinct move per shot, orbit only for
 # the opening hero shot and the outro (video/b3d/camgrammar.py)
 STYLE = {"open_tap": "push", "open_ring": "keep", "open_count": "lock", "open_orbit": "orbit",
-         "wifi_rings": "cut", "wifi_hotspot": "cut", "wifi_join": "cut", "wire_same": "lock", "wire_rgb": "push",
+         "wifi_rings": "cut", "wifi_hotspot": "cut", "wifi_join": "cut", "wire_same": "lock", "wire_rgb": "push", "wire_top": "lock",
          "try_upload": "cut", "try_join": "lock", "try_page": "push", "try_red": "cut", "try_packet": "truck",
          "try_colors": "cut", "try_ring": "keep", "trouble_nointernet": "push", "trouble_password": "lock",
          "trouble_address": "truck", "challenge": "push", "outro": "orbit"}

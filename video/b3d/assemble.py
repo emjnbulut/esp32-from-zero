@@ -7,6 +7,10 @@ A run = consecutive segments with the same "vis". It lasts from its first segmen
 the next run's start (the episode end for the last), the same cut points ep10_3d.py uses for its shots.
   b3d:<id>  -> <ep>/b3d/build/shots/<id>/f_*.png, labels drawn by overlay.py into shots_ov/<id>/ (cached)
   mc:<id>   -> video/mc/output/<id>.mp4
+  img:<id>  -> <ep>/build/cards/<id>.png (a still card, e.g. the full wiring list to pause on; slow 2 % push-in)
+  "real": "<clip>" on a segment -> footage/<ep>/<clip>.mp4 replaces that segment's vis when the file exists (the
+            creator's own phone clip, e.g. the cold open); consecutive segments with the same clip = one run, and the
+            3D sound effects inside that run are dropped (the clip shows the real thing; its own sound is not used)
 A run that is too short is padded with its last frame, a long one is trimmed. Missing sources -> dark placeholder
 with the run name, so the cut can be checked before everything is rendered.
 Then tools/build.py <ep> audio (mixes build/sfx.wav under the narration), subs, compose (bumpers, final mp4).
@@ -30,6 +34,10 @@ def runs(ep: Path):
     out = []
     for s in script["segments"]:
         st = sch["segments"][s["id"]]["start"]
+        vis = s["vis"]
+        if s.get("real") and (ROOT / "footage" / ep.name / (s["real"] + ".mp4")).exists():
+            vis = "real:" + s["real"]
+        s = dict(s, vis=vis)
         if out and out[-1]["vis"] == s["vis"]:
             out[-1]["segs"].append(s["id"])
             continue
@@ -46,6 +54,12 @@ def source(ep: Path, r):
         d = ep / "b3d" / "build" / "shots" / name
         frames = sorted(d.glob("f_*.png")) if d.exists() else []
         return ("frames", d, len(frames)) if frames else None
+    if kind == "real":
+        f = ROOT / "footage" / ep.name / (name + ".mp4")
+        return ("mp4", f, 0) if f.exists() else None
+    if kind == "img":
+        f = ep / "build" / "cards" / (name + ".png")
+        return ("img", f, 0) if f.exists() else None
     if kind in ("mc", "ide"):  # "ide:" = Motion Canvas re-drawn Arduino IDE screens (Arduino Made Simple)
         out = ROOT / "video" / "mc" / "output"
         # Ep11+ scenes carry an episode prefix (ep11_code_read.mp4); Ep10's do not (code_read.mp4);
@@ -113,6 +127,10 @@ def piece(ep: Path, r, i, tmp: Path) -> Path:
         lead = max(0.0, sh["start"] - r["start"]) if sh else 0.0
         hold = f"tpad=start_mode=clone:start_duration={lead:.3f}," if lead > 0.01 else ""
         cmd = ["-framerate", str(FPS), "-i", str(d / "f_%04d.png"), "-vf", hold + fit]
+    elif src[0] == "img":
+        cmd = ["-loop", "1", "-framerate", str(FPS), "-i", str(src[1]), "-vf",
+               fit.replace(",format=yuv420p", f",scale=w='trunc(1920*(1+0.02*t/{dur:.3f})/2)*2':h=-2:eval=frame:"
+                                              f"flags=bicubic,crop=1920:1080,format=yuv420p")]
     else:
         # Arduino Made Simple: a slow push-in (default 3 % per clip) so 2D screens never sit completely still
         script = json.loads((ep / "script.json").read_text(encoding="utf-8"))
@@ -297,6 +315,8 @@ SFX = {
 def sfx(ep: Path, duration: float):
     p = ep / "b3d" / "build" / "shots.json"
     events = [e for sh in json.loads(p.read_text()) for e in sh["sfx"]] if p.exists() else []
+    real = [(r["start"], r["end"]) for r in runs(ep)[0] if r["vis"].startswith("real:")]
+    events = [e for e in events if not any(a <= e["t"] < b for a, b in real)]  # the real clip replaces those shots
     buf = np.zeros(int((duration + 2) * SR), np.float32)
     unknown = set()
     for e in events:

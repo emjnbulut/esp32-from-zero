@@ -8,7 +8,7 @@ Original language: English. Category: Education.
 
 Control Your ESP32 from Your Phone - No App, No Router | ESP32 From Zero #12
 
-Control your ESP32 from your phone, with no app, no cable and no home Wi-Fi: the board opens its own little network (like the hotspot on your phone), your phone joins it, and a tiny web page on the board becomes your remote. You'll meet softAP, a web page where every button is a link (like a restaurant menu with numbered dishes), the server.on() helpers that answer each link, the note after the question mark (like a note on an order slip) read with server.arg(), and a loop that keeps checking for knocks like a night guard. No new parts: it uses the color LED from episode 6 and the screen and buzzer from episode 10. Plus: the common problems ("no internet" and the password length), and your turn: add a party button.
+Control your ESP32 from your phone, with no app, no cable and no home Wi-Fi: the board opens its own little network (like the hotspot on your phone), your phone joins it, and a tiny web page on the board becomes your remote. You'll meet softAP, a web page where every button is a link (like a restaurant menu with numbered dishes), the server.on() helpers that answer each link, the note after the question mark (like a note on an order slip) read with server.arg(), and a loop that keeps checking for knocks like a night guard. No new parts and no screen: just the color LED from episode 6 and the buzzer from episode 10, wired step by step from straight above, with a full wiring card to pause on. Plus: the common problems ("no internet" and the password length), and your turn: add a party button.
 
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Previous episode: https://youtu.be/g_RVr4su9hI
@@ -36,7 +36,7 @@ Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Acce
 
 ESP32'yi Telefonundan Kontrol Et - Uygulama Yok, Modem Yok | ESP32 From Zero #12
 
-ESP32'yi telefonundan kontrol et: uygulama yok, kablo yok, ev Wi-Fi'ı yok. Kart kendi küçük ağını açıyor (telefonundaki kişisel erişim noktası gibi), telefonun ona bağlanıyor ve kartın içindeki minik bir web sayfası uzaktan kumandan oluyor. softAP ile, her düğmesi bir bağlantı olan bir web sayfasıyla (numaralı yemekleri olan bir restoran menüsü gibi), her bağlantıya cevap veren server.on() yardımcılarıyla, soru işaretinden sonraki notla (sipariş fişindeki not gibi) ve server.arg() ile okunmasıyla, kapıyı çalan var mı diye bakan bir bekçi gibi loop ile tanışacaksın. Yeni parça yok: 6. bölümdeki renkli LED ile 10. bölümdeki ekran ve buzzer yeterli. Ayrıca: yaygın sorunlar ("internet yok" uyarısı ve şifre uzunluğu) ve sıra sende: bir parti düğmesi ekle.
+ESP32'yi telefonundan kontrol et: uygulama yok, kablo yok, ev Wi-Fi'ı yok. Kart kendi küçük ağını açıyor (telefonundaki kişisel erişim noktası gibi), telefonun ona bağlanıyor ve kartın içindeki minik bir web sayfası uzaktan kumandan oluyor. softAP ile, her düğmesi bir bağlantı olan bir web sayfasıyla (numaralı yemekleri olan bir restoran menüsü gibi), her bağlantıya cevap veren server.on() yardımcılarıyla, soru işaretinden sonraki notla (sipariş fişindeki not gibi) ve server.arg() ile okunmasıyla, kapıyı çalan var mı diye bakan bir bekçi gibi loop ile tanışacaksın. Yeni parça ve ekran yok: sadece 6. bölümdeki renkli LED ile 10. bölümdeki buzzer, tam tepeden adım adım bağlanıyor; durdurup bakabileceğin tam bir bağlantı kartıyla. Ayrıca: yaygın sorunlar ("internet yok" uyarısı ve şifre uzunluğu) ve sıra sende: bir parti düğmesi ekle.
 
 Yeni misin? Bölüm 1'den başla: https://youtu.be/RyR4OEA7ESA
 Önceki bölüm: https://youtu.be/g_RVr4su9hI
@@ -62,7 +62,7 @@ Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Acce
 
 ## Tags
 
-ESP32 web server, ESP32 control from phone, ESP32 softAP, ESP32 access point, ESP32 WiFi, ESP32 no router, ESP32 WebServer library, ESP32 control LED from phone, ESP32 RGB LED web, ESP32 buzzer web, ESP32 phone remote, ESP32 hotspot, ESP32 without internet, ESP32 project, ESP32 projects for beginners, ESP32 for beginners, ESP32 tutorial, ESP32 From Zero, ESP32 starter kit, ESP32 Arduino IDE, ESP32 OLED
+ESP32 web server, ESP32 control from phone, ESP32 softAP, ESP32 access point, ESP32 WiFi, ESP32 no router, ESP32 WebServer library, ESP32 control LED from phone, ESP32 RGB LED web, ESP32 buzzer web, ESP32 phone remote, ESP32 hotspot, ESP32 without internet, ESP32 project, ESP32 projects for beginners, ESP32 for beginners, ESP32 tutorial, ESP32 From Zero, ESP32 starter kit, ESP32 Arduino IDE
 
 
 ## Upload checklist

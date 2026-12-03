@@ -4,7 +4,7 @@
  "segments": {
   "s01": "Toco rojo y la luz se pone roja.",
   "s02": "Toco ring, suena el timbre. Sin app, cable ni Wi-Fi.",
-  "s03": "La pantalla cuenta los comandos.",
+  "s03": "La página del celular cuenta cada comando.",
   "s04": "Hoy la placa tiene control, tu celular. Sin piezas nuevas.",
   "s05": "El ESP32 trae Wi-Fi. La antena es esta línea en zigzag.",
   "s06": "Lo normal es entrar al router. Hoy la placa abre su propia red, como el hotspot del celular.",
@@ -18,12 +18,17 @@
   "s12c": "Lo lee con server arg c y elige el color con if, como en el episodio seis.",
   "s12d": "Luego devuelve la página, y el control sigue ahí.",
   "s13": "La página es una plantilla lista. Solo cambias etiquetas y colores.",
-  "s14": "El circuito ya está en tu mesa, LED del seis, pantalla y zumbador del diez.",
-  "s15": "Rojo, verde y azul, pines veinticinco, veintiséis y veintisiete, con resistencia.",
-  "s16": "Sube, y la pantalla da la dirección.",
+  "s14": "Circuito pequeño, el LED de color del seis y el zumbador del diez. Sin pantalla.",
+  "s15": "Aquí, desde arriba. Hoy solo la protoboard de adelante.",
+  "s15b": "Primero, cable negro de un GND a la línea azul, la tierra de todo.",
+  "s15c": "LED: pata larga, cable negro a la línea azul.",
+  "s15d": "Cada pata, resistencia de doscientos veinte ohmios en el hueco. Tres cables, rojo veinticinco, verde veintiséis, azul veintisiete.",
+  "s15e": "Zumbador: pata más al pin treinta y dos, pata menos a la línea azul. En placa pequeña: S al treinta y dos, GND a la línea azul.",
+  "s15f": "¿Armando? Pausa, son las conexiones.",
+  "s16": "Sube, y la placa abre su red. El Serial Monitor da la dirección.",
   "s17": "Entra al Wi-Fi de la placa con la clave.",
   "s18": "Escribe la dirección y sale el control, con cuatro colores y ring.",
-  "s19": "Toca rojo, viaja el enlace, cambia el color, y la pantalla cuenta uno.",
+  "s19": "Toca rojo, viaja el enlace, cambia el color, y la página dice comando uno.",
   "s19b": "En realidad, el celular manda un mensaje, la placa lo lee, cambia la luz y devuelve la página.",
   "s19c": "Verde, azul, apagar. Cada toque es un comando, el contador sube.",
   "s20": "Toca ring, y el zumbador suena dos notas.",
@@ -32,6 +37,6 @@
   "s22b": "Escribe solo los números, sin www ni https.",
   "s23": "Tu turno, botón fiesta que parpadee los tres colores. Un enlace, un ayudante.",
   "s24": "Código y solución en la carpeta, abajo. ¿Qué controlarías con tu celular? Cuéntame.",
-  "s25": "La próxima, estación del clima, en la pantalla y en esta página. ¡Nos vemos!"
+  "s25": "La próxima, estación del clima, temperatura y humedad en la página. ¡Nos vemos!"
  }
 }

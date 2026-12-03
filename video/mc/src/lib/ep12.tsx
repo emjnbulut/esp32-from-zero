@@ -72,7 +72,9 @@ export class Phone {
             <Txt ref={this.address} text={'192.168.4.1'} fontFamily={FONT.ui} fontSize={19} fill={C.dim} />
           </Rect>
           <Node ref={this.page}>
-            <Txt y={-186} text={'ESP32 remote'} fontFamily={FONT.ui} fontWeight={800} fontSize={28} fill={C.text} />
+            <Txt y={-196} text={'ESP32 remote'} fontFamily={FONT.ui} fontWeight={800} fontSize={28} fill={C.text} />
+            {/* v3 (no OLED): the sketch's status line <p>%STATUS%</p> */}
+            <Txt y={-166} text={'ready'} fontFamily={FONT.ui} fontWeight={700} fontSize={19} fill={'#7fe8de'} />
             {BUTTONS.map((b, i) => (
               <Rect ref={this.buttons[i]} y={Phone.BTN_Y(i)} width={244} height={66} radius={16} fill={b.color}>
                 <Txt ref={this.labels[i]} text={b.label} fontFamily={FONT.ui} fontWeight={800} fontSize={27} fill={'#ffffff'} />

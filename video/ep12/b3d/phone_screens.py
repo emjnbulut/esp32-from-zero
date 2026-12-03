@@ -24,7 +24,7 @@ BTN = {"red": ("RED", "#e5484d"), "green": ("GREEN", "#2fbf71"), "blue": ("BLUE"
 def page_buttons(party=False):
     """name -> (x0, y0, x1, y1) in px, like the sketch's <a> blocks"""
     names = ["red", "green", "blue", "off", "ring"] + (["party"] if party else [])
-    h, gap, y = (104, 20, 250) if party else (118, 26, 262)
+    h, gap, y = (100, 18, 292) if party else (112, 24, 300)  # v3: room for the status line
     out = {}
     for n in names:
         out[n] = (50, y, 490, y + h)
@@ -56,6 +56,20 @@ STATES = (["page", "page_party", "page_party_party", "mobile", "nointernet", "no
            "addr_www", "addr_https", "addr_ok", "wifi_list", "wifi_tap", "wifi_connected"]
           + ["page_" + n for n in BTN if n != "party"]
           + ["wifi_pass_%d" % i for i in range(9)] + ["addr_type_%d" % i for i in range(len(ADDR) + 1)])
+
+# v3 (no OLED): the page shows the sketch's status line "%STATUS%" = "ready" or "command #N: what".
+# A state "<page state>@<n>-<what>" (or "@ready") draws that line; the plain page states mean "ready".
+STATUS_WHAT = ["red", "green", "blue", "off", "ring", "party"]
+STATUSES = ["ready"] + ["%d-%s" % (n, w) for n in range(1, 9) for w in STATUS_WHAT]
+STATES += (["page@" + st for st in STATUSES] + ["page_%s@%s" % (n, st) for n in BTN if n != "party" for st in STATUSES]
+           + ["page_party@" + st for st in STATUSES] + ["page_party_party@" + st for st in STATUSES])
+
+
+def status_text(st):
+    if st == "ready":
+        return "ready"
+    n, what = st.split("-", 1)
+    return "command #%s: %s" % (n, what)
 
 
 # ----------------------------------------------------------------------------------------------- drawing
@@ -101,7 +115,12 @@ def draw(state):
 
     def page(party=False, pressed=None):
         browser()
-        text_c(W / 2, 205, "ESP32 remote", f(46), (255, 255, 255))
+        text_c(W / 2, 186, "ESP32 remote", f(44), (255, 255, 255))
+        st = status_text(STATUS)  # the sketch's <p>%STATUS%</p>, drawn big so it reads in the 3D shots
+        fs = f(38)
+        tw = g.textlength(st, font=fs)
+        g.rounded_rectangle([W / 2 - tw / 2 - 22, 218, W / 2 + tw / 2 + 22, 276], radius=29, fill=_rgb("#0f3b3a"))
+        text_c(W / 2, 252, st, fs, _rgb("#7fe8de"))
         for n, r in page_buttons(party).items():
             label, col = BTN[n]
             if col is None:  # PARTY: red-green-blue gradient
@@ -173,6 +192,10 @@ def draw(state):
         text_c(W / 2, 560, "This site can't be reached", f(30), (255, 255, 255))
         text_c(W / 2, 610, addr, f(26, False), _rgb("#9ca3af"))
 
+    global STATUS
+    STATUS = "ready"
+    if "@" in state:
+        state, STATUS = state.split("@", 1)
     status(mobile=state == "mobile")
     if state == "page":
         page()

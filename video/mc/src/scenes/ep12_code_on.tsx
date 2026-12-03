@@ -54,7 +54,7 @@ export default makeScene2D(exact(T.total, function* (view) {
     return toView(view, box.center.transformAsPoint(c.localToWorld()));
   };
   const ZOOM_AT = 1.1;
-  yield glimpse12(view, {from: 100, to: 103, match: L1}, line1Center, 50, ZOOM_AT);
+  yield glimpse12(view, {from: 95, to: 98, match: L1}, line1Center, 50, ZOOM_AT);
 
   yield* delay(0.1, h1.in());
   yield* until(ZOOM_AT + 0.3);

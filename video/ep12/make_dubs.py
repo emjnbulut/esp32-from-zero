@@ -18,7 +18,7 @@ HI = [
     # s02
     "रिंग दबाया, घंटी बजी। न ऐप, न तार, न घर का वाई-फ़ाई।",
     # s03
-    "छोटी स्क्रीन हर कमांड गिनती है।",
+    "फ़ोन का पेज हर कमांड गिनता है।",
     # s04
     "आज बोर्ड को रिमोट मिलता है, आपका फ़ोन। कोई नया पुर्ज़ा नहीं।",
     # s05
@@ -46,21 +46,31 @@ HI = [
     # s13
     "पेज स्केच में तैयार टेम्पलेट है। बस लेबल और रंग बदलिए।",
     # s14
-    "सर्किट मेज़ पर है, एपिसोड छह की एल ई डी, एपिसोड दस की स्क्रीन और बज़र।",
+    "सर्किट छोटा है, एपिसोड छह की एल ई डी, एपिसोड दस का बज़र। इस बार स्क्रीन नहीं।",
     # s15
-    "लाल, हरा, नीला पिन पच्चीस, छब्बीस, सत्ताईस पर, रेज़िस्टर के साथ।",
+    "ये ऊपर से नज़ारा है। आज सिर्फ़ आगे वाला ब्रेडबोर्ड।",
+    # s15b
+    "पहले, जी एन डी पिन से नीली लाइन तक काला तार। अब यही सबका ग्राउंड।",
+    # s15c
+    "एल ई डी की सबसे लंबी टाँग से नीली लाइन तक काला तार।",
+    # s15d
+    "हर रंग की टाँग पर बीच की खाई के आर-पार दो सौ बीस ओम रेज़िस्टर। फिर तीन तार, लाल पच्चीस से, हरा छब्बीस से, नीला सत्ताईस से।",
+    # s15e
+    "बज़र की प्लस टाँग बत्तीस पिन से, माइनस नीली लाइन से। छोटे बोर्ड पर है? लेबल पढ़िए, एस बत्तीस से, जी एन डी नीली लाइन से।",
+    # s15f
+    "साथ बना रहे हैं? यहाँ रुकिए, कनेक्शन यही हैं।",
     # s16
-    "अपलोड करें, स्क्रीन पता दिखाती है।",
+    "अपलोड करें, बोर्ड नेटवर्क खोलता है। सीरियल मॉनिटर भी पता दिखाता है।",
     # s17
     "फ़ोन में वाई-फ़ाई खोलिए, बोर्ड के नेटवर्क से पासवर्ड से जुड़िए।",
     # s18
     "ब्राउज़र में पता लिखिए, रिमोट हाज़िर, चार रंग और रिंग।",
     # s19
-    "लाल दबाइए, लिंक हवा से जाता है, हेल्पर रंग बदलता है, स्क्रीन पर कमांड एक।",
+    "लाल दबाइए, लिंक हवा से जाता है, हेल्पर रंग बदलता है, पेज पर कमांड एक।",
     # s19b
     "असल में फ़ोन हवा से संदेश भेजता है, बोर्ड पढ़ता है, बत्ती बदलता है, पेज लौटाता है। पलक झपकते।",
     # s19c
-    "हरा, नीला, बंद। हर दबाव नया कमांड, गिनती बढ़ती है।",
+    "हरा, नीला, बंद। हर दबाव नया कमांड, पेज पर गिनती बढ़ती है।",
     # s20
     "रिंग दबाइए, बज़र दो सुर बजाता है।",
     # s21
@@ -74,7 +84,7 @@ HI = [
     # s24
     "पूरा कोड और हल लेसन फ़ोल्डर में, लिंक नीचे। फ़ोन से आप क्या चलाएँगे? कमेंट में बताइए।",
     # s25
-    "अगली बार मौसम स्टेशन, तापमान और नमी स्क्रीन पर और इसी फ़ोन पेज पर। फिर मिलते हैं।",
+    "अगली बार मौसम स्टेशन, तापमान और नमी इसी फ़ोन पेज पर। फिर मिलते हैं।",
 ]
 
 PT = [
@@ -83,7 +93,7 @@ PT = [
     # s02
     "Toco ring, soa a campainha. Sem app, cabo ou Wi-Fi.",
     # s03
-    "A telinha conta cada comando.",
+    "A página no celular conta cada comando.",
     # s04
     "Hoje a placa ganha um controle, seu celular. Sem peça nova.",
     # s05
@@ -111,21 +121,31 @@ PT = [
     # s13
     "A página é um modelo pronto. Você só troca rótulos e cores.",
     # s14
-    "O circuito? Já está na mesa, o LED do episódio seis, a tela e o buzzer do dez.",
+    "Circuito pequeno, o LED colorido do episódio seis e o buzzer do dez. Sem tela.",
     # s15
-    "Cores nos pinos vinte e cinco, vinte e seis e vinte e sete, com resistor.",
+    "Aqui, vista de cima. Só a protoboard da frente.",
+    # s15b
+    "Primeiro, fio preto de um GND à linha azul, o terra de tudo.",
+    # s15c
+    "LED: perna longa, fio preto à linha azul.",
+    # s15d
+    "Cada perna, um resistor de duzentos e vinte ohms no vão. Três fios, vermelho vinte e cinco, verde vinte e seis, azul vinte e sete.",
+    # s15e
+    "Buzzer: perna positiva no pino trinta e dois, negativa na linha azul. Em placa pequena: S no trinta e dois, GND na linha azul.",
+    # s15f
+    "Montando junto? Pause, são as ligações.",
     # s16
-    "Envie, a tela mostra o endereço.",
+    "Envie, a placa abre a rede. O Serial Monitor mostra o endereço.",
     # s17
     "No celular, entre no Wi-Fi da placa, com a senha.",
     # s18
     "Digite o endereço, e aparece o controle, quatro cores e ring.",
     # s19
-    "Vermelho, o link viaja, o ajudante troca a cor, a tela conta comando um.",
+    "Toque vermelho, o link viaja, o ajudante troca a cor, a página mostra comando um.",
     # s19b
     "Na verdade, o celular manda uma mensagem, a placa lê, muda a luz e devolve a página, num piscar.",
     # s19c
-    "Verde, azul, apagar. Cada toque é um comando, o contador sobe.",
+    "Verde, azul, apagar. Cada toque é um comando, e o contador na página sobe.",
     # s20
     "Toque ring, o buzzer toca duas notas.",
     # s21
@@ -139,7 +159,7 @@ PT = [
     # s24
     "Código e solução na pasta, link abaixo. O que você controlaria pelo celular? Comente.",
     # s25
-    "Próximo, estação do tempo, temperatura e umidade, na tela e no celular. Até lá!",
+    "Próximo, estação do tempo, temperatura e umidade na página. Até lá!",
 ]
 
 ES = [
@@ -148,7 +168,7 @@ ES = [
     # s02
     "Toco ring, suena el timbre. Sin app, cable ni Wi-Fi.",
     # s03
-    "La pantallita cuenta cada comando.",
+    "La página del celular cuenta cada comando.",
     # s04
     "Hoy la placa tiene control, tu celular. Sin piezas nuevas.",
     # s05
@@ -176,17 +196,27 @@ ES = [
     # s13
     "La página es una plantilla lista. Solo cambias etiquetas y colores.",
     # s14
-    "El circuito ya está en tu mesa, LED del seis, pantalla y zumbador del diez.",
+    "Circuito pequeño, el LED de color del seis y el zumbador del diez. Sin pantalla.",
     # s15
-    "Rojo, verde y azul, pines veinticinco, veintiséis y veintisiete, con resistencia.",
+    "Aquí, desde arriba. Hoy solo la protoboard de adelante.",
+    # s15b
+    "Primero, cable negro de un GND a la línea azul, la tierra de todo.",
+    # s15c
+    "LED: pata larga, cable negro a la línea azul.",
+    # s15d
+    "Cada pata, resistencia de doscientos veinte ohmios en el hueco. Tres cables, rojo veinticinco, verde veintiséis, azul veintisiete.",
+    # s15e
+    "Zumbador: pata más al pin treinta y dos, pata menos a la línea azul. En placa pequeña: S al treinta y dos, GND a la línea azul.",
+    # s15f
+    "¿Armando? Pausa, son las conexiones.",
     # s16
-    "Sube, y la pantalla da la dirección.",
+    "Sube, y la placa abre su red. El Serial Monitor da la dirección.",
     # s17
     "Entra al Wi-Fi de la placa con su contraseña.",
     # s18
     "Escribe la dirección, y sale el control, cuatro colores y ring.",
     # s19
-    "Toca rojo, viaja el enlace, cambia el color, y la pantalla cuenta uno.",
+    "Toca rojo, viaja el enlace, cambia el color, y la página dice comando uno.",
     # s19b
     "En realidad, el celular manda un mensaje, la placa lo lee, cambia la luz y devuelve la página.",
     # s19c
@@ -204,7 +234,7 @@ ES = [
     # s24
     "Código y solución en la carpeta, abajo. ¿Qué controlarías con tu celular? Cuéntame.",
     # s25
-    "La próxima, estación del clima, en la pantalla y en esta página. ¡Nos vemos!",
+    "La próxima, estación del clima, temperatura y humedad en la página. ¡Nos vemos!",
 ]
 
 # Lines shortened after the narrated fit report (dub.py --report): the voice reads slower than the char ratio suggests
@@ -217,7 +247,6 @@ PT_FIT = {
 }
 ES_FIT = {
     "s01": "Toco rojo y la luz se pone roja.",
-    "s03": "La pantalla cuenta los comandos.",
     "s12b": "Un enlace lleva una nota, como un pedido: color, interrogación, c igual red.",
     "s12d": "Luego devuelve la página, y el control sigue ahí.",
     "s17": "Entra al Wi-Fi de la placa con la clave.",

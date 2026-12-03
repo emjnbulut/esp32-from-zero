@@ -2,7 +2,7 @@
  "subs_follow": "en",
  "episode": "ep12",
  "title": "Control Your ESP32 from Your Phone - No App, No Router",
- "version": 2,
+ "version": 3,
  "draft": true,
  "lead_in": 0.8,
  "sting_after": "s03",
@@ -14,21 +14,24 @@
    "vis": "b3d:open_tap",
    "text": "I tap red on my phone... and the light on my desk turns red.",
    "tr": "Telefonda kırmızıya dokunuyorum... ışık kırmızı.",
-   "dub": "Telefonda kırmızıya dokunuyorum... ışık kırmızı."
+   "dub": "Telefonda kırmızıya dokunuyorum... ışık kırmızı.",
+   "real": "C0"
   },
   {
    "id": "s02",
    "vis": "b3d:open_ring",
    "text": "I tap ring, and it plays a doorbell. No app, no cable, no home Wi-Fi.",
    "tr": "Zile dokunuyorum, kapı zili çalıyor. Uygulama yok, kablo yok, ev interneti yok.",
-   "dub": "Zile dokunuyorum, kapı zili çalıyor. Uygulama yok, kablo yok, ev interneti yok."
+   "dub": "Zile dokunuyorum, kapı zili çalıyor. Uygulama yok, kablo yok, ev interneti yok.",
+   "real": "C0"
   },
   {
    "id": "s03",
    "vis": "b3d:open_count",
-   "text": "And the little screen counts every command my phone sends.",
-   "tr": "Küçük ekran da telefonun gönderdiği her komutu sayıyor.",
-   "dub": "Küçük ekran da telefonun gönderdiği her komutu sayıyor."
+   "text": "And the page on my phone counts every command it sends.",
+   "tr": "Telefondaki sayfa da gönderdiği her komutu sayıyor.",
+   "dub": "Telefondaki sayfa da gönderdiği her komutu sayıyor.",
+   "real": "C0"
   },
   {
    "id": "s04",
@@ -124,23 +127,59 @@
   {
    "id": "s14",
    "vis": "b3d:wire_same",
-   "text": "The circuit? It's already on your desk: the color LED from episode six, the screen and the buzzer from episode ten.",
-   "tr": "Devre mi? Zaten masanızda: altıncı bölümün renkli LED'i, onuncu bölümün ekranı ve buzzer'ı.",
-   "dub": "Devre mi? Zaten masanızda: altıncı bölümün renkli LED'i, onuncu bölümün ekranı ve bazırı."
+   "text": "The circuit is tiny: the color LED from episode six and the buzzer from episode ten. No screen this time.",
+   "tr": "Devre çok küçük: altıncı bölümün renkli LED'i ve onuncu bölümün buzzer'ı. Bu sefer ekran yok.",
+   "dub": "Devre çok küçük: altıncı bölümün renkli LED'i ve onuncu bölümün bazırı. Bu sefer ekran yok."
   },
   {
    "id": "s15",
-   "vis": "b3d:wire_rgb",
-   "text": "Red, green and blue legs on pins twenty-five, twenty-six and twenty-seven, each through its resistor.",
-   "tr": "Kırmızı, yeşil, mavi bacaklar yirmi beş, yirmi altı, yirmi yedide, dirençleriyle.",
-   "dub": "Kırmızı, yeşil, mavi bacaklar yirmi beş, yirmi altı, yirmi yedide, dirençleriyle."
+   "vis": "b3d:wire_top",
+   "text": "Here it is from straight above. Today we only use the front breadboard.",
+   "tr": "İşte tam yukarıdan. Bugün sadece öndeki breadboard'u kullanıyoruz.",
+   "dub": "İşte tam yukarıdan. Bugün sadece öndeki breadbordu kullanıyoruz."
+  },
+  {
+   "id": "s15b",
+   "vis": "b3d:wire_top",
+   "text": "First, a black wire from a GND pin to the blue line. That line is now ground for everything.",
+   "tr": "Önce bir GND pininden mavi çizgiye siyah bir kablo. O çizgi artık her şeyin toprağı.",
+   "dub": "Önce bir Ge En De pininden mavi çizgiye siyah bir kablo. O çizgi artık her şeyin toprağı."
+  },
+  {
+   "id": "s15c",
+   "vis": "b3d:wire_top",
+   "text": "The color LED: its longest leg gets a black wire to the blue line.",
+   "tr": "Renkli LED: en uzun bacağından mavi çizgiye siyah bir kablo.",
+   "dub": "Renkli LED: en uzun bacağından mavi çizgiye siyah bir kablo."
+  },
+  {
+   "id": "s15d",
+   "vis": "b3d:wire_top",
+   "text": "Each color leg gets a two hundred twenty ohm resistor across the middle gap. Then three wires: red from pin twenty-five, green from twenty-six, blue from twenty-seven.",
+   "tr": "Her renk bacağına, ortadaki boşluğun üstünden iki yüz yirmi ohm'luk bir direnç. Sonra üç kablo: yirmi beşten kırmızı, yirmi altıdan yeşil, yirmi yediden mavi.",
+   "dub": "Her renk bacağına, ortadaki boşluğun üstünden iki yüz yirmi omluk bir direnç. Sonra üç kablo: yirmi beşten kırmızı, yirmi altıdan yeşil, yirmi yediden mavi."
+  },
+  {
+   "id": "s15e",
+   "vis": "b3d:wire_top",
+   "text": "The buzzer: its plus leg gets a wire from pin thirty-two, its minus leg goes to the blue line. Buzzer on a little board? Read its labels: S to thirty-two, GND to the blue line.",
+   "tr": "Buzzer: artı bacağına otuz iki numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Buzzer küçük bir kartın üstündeyse yazılarına bakın: S otuz ikiye, GND mavi çizgiye.",
+   "dub": "Bazır: artı bacağına otuz iki numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Bazır küçük bir kartın üstündeyse yazılarına bakın: Es otuz ikiye, Ge En De mavi çizgiye."
+  },
+  {
+   "id": "s15f",
+   "vis": "img:wiring",
+   "text": "Building along? Pause here: these are all the connections.",
+   "tr": "Birlikte mi kuruyorsunuz? Burada durdurun: bütün bağlantılar bunlar.",
+   "dub": "Birlikte mi kuruyorsunuz? Burada durdurun: bütün bağlantılar bunlar.",
+   "pad": 5.0
   },
   {
    "id": "s16",
    "vis": "b3d:try_upload",
-   "text": "Upload, and the screen shows the address to open.",
-   "tr": "Yükleyin, ekran açmanız gereken adresi gösteriyor.",
-   "dub": "Yükleyin, ekran açmanız gereken adresi gösteriyor."
+   "text": "Upload, and the board opens its network. The Serial Monitor prints the address too.",
+   "tr": "Yükleyin, kart ağını açıyor. Seri port ekranı da adresi yazıyor.",
+   "dub": "Yükleyin, kart ağını açıyor. Seri port ekranı da adresi yazıyor."
   },
   {
    "id": "s17",
@@ -159,9 +198,9 @@
   {
    "id": "s19",
    "vis": "b3d:try_red",
-   "text": "Tap red: the link travels through the air, the helper sets the color, and the screen counts command number one.",
-   "tr": "Kırmızıya dokunun: mesaj havadan gidiyor, renk değişiyor, ekran sayıyor.",
-   "dub": "Kırmızıya dokunun: mesaj havadan gidiyor, renk değişiyor, ekran sayıyor."
+   "text": "Tap red: the link travels through the air, the helper sets the color, and the page shows command number one.",
+   "tr": "Kırmızıya dokunun: mesaj havadan gidiyor, renk değişiyor, sayfa sayıyor.",
+   "dub": "Kırmızıya dokunun: mesaj havadan gidiyor, renk değişiyor, sayfa sayıyor."
   },
   {
    "id": "s19b",
@@ -173,9 +212,9 @@
   {
    "id": "s19c",
    "vis": "b3d:try_colors",
-   "text": "Green, blue, off. Every tap is a new command, and the counter on the screen keeps going up.",
-   "tr": "Yeşil, mavi, kapalı. Her dokunuş yeni bir komut ve ekrandaki sayaç artmaya devam ediyor.",
-   "dub": "Yeşil, mavi, kapalı. Her dokunuş yeni bir komut ve ekrandaki sayaç artmaya devam ediyor."
+   "text": "Green, blue, off. Every tap is a new command, and the counter on the page keeps going up.",
+   "tr": "Yeşil, mavi, kapalı. Her dokunuş yeni bir komut ve sayfadaki sayaç artmaya devam ediyor.",
+   "dub": "Yeşil, mavi, kapalı. Her dokunuş yeni bir komut ve sayfadaki sayaç artmaya devam ediyor."
   },
   {
    "id": "s20",
@@ -223,9 +262,9 @@
   {
    "id": "s25",
    "vis": "b3d:outro",
-   "text": "Next time, a weather station: temperature and humidity on the screen and on this very phone page. See you there.",
-   "tr": "Bir dahaki sefere hava istasyonu: sıcaklık ve nem hem ekranda hem bu telefon sayfasında. Orada görüşürüz.",
-   "dub": "Bir dahaki sefere hava istasyonu: sıcaklık ve nem hem ekranda hem bu telefon sayfasında. Orada görüşürüz.",
+   "text": "Next time, a weather station: temperature and humidity right on this phone page. See you there.",
+   "tr": "Bir dahaki sefere hava istasyonu: sıcaklık ve nem tam bu telefon sayfasında. Orada görüşürüz.",
+   "dub": "Bir dahaki sefere hava istasyonu: sıcaklık ve nem tam bu telefon sayfasında. Orada görüşürüz.",
    "pad": 0.8
   }
  ]

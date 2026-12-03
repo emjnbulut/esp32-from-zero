@@ -57,7 +57,11 @@ bool motion = digitalRead(PIR_PIN) == HIGH;   // something moved: true
 The siren is one `tone()` whose note switches every quarter second:
 
 ```cpp
-tone(BUZZER_PIN, (inState / 250) % 2 ? 2600 : 1800);
+int note = (inState / 250) % 2 ? 2600 : 1800;
+if (note != lastNote) {      // only when the note changes: thousands of tone() calls a second crash the ESP32
+  lastNote = note;
+  tone(BUZZER_PIN, note);
+}
 ```
 
 ## 3. Remembering *when* (the parking ticket again)

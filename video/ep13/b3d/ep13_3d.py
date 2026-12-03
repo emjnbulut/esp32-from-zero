@@ -10,7 +10,11 @@ Behaviour = lessons/13-weather-station/code/weather_station/weather_station.ino:
   the sketch reads the DHT11 every 2 s (READ_EVERY_MS) -> the OLED card (weather_card.py) changes only on reads;
   the phone page reloads every 5 s (<meta refresh>) -> the phone shows the value of its last reload;
   comfort(): >27 HOT, <18 COLD, >65 % DAMP, <30 % DRY, else NICE (face smiles only on NICE).
-Circuit: OLED Ep 10 position (B34-37 f: GND VCC SCL SDA; B34j->r- black, B35j->r+ red, B17e->B36h green SCL (D22),
+v3 (4 Dec 2026, creator: the kit's OLED came unsoldered and broke; wiring must be readable): NO OLED. The RGB LED of
+Ep 12 on the front breadboard (F22-25 b, 220 ohm F22/24/25 e-f, F11h D25 / F10g D26 / F9i D27, F23a + F5h -> F l-)
+shows comfort(): green NICE, red HOT, blue COLD, purple DAMP, yellow DRY, off = no answer. Numbers: live tags (the
+values the page / Serial Monitor would show). Wiring: b3d:wire_top, straight down, wires drawn on the spoken words.
+Old circuit notes (OLED part no longer built): OLED Ep 10 position (B34-37 f: GND VCC SCL SDA; B34j->r- black, B35j->r+ red, B17e->B36h green SCL (D22),
 B14e->B37g blue SDA (D21)), power B4e->B r+ 4 (3V3, red), B5d->B r- 5 (GND, black);
 DHT11 module pins in B43h (+) / B44h (out) / B45h (-) (right of the OLED, so the OLED wires never pass in front of
 the cage): B43j->B r+ 43 red, B45j->B r- 45 black, B8d (D4)->B44g yellow.
@@ -135,18 +139,21 @@ def phone_img(state):
 k = pbl.Kit(fps=FPS, engine="CYCLES" if ("--cycles" in argv or os.environ.get("PBL_CYCLES")) else "EEVEE")  # PBL_CYCLES=1: blender itself grabs --cycles
 k.desk()
 F, B = k.boards()
-esp = k.esp32(hot={"3V3", "GND", "D21", "D22", "D4"})
+esp = k.esp32(hot={"3V3", "GND", "D4", "D25", "D26", "D27"})
 usb = k.usb_cable()
 cam, tgt = k.camera(lens=50, fstop=10.0)
-oled = k.oled(B, (34, 35, 36, 37), "f")
 dht = p13.dht11(k, B, (43, 44, 45), "h")
+rgb = k.rgb_led([F.hole(22, "b"), F.hole(23, "b"), F.hole(24, "b"), F.hole(25, "b")])  # v3: the comfort light
+RES = [k.resistor(F.hole(c, "e"), F.hole(c, "f"), name="res_%d" % c) for c in (22, 24, 25)]
 W = {}
 W["pwr_red"] = k.wire(B.hole(4, "e"), B.rail(4, "r", "+"), "red", name="pwr_red")
 W["pwr_blk"] = k.wire(B.hole(5, "d"), B.rail(5, "r", "-"), "black", name="pwr_blk")
-W["oled_gnd"] = k.wire(B.hole(34, "j"), B.rail(34, "r", "-"), "black", name="oled_gnd")
-W["oled_vcc"] = k.wire(B.hole(35, "j"), B.rail(35, "r", "+"), "red", name="oled_vcc")
-W["scl"] = k.wire(B.hole(17, "e"), B.hole(36, "h"), "green", h=9, name="scl")
-W["sda"] = k.wire(B.hole(14, "e"), B.hole(37, "g"), "blue", h=11, name="sda")
+W["led_gnd"] = k.wire(F.hole(5, "h"), F.rail(5, "l", "-"), "black", name="led_gnd")
+W["rgb_k"] = k.wire(F.hole(23, "a"), F.rail(23, "l", "-"), "black", name="rgb_k")
+W["rgb_r"] = k.wire(F.hole(11, "h"), F.hole(22, "h"), "red", h=6, name="rgb_r")
+W["rgb_g"] = k.wire(F.hole(10, "g"), F.hole(24, "g"), "green", h=8, name="rgb_g")
+W["rgb_b"] = k.wire(F.hole(9, "i"), F.hole(25, "i"), "blue", h=10, name="rgb_b")
+LEDW = ("led_gnd", "rgb_k", "rgb_r", "rgb_g", "rgb_b")
 W["dht_vcc"] = k.wire(B.hole(43, "j"), B.rail(43, "r", "+"), "red", name="dht_vcc")
 W["dht_gnd"] = k.wire(B.hole(45, "j"), B.rail(45, "r", "-"), "black", name="dht_gnd")
 W["dht_out"] = k.wire(B.hole(8, "d"), B.hole(44, "g"), "yellow", h=16, name="dht_out")
@@ -161,7 +168,7 @@ k.lights(center=(0.03, 0.0, 0.0), key=2.2)
 k.glare(threshold=2.5)
 sc = k.scene
 
-OC = oled["center"]
+OC = rgb["top"] + V((0, 0, -4))  # v3: shots that framed the OLED now frame the comfort light
 ESPC = V((-17, 0, 14))
 D4 = B.hole(8, "d")
 PTOP = PHONE["top"]()
@@ -174,6 +181,7 @@ BOARD_P = V((0, -230, 190))
 DHT_P = DC + V((18, -78, 30))    # macro on the cage, a little from the right (OLED stays out of the way) and above
 
 TAGS = {}
+STATE = {"mood": "NICE"}
 
 
 def tag(name, text, at, color="#ffb547", lift=9.0):
@@ -185,13 +193,55 @@ def tag(name, text, at, color="#ffb547", lift=9.0):
 tag("new", "new: DHT11", dht["top"], "#5fb6e8", lift=10)
 tag("temp", "temperature", dht["bead"], "#ff8a2a", lift=12)
 tag("hum", "humidity", dht["plate"] + V((0, 0, 4)), "#5fb6e8", lift=12)
-tag("ep10", "Ep 10", OC + V((0, 4, 0)), "#2dd4bf", lift=12)
+tag("ep10", "Ep 6", rgb["top"], "#ff6b8b", lift=12)
 tag("ep12", "Ep 12", PTOP, "#ffd166", lift=8)
 tag("plus", "+  3V3", dht["pins"][0] + V((0, 4, 0)), "#e5484d", lift=16)
 tag("out", "out  GPIO 4", dht["pins"][1] + V((0, 4, 0)), "#f2c037", lift=24)
 tag("minus", "-  GND", dht["pins"][2] + V((0, 4, 0)), "#c3cbd7", lift=16)
 tag("d4", "GPIO 4", D4, "#f2c037", lift=12)
-tag("stays", "stays: 21 / 22", OC + V((0, 4, 0)), "#2dd4bf", lift=14)
+tag("stays", "stays: 25 / 26 / 27", rgb["top"], "#ff6b8b", lift=14)
+tag("hval", "humidity 40 %", DC + V((0, 2, 6)), "#5fb6e8", lift=18)
+tag("tval", "23.4 °C", DC + V((-3, 2, 6)), "#ff8a2a", lift=26)
+tag("mood", "NICE", rgb["top"], "#2fbf71", lift=10)
+tag("noans", "page: no answer", rgb["top"], "#e5484d", lift=12)
+tag("fm", "bent or short pins? 3 female-to-male wires", DC, "#ffd166", lift=0)
+
+
+def top_tag(name, text, at, color, dx=0.0, dy=-14.0):
+    """a label seen from straight above: the leader goes sideways on the board, not up into the camera"""
+    tg = tag(name, text, at, color, lift=0.0)
+    tg["top"] = V(at) + V((dx, dy, 0))
+    return tg
+
+
+top_tag("p_d25", "D25", F.hole(11, "j"), "#ff6b6b", dx=-2, dy=-16)
+top_tag("p_d26", "D26", F.hole(10, "j"), "#2fbf71", dx=-10, dy=-24)
+top_tag("p_d27", "D27", F.hole(9, "j"), "#5b9cff", dx=-18, dy=-32)
+top_tag("p_d4", "D4", B.hole(8, "a"), "#f2c037", dx=-6, dy=18)
+top_tag("p_3v3", "3V3", B.hole(4, "a"), "#e5484d", dx=-14, dy=18)
+top_tag("p_gnd", "GND", B.hole(5, "a"), "#cbd5e1", dx=-2, dy=26)
+top_tag("t_plus", "+ → 3V3 line", dht["pins"][0], "#e5484d", dx=-10, dy=-16)
+top_tag("t_out", "out → D4", dht["pins"][1], "#f2c037", dx=0, dy=-26)
+top_tag("t_minus", "− → GND line", dht["pins"][2], "#cbd5e1", dx=12, dy=-16)
+TAGS["fm"]["top"] = DC + V((0, 30, 0))
+
+# ---- v3 comfort light: comfort() of the sketch -> the LED color
+MOOD_COL = {"NICE": (0, 1, 0), "HOT": (1, 0, 0), "COLD": (0, 0, 1), "DAMP": (0.63, 0, 1), "DRY": (1, 0.63, 0)}
+MOOD_HEX = {"NICE": "#2fbf71", "HOT": "#ff6b6b", "COLD": "#5b9cff", "DAMP": "#b77dff", "DRY": "#ffd166"}
+
+
+def comfort(temp, hum):
+    if temp is None:
+        return None
+    if temp > 27:
+        return "HOT"
+    if temp < 18:
+        return "COLD"
+    if hum > 65:
+        return "DAMP"
+    if hum < 30:
+        return "DRY"
+    return "NICE"
 tag("res", "pull-up already here", dht["res"], "#e9bd55", lift=14)
 tag("wrong", "wrong hole", B.hole(47, "g"), "#e5484d", lift=10)
 tag("warm", "warm air", V((SHX, 0, esp["pcb_top"] + 3.0)), "#ff9a4a", lift=22)
@@ -270,7 +320,15 @@ def base(t, temp=T0, hum=H0, phone=None, show_phone=True, wires=None, power=True
     dht["wet"](wet)
     dht["warm"](warm)
     dht["chip"](chip)
-    k.set_screen(scr if scr is not None else (card(temp, hum) if power else None))
+    k.set_screen(None)  # v3: no OLED
+    for n in LEDW:
+        if wires is None:
+            W[n]["draw"](1.0)
+    for r_ in RES:
+        vis(r_["group"], True)
+    mood = None if (scr == "noanswer" or not power) else comfort(temp, hum)
+    rgb["set"](MOOD_COL[mood] if mood else (0, 0, 0), 1.0 if mood else 0.0)
+    STATE["mood"] = mood
     vis(PHONE["group"], show_phone)
     PHONE["set_screen"](phone_img(phone or PS.wstate(temp, hum)))
     PHONE["set_tap"](0.5, 0.5, 0.0, -1)
@@ -310,6 +368,8 @@ def shot_spec(sh):
         def st(t):
             h = hum_shown(t, tb)
             base(t, hum=h, breath=((t - tb) / 1.6, 1.0), show_phone=False)
+            TAGS["hval"]["text"] = "humidity %d %%" % round(h)
+            TAGS["hval"]["set"](1.0, 1.5)
         return camf, st, sfx
 
     if sid == "open_phone":       # phone + OLED side by side, both follow the same values
@@ -328,7 +388,7 @@ def shot_spec(sh):
         return camf, st, sfx
 
     if sid == "open_title":       # OLED "Ep 10", phone "Ep 12", DHT11 "new"
-        t1, t2, t3 = 0.2, wt("screen"), wt("phone")
+        t1, t2, t3 = 0.2, wt("LED"), wt("phone")
         camf = cam_path([(0, DESK_P, DESK_Q), (dur, DESK_P + V((0, 40, -20)), DESK_Q)])
 
         def st(t):
@@ -379,7 +439,49 @@ def shot_spec(sh):
             TAGS["d4"]["set"](fade(t, tp + 0.6, dur + 1))
         return camf, st, sfx
 
-    if sid == "wire_keep":        # the OLED and its four wires stay
+    if sid == "wire_top":         # v3: straight down; the LED wiring stays, then the DHT11 wires one by one
+        tp, tm, to = wt("plus"), wt("minus"), wt("out")
+        tbent = wt("Bent")
+        mid = (F.hole(5, "j") + B.hole(45, "a")) / 2 + V((8, 0, 0))
+        camf = cam_path([(0, mid + V((0, -1.0, 250)), mid), (dur, mid + V((0, -1.0, 236)), mid)])
+
+        def st(t):
+            w = {n: 1.0 for n in LEDW + ("pwr_red", "pwr_blk")}
+            w["dht_vcc"] = smooth((t - tp) / 0.7)
+            w["dht_gnd"] = smooth((t - tm) / 0.7)
+            w["dht_out"] = smooth((t - to) / 1.0)
+            base(t, show_phone=False, wires=w, power=t >= to + 1.0)
+            on = lambda t0: smooth((t - t0 + 0.1) / 0.3)  # noqa: E731
+            for n in ("p_d25", "p_d26", "p_d27"):
+                TAGS[n]["set"](on(0.3) * (1 - smooth((t - tp + 1.2) / 0.3)), 1.3)
+            TAGS["stays"]["set"](on(0.6) * (1 - smooth((t - tp + 1.2) / 0.3)), 1.2)
+            TAGS["p_3v3"]["set"](on(tp), 1.3)
+            TAGS["t_plus"]["set"](on(tp), 1.2)
+            TAGS["p_gnd"]["set"](on(tm), 1.3)
+            TAGS["t_minus"]["set"](on(tm), 1.2)
+            TAGS["p_d4"]["set"](on(to), 1.3)
+            TAGS["t_out"]["set"](on(to), 1.2)
+            TAGS["fm"]["set"](on(tbent), 1.2)
+        return camf, st, sfx
+
+    if sid == "led_comfort":      # v3: the light cycles through the comfort colors on the spoken words
+        ws = [("green", "NICE", (T0, H0)), ("red", "HOT", (29.0, H0)), ("blue", "COLD", (16.0, H0)),
+              ("purple", "DAMP", (T0, 80)), ("yellow", "DRY", (T0, 25))]
+        times = [(wt(w), m, v) for w, m, v in ws]
+        camf = cam_path([(0, OC + V((-10, -70, 56)), OC), (dur, OC + V((-6, -54, 44)), OC)])
+
+        def st(t):
+            temp, hum, mood = T0, H0, "NICE"
+            for t0, m, v in times:
+                if t >= t0 - 0.15:
+                    temp, hum, mood = v[0], v[1], m
+            base(t, temp=temp, hum=hum, show_phone=False)
+            TAGS["mood"]["text"] = mood
+            TAGS["mood"]["color"] = MOOD_HEX[mood]
+            TAGS["mood"]["set"](1.0, 1.6)
+        return camf, st, sfx
+
+    if sid == "wire_keep":        # (v2, unused) the OLED and its four wires stay
         camf = cam_path([(0, OC + V((-30, -110, 90)), OC + V((-14, 6, 0))), (dur, OC + V((-30, -110, 90)), OC + V((-14, 6, 0)))])
 
         def st(t):
@@ -413,7 +515,7 @@ def shot_spec(sh):
             TAGS["res"]["set"](fade(t, 0.4, dur + 1))
         return camf, st, sfx
 
-    if sid == "oled_card":        # OLED close-up: the card, the face smiles
+    if sid == "oled_card":        # (v2, unused) OLED close-up
         camf = cam_path([(0, OC + V((-6, -64, 52)), OC), (dur, OC + V((-4, -50, 40)), OC)])
         tf = wt("face")
 
@@ -440,7 +542,8 @@ def shot_spec(sh):
         # three framings with hard cuts: OLED close while the number climbs, phone close once its page has reloaded
         # with the high value, wide for the slow drying (time-lapse)
         t_ph = min(tl - 0.4, tb + 6.4)
-        oled_p, oled_q = OC + V((-4, -58, 46)), OC + V((0, 2, 0))
+        oled_q = (OC + DC) * 0.5                     # v3: sensor + comfort light together
+        oled_p = oled_q + V((-10, -150, 110))
         ph_p, ph_q = phone_cam(230, -14, 8)
         mid = (OC + SCRC) * 0.5 + V((0, 0, -6))
         wide_p, wide_q = mid + V((-20, -270, 150)), mid
@@ -460,7 +563,14 @@ def shot_spec(sh):
 
         def st(t):
             c = clock(t)
-            base(t, hum=hum_shown(c, tb), phone=page_state(c, tb), breath=((t - tb) / 1.6, 1.0))
+            h = hum_shown(c, tb)
+            base(t, hum=h, phone=page_state(c, tb), breath=((t - tb) / 1.6, 1.0))
+            if t < t_ph:  # close on sensor + light: the reading as a live label, the light turns purple above 65 %
+                TAGS["hval"]["text"] = "humidity %d %%" % round(h)
+                TAGS["hval"]["set"](1.0, 1.5)
+                TAGS["mood"]["text"] = STATE["mood"] or ""
+                TAGS["mood"]["color"] = MOOD_HEX.get(STATE["mood"], "#ffffff")
+                TAGS["mood"]["set"](1.0, 1.4)
         return camf, st, sfx
 
     if sid == "trouble_nan":      # data wire in the wrong hole -> "no answer"; back in 4 -> numbers return
@@ -472,8 +582,9 @@ def shot_spec(sh):
 
         def st(t):
             bad = t < tfix
-            base(t, show_phone=False, bad_wire=bad, scr=card(None, None) if bad else None)
+            base(t, show_phone=False, bad_wire=bad, scr="noanswer" if bad else None)
             TAGS["wrong"]["set"](fade(t, 0.4, tfix - 0.2))
+            TAGS["noans"]["set"](fade(t, 0.6, tfix - 0.1), 1.2)
             TAGS["d4"]["set"](fade(t, tfix, dur + 1))
         return camf, st, sfx
 
@@ -485,6 +596,8 @@ def shot_spec(sh):
         def st(t):
             i = 0 if t < ta else min(len(temps) - 1, int((t - ta) / 1.0) + 1)
             base(t, temp=temps[i], show_phone=False, heat=1.0 - 0.7 * smooth((t - ta) / 1.5))
+            TAGS["tval"]["text"] = "%.1f °C" % temps[i]
+            TAGS["tval"]["set"](1.0, 1.4)
             TAGS["warm"]["set"](fade(t, 0.4, ta + 0.6))
         return camf, st, sfx
 
@@ -509,7 +622,7 @@ def shot_spec(sh):
 # camera grammar (video/b3d/camgrammar.py): one distinct move per shot, orbit only for the opener and the outro
 STYLE = {"open_breathe": "push", "open_phone": "lock", "open_orbit": "orbit", "open_title": "cut", "dht_cage": "push",
          "dht_humid": "lock", "dht_therm": "lock", "dht_pulses": "truck", "wire_keep": "lock", "wire_dht": "keep",
-         "wire_board": "push", "oled_card": "push", "phone_side": "keep", "breathe_test": "keep", "trouble_nan": "keep",
+         "wire_board": "push", "oled_card": "push", "wire_top": "lock", "led_comfort": "push", "phone_side": "keep", "breathe_test": "keep", "trouble_nan": "keep",
          "trouble_heat": "truck", "challenge": "push", "outro": "orbit"}
 
 # ======================================================================= thumbnail hero frame
@@ -520,12 +633,12 @@ if "--hero" in argv or "--hero2" in argv:
     if not two:
         subj = OC * 0.4 + DC * 0.6 + V((0, 0, 4))
         aim = subj + V((-30, 0, 0))            # subject on the right half, the title goes on the left
-        base(0.0, hum=90, breath=(0.42, 1.0), show_phone=False, scr=card(T0, 90))
+        base(0.0, hum=90, breath=(0.42, 1.0), show_phone=False)  # v3: the light is purple (DAMP)
         cam.location = (subj + V((34, -142, 74))) * MM
     else:
         subj = OC * 0.45 + SCRC * 0.55
         aim = subj + V((-70, 0, 0))
-        base(0.0, hum=62, phone=PS.wstate(T0, 62), scr=card(T0, 62))
+        base(0.0, hum=62, phone=PS.wstate(T0, 62))
         cam.location = (subj + V((10, -300, 150))) * MM
     tgt.location = aim * MM
     cam.data.dof.aperture_fstop = 9.0
@@ -538,7 +651,7 @@ if "--hero" in argv or "--hero2" in argv:
 # ======================================================================= render
 os.makedirs(OUT, exist_ok=True)
 sc.render.image_settings.file_format = "PNG"
-FSTOP = {"open_breathe": 14.0, "dht_humid": 16.0, "dht_therm": 16.0, "wire_board": 14.0, "oled_card": 16.0}
+FSTOP = {"wire_top": 40.0, "led_comfort": 16.0, "open_breathe": 14.0, "dht_humid": 16.0, "dht_therm": 16.0, "wire_board": 14.0, "oled_card": 16.0}
 DEFAULT_FSTOP = 18.0
 index = []
 OVL = {}

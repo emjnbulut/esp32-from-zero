@@ -1,31 +1,31 @@
-// ESP32 From Zero - Episode 13: A weather station you can check from your phone  [DRAFT 2026-12-02]
-// The DHT11 measures temperature and humidity. The OLED shows a weather card with big numbers and a
-// comfort face, and the same values appear on a phone page (the Episode 12 idea) that refreshes by itself.
+// ESP32 From Zero - Episode 13: A weather station you can check from your phone  [v3 2026-12-04, no OLED]
+// The DHT11 measures temperature and humidity. The values appear on a phone page (the Episode 12 idea) that
+// refreshes by itself, and the color LED (Episode 6) shows how the room feels:
+//   green = NICE, red = HOT, blue = COLD, purple = DAMP, yellow = DRY, off = the sensor did not answer.
 //
-// Parts:
-//   DHT11 module: + -> 3V3, - -> GND, out (data) -> GPIO 4                                    (new)
-//   OLED SDA -> GPIO 21, SCL -> GPIO 22, VCC -> 3V3                                          (Episode 10)
+// Parts (all from the starter kit, no screen needed):
+//   DHT11 module: + (VCC) -> 3V3, - (GND) -> GND, out (S / DATA) -> GPIO 4                    (new)
+//     straight pins? push it into the breadboard. Pins bent or too short? use 3 female-to-male wires from the kit.
+//   RGB LED red / green / blue legs -> 220 ohm each -> GPIO 25 / 26 / 27, longest leg -> GND   (Episode 6)
 // How to use: upload, join the Wi-Fi "PinByPin-Weather" on your phone (password below),
-// open http://192.168.4.1 - the page updates itself every 5 seconds.
-// Libraries: "DHT sensor library" (Adafruit) + "Adafruit Unified Sensor" (installed in this episode),
-//            "Adafruit SSD1306" + "Adafruit GFX" (Episode 10).
+// open http://192.168.4.1 - the page updates itself every 5 seconds. The Serial Monitor (115200) prints every reading.
+// Libraries: "DHT sensor library" (Adafruit) + "Adafruit Unified Sensor" (installed in this episode).
 
 #include <WiFi.h>
 #include <WebServer.h>
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
 #include <DHT.h>
 
 const char* WIFI_NAME = "PinByPin-Weather";
 const char* WIFI_PASSWORD = "esp32lab";   // at least 8 characters, change it to your own
 
 const int DHT_PIN = 4;
+const int RED_PIN = 25;
+const int GREEN_PIN = 26;
+const int BLUE_PIN = 27;
 const unsigned long READ_EVERY_MS = 2000; // the DHT11 can only answer once every ~2 seconds
 
 DHT dht(DHT_PIN, DHT11);                  // which pin, which sensor model
 WebServer server(80);
-Adafruit_SSD1306 screen(128, 64, &Wire, -1);
 
 float temperature = NAN;                  // NAN = "no answer yet"
 float humidity = NAN;
@@ -33,7 +33,7 @@ unsigned long lastRead = 0;
 
 // how does the room feel? a ready rule of thumb, change the numbers if you like
 String comfort() {
-  if (isnan(temperature)) return "?";
+  if (isnan(temperature)) return "no answer";
   if (temperature > 27) return "HOT";
   if (temperature < 18) return "COLD";
   if (humidity > 65) return "DAMP";
@@ -41,50 +41,20 @@ String comfort() {
   return "NICE";
 }
 
-void drawFace(int x, int y, bool happy) { // ready helper: a small face, smiling or flat
-  screen.drawCircle(x, y, 14, SSD1306_WHITE);
-  screen.fillCircle(x - 5, y - 4, 2, SSD1306_WHITE);
-  screen.fillCircle(x + 5, y - 4, 2, SSD1306_WHITE);
-  if (happy) {
-    screen.drawLine(x - 6, y + 4, x - 2, y + 7, SSD1306_WHITE);
-    screen.drawLine(x - 2, y + 7, x + 2, y + 7, SSD1306_WHITE);
-    screen.drawLine(x + 2, y + 7, x + 6, y + 4, SSD1306_WHITE);
-  } else {
-    screen.drawLine(x - 6, y + 6, x + 6, y + 6, SSD1306_WHITE);
-  }
+void setColor(int r, int g, int b) {      // Episode 6
+  analogWrite(RED_PIN, r);
+  analogWrite(GREEN_PIN, g);
+  analogWrite(BLUE_PIN, b);
 }
 
-void drawCard() {                          // the weather card on the OLED
-  screen.clearDisplay();
-  screen.setTextColor(SSD1306_WHITE);
-  if (isnan(temperature)) {
-    screen.setTextSize(1);
-    screen.setCursor(0, 0);
-    screen.print("no answer from DHT11");
-    screen.setCursor(0, 16);
-    screen.print("check the data wire");
-    screen.setCursor(0, 28);
-    screen.print("on GPIO 4");
-  } else {
-    screen.setTextSize(3);                 // big temperature
-    screen.setCursor(0, 2);
-    screen.print(temperature, 0);
-    screen.setTextSize(1);
-    screen.print(" C");
-    screen.setTextSize(2);                 // humidity under it
-    screen.setCursor(0, 34);
-    screen.print(humidity, 0);
-    screen.print(" %");
-    String c = comfort();
-    drawFace(108, 20, c == "NICE");
-    screen.setTextSize(1);
-    screen.setCursor(108 - c.length() * 3, 42);
-    screen.print(c);
-  }
-  screen.setTextSize(1);
-  screen.setCursor(0, 56);
-  screen.print("phone: 192.168.4.1");
-  screen.display();
+void showComfort() {                       // the color LED tells you the comfort at a glance
+  String c = comfort();
+  if (c == "NICE") setColor(0, 255, 0);         // green
+  else if (c == "HOT") setColor(255, 0, 0);     // red
+  else if (c == "COLD") setColor(0, 0, 255);    // blue
+  else if (c == "DAMP") setColor(160, 0, 255);  // purple
+  else if (c == "DRY") setColor(255, 160, 0);   // yellow
+  else setColor(0, 0, 0);                       // no answer: off
 }
 
 void readSensor() {
@@ -92,6 +62,7 @@ void readSensor() {
   float h = dht.readHumidity();            // percent
   if (isnan(t) || isnan(h)) {              // isnan = "is not a number": the sensor didn't answer
     Serial.println("DHT11 did not answer");
+    Serial.println("check the data wire on GPIO 4");
     temperature = NAN;
     humidity = NAN;
   } else {
@@ -100,9 +71,10 @@ void readSensor() {
     Serial.print(t, 1);
     Serial.print(" C   ");
     Serial.print(h, 0);
-    Serial.println(" %");
+    Serial.print(" %   ");
+    Serial.println(comfort());
   }
-  drawCard();
+  showComfort();
 }
 
 void sendPage() {                          // the phone page: a ready template with the values filled in
@@ -123,14 +95,16 @@ void sendPage() {                          // the phone page: a ready template w
 
 void setup() {
   Serial.begin(115200);
-  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  setColor(0, 0, 0);
   dht.begin();                             // wake the sensor up
 
   WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);   // the board's own Wi-Fi, like Episode 12
+  Serial.print("Join the Wi-Fi ");
+  Serial.print(WIFI_NAME);
+  Serial.print(", then open http://");
   Serial.println(WiFi.softAPIP());
   server.on("/", sendPage);
   server.begin();
-  drawCard();
 }
 
 void loop() {
