@@ -110,12 +110,12 @@
    "id": "l07",
    "vis": "colors",
    "say": {
-    "en": "The color buttons change the light, and the little screen counts every command.",
-    "tr": "Renk düğmeleri ışığı değiştiriyor, küçük ekran da her komutu sayıyor."
+    "en": "The color buttons change the light, and the page counts every command.",
+    "tr": "Renk düğmeleri ışığı değiştiriyor, sayfa da her komutu sayıyor."
    },
    "show": {
-    "en": "The color buttons change the light, and the little screen counts every command.",
-    "tr": "Renk düğmeleri ışığı değiştiriyor, küçük ekran da her komutu sayıyor."
+    "en": "The color buttons change the light, and the page counts every command.",
+    "tr": "Renk düğmeleri ışığı değiştiriyor, sayfa da her komutu sayıyor."
    },
    "before": {
     "en": 0.4,
@@ -126,12 +126,12 @@
    "id": "l08",
    "vis": "parts",
    "say": {
-    "en": "No new parts: the color light, a screen and a buzzer.",
-    "tr": "Yeni parça yok: renkli ışık, bir ekran ve bir buzzer."
+    "en": "No new parts: just the color light and a buzzer.",
+    "tr": "Yeni parça yok: sadece renkli ışık ve bir buzzer."
    },
    "show": {
-    "en": "No new parts: the color light, a screen and a buzzer.",
-    "tr": "Yeni parça yok: renkli ışık, bir ekran ve bir buzzer."
+    "en": "No new parts: just the color light and a buzzer.",
+    "tr": "Yeni parça yok: sadece renkli ışık ve bir buzzer."
    },
    "before": {
     "en": 0.0,

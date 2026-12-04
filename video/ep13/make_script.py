@@ -175,6 +175,25 @@ for _d in S:
 
 TR_FULL = {_d["id"]: _d["tr"] for _d in S}  # full TR subtitle (follows the English audio)
 
+# TR dub lines shortened to fit the English slots after the narrated fit report (4 Dec 2026, as Ep 12)
+TR_FIT = {
+    "s02": "Telefon da aynı sayıları kendisi gösteriyor. Uygulama yok, modem yok.",
+    "s04": "Bugün odanıza bir hava istasyonu yapıyoruz. LED altıncı, sayfa on ikinci bölümden.",
+    "s09": "O darbeleri elle çözmek zor. Bu yüzden kütüphane kullanıyoruz: başkasının yazdığı bir konuşma kılavuzu. "
+           "Sensör darbelerle konuşuyor, kütüphane sayıya çeviriyor. Farkı: kılavuzun kodu yüklerken programınıza "
+           "kopyalanıyor.",
+    "s16": "Tek kural: de ha te on bir yavaş konuşur. Milis zamanlayıcısı ona iki saniyede bir soruyor, daha sık değil.",
+    "s19": "Kural basit: yirmi yedi üstü sıcak, on sekiz altı soğuk, sonra nemli ya da kuru. Sayılar size kalmış.",
+    "s21": "Tek ek satır, sayfayı beş saniyede bir yeniliyor. Hiç dokunmanız gerekmiyor.",
+    "s22": "Nefes verin: nem kırk, altmış, doksana çıkıyor, ışık mora dönüyor. Bir dakikada yavaşça kuruyor.",
+    "s25": "Sıra sizde: açılıştan beri en yüksek ve en düşük sıcaklığı telefon sayfasında gösterin.",
+    "s24": "Bir diğeri: sıcaklık biraz yüksek çıkıyor. Kart havayı ısıtıyor, sensörü biraz uzağa koyun. De ha te on bir "
+           "kaba bir sensör: artı eksi iki derece.",
+}
+for _d in S:
+    if _d["id"] in TR_FIT:
+        _d["tr"] = _d["dub"] = TR_FIT[_d["id"]]
+
 SCRIPT = {
     "subs_follow": "en",  # creator 2 Dec 2026: every subtitle language follows the ENGLISH audio (subs_en/)
     "episode": "ep13",

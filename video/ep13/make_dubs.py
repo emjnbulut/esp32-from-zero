@@ -197,8 +197,17 @@ ES = [
 ]
 
 # Lines shortened after the narrated fit report (dub.py --report): empty until ep13 is narrated.
-PT_FIT = {}
-ES_FIT = {}
+# fitted after the narrated report (4 Dec 2026)
+PT_FIT = {
+    "s05": "Este é o DHT onze. Na gaiola azul, dois sensores: temperatura e umidade.",
+    "s11": "Fiação vista de cima. O LED fica na protoboard da frente, pinos vinte e cinco, vinte e seis e vinte e sete.",
+}
+ES_FIT = {
+    "s03": "Un sensor barato, un cable y tres líneas.",
+    "s07": "La temperatura usa un termistor, que cambia con el calor.",
+    "s11": "Vista de arriba. El LED sigue adelante: pines veinticinco, veintiséis y veintisiete.",
+    "s13": "La resistencia ya viene en el módulo: bastan tres cables.",
+}
 HI_FIT = {}
 FIT = {"hi": HI_FIT, "pt": PT_FIT, "es": ES_FIT}
 

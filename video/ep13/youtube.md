@@ -2,7 +2,7 @@
 
 > **DRAFT**: English script is not approved by the creator yet.
 
-Chapter times: PROVISIONAL (times to be filled after the edit); regenerate after final schedule.
+Chapter times: generated from final schedule with the channel bumper offset.
 
 Original language: English. Category: Education.
 
@@ -22,11 +22,11 @@ Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 The result
 0:33 Inside the DHT11
-1:07 Your first library
-1:36 Wiring
-1:58 Three lines of code
-2:38 Colors and phone
-3:29 Common problems and your turn
+1:08 Your first library
+1:41 Wiring
+2:31 Three lines of code
+3:12 Colors and phone
+4:08 Common problems and your turn
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
@@ -49,11 +49,11 @@ Tüm kurs oynatma listesi: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 Sonuç
 0:33 DHT11'in içi
-1:07 İlk kütüphanen
-1:36 Bağlantı
-1:58 Üç satır kod
-2:38 Renkler ve telefon
-3:29 Yaygın sorunlar ve sıra sende
+1:08 İlk kütüphanen
+1:41 Bağlantı
+2:31 Üç satır kod
+3:12 Renkler ve telefon
+4:08 Yaygın sorunlar ve sıra sende
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
