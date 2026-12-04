@@ -13,7 +13,7 @@ I Built a Weather Station You Can Check from Your Phone (ESP32 + DHT11) | ESP32 
 Build a weather station for your room that you can check from your phone with no app and no router. A DHT11 sensor measures temperature and humidity, the phone page from episode 12 (at 192.168.4.1) shows the values and reloads itself every five seconds, and the color LED from episode 6 shows the comfort at a glance: green nice, red hot, blue cold, purple damp, yellow dry. The wiring is shown step by step from straight above, with a wiring card. You'll install your first library (like a phrase book someone else wrote) in the Arduino IDE Library Manager, wire the three-pin module on GPIO 4, poll it every two seconds with millis(), and catch failed readings with isnan(). Plus: common problems ("no answer" and ESP32 self-heating), and your turn: track the highest and lowest temperature since power-on.
 
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
-Previous episode: EP12_URL
+Previous episode: https://youtu.be/U6xyZDmtq6o
 
 Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/13-weather-station
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
@@ -40,7 +40,7 @@ Telefonundan Bakabileceğin Hava İstasyonu Yaptım (ESP32 + DHT11) | ESP32 From
 Uygulama ve modem olmadan telefonundan bakabileceğin bir oda hava istasyonu yap. Bir DHT11 sensörü sıcaklık ve nemi ölçüyor, değerler 12. bölümdeki telefon sayfasında (192.168.4.1) görünüyor ve sayfa beş saniyede bir kendini yeniliyor; 6. bölümdeki renkli LED de konforu bir bakışta gösteriyor: yeşil rahat, kırmızı sıcak, mavi soğuk, mor nemli, sarı kuru. Bağlantılar adım adım, tam yukarıdan ve bir bağlantı kartıyla gösteriliyor. Arduino IDE Kütüphane Yöneticisi'nden ilk kütüphaneni (başkasının yazdığı bir konuşma kılavuzu gibi) kuracak, üç pinli modülü GPIO 4'e bağlayacak, millis() ile iki saniyede bir okuyacak ve hatalı okumaları isnan() ile yakalayacaksın. Ayrıca: yaygın sorunlar ("cevap yok" ve ESP32 ısınması) ve sıra sende: açılıştan beri en yüksek ve en düşük sıcaklığı tut.
 
 Yeni misin? Bölüm 1'den başla: https://youtu.be/RyR4OEA7ESA
-Önceki bölüm: EP12_URL
+Önceki bölüm: https://youtu.be/U6xyZDmtq6o
 
 Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/13-weather-station
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/

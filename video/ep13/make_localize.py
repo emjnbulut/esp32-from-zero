@@ -63,7 +63,7 @@ START={
 PREV={
  "en":"Previous episode:","tr":"Önceki bölüm:","hi":"पिछला एपिसोड:","pt":"Episódio anterior:","es":"Episodio anterior:","de":"Vorherige Folge:","fr":"Épisode précédent :","ar":"الحلقة السابقة:","id":"Episode sebelumnya:","ja":"前回：","ru":"Предыдущий эпизод:","vi":"Tập trước:",
 }
-PREVURL='EP12_URL'
+PREVURL='https://youtu.be/U6xyZDmtq6o'
 PL={
  "en":"Full course playlist:","tr":"Tüm kurs oynatma listesi:","hi":"पूरे कोर्स की प्लेलिस्ट:","pt":"Playlist do curso completo:","es":"Lista de reproducción del curso completo:","de":"Playlist zum ganzen Kurs:","fr":"Playlist du cours complet :","ar":"قائمة تشغيل الدورة كاملة:","id":"Playlist kursus lengkap:","ja":"コース全体の再生リスト：","ru":"Плейлист всего курса:","vi":"Danh sách phát toàn khóa:",
 }

@@ -2,7 +2,7 @@
 
 Files: `video/short3d/doorbell/build/doorbell_en_final.mp4` / `doorbell_tr_final.mp4` (1080x1920), upload copies
 `doorbell_en_upload.mp4` / `doorbell_tr_upload.mp4` (HEVC < 10 MB), thumbnails `thumb_en.jpg` / `thumb_tr.jpg`.
-Related video = Episode 12 once it is public: replace `EP12_URL` below before uploading.
+Related video = Episode 12 once it is public: replace `https://youtu.be/U6xyZDmtq6o` below before uploading.
 Plan (calendar pattern): TR Short the day after Episode 12 at 17:00, EN Short the day after at 22:00. Category =
 Education, AI usage + paid promotion "No" as on every upload.
 
@@ -16,7 +16,7 @@ Every button on the page is a link; tap one and the link flies to the board, whi
 LED's color, and the page itself counts every command. What would you control with your phone? Tell me in the
 comments!
 
-Build it with Episode 12: EP12_URL
+Build it with Episode 12: https://youtu.be/U6xyZDmtq6o
 Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
@@ -39,7 +39,7 @@ Wi-Fi ağını açıyor (telefon erişim noktası gibi), telefon ona bağlanıp 
 adresinde açıyor. Sayfadaki her düğme bir bağlantı; dokununca bağlantı karta uçuyor, kart buzzer'ı çalıyor, RGB LED'in
 rengini değiştiriyor, sayfa da her komutu sayıyor. Telefonunla neyi kontrol ederdin? Yorumlara yaz!
 
-12. bölümle kendin kur: EP12_URL
+12. bölümle kendin kur: https://youtu.be/U6xyZDmtq6o
 Kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
 Yeni misin? 1. bölümden başla: https://youtu.be/RyR4OEA7ESA
 Kursun tamamı: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
