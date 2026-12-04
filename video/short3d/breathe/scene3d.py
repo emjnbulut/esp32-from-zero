@@ -130,9 +130,9 @@ SH = ST.S
 SHOT_CAM = {}   # shot id -> f(u in 0..1, T) -> (pos, target, lens)
 
 
-def cam_breathe(u, T):
-    subj = OC * 0.35 + DC * 0.65 + V((2, 0, 2))
-    return push(subj, 175, 140, 40, 62, 30, tg1=DC * 0.6 + OC * 0.4)(u)
+def cam_breathe(u, T):  # v3: close on the sensor, the breath rolls in from the right (the LED is far away now)
+    subj = DC + V((4, 0, 4))
+    return push(subj, 85, 70, 20, 34, 30)(u)
 
 
 def cam_module(u, T):
@@ -157,9 +157,9 @@ def cam_face(u, T):
     return push(OC + V((0, -2, 0)), 85, 85, 40, 0, 32)(u)
 
 
-def cam_phone(u, T):
-    mid = (OC + SCRC) * 0.5 + V((0, 0, 0))
-    return push(mid, 330, 330, 54, 0, 26)(u)
+def cam_phone(u, T):  # v3: the phone page in front, the purple/green light and the sensor behind it
+    mid = OC * 0.25 + SCRC * 0.75
+    return push(mid, 205, 190, 46, -6, 26)(u)
 
 
 def cam_dry(u, T):
@@ -167,8 +167,8 @@ def cam_dry(u, T):
 
 
 def cam_cta(u, T):
-    mid = (OC + SCRC) * 0.5 + V((0, 0, 0))
-    return push(mid, 360, 330, 56, 0, 26)(u)
+    mid = OC * 0.3 + SCRC * 0.7
+    return push(mid, 300, 270, 54, 0, 26)(u)
 
 
 CAMF = {"breathe": cam_breathe, "module": cam_module, "cage": cam_cage, "card": cam_card, "face": cam_face,
