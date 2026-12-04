@@ -1,3 +1,24 @@
+# Update - 4 December 2026 morning (read first)
+
+DONE overnight (creator asleep), all pushed:
+- Uno Ep1 v5 -> YAYIN/uno01 (8:16, 4 dubs, 12 subs + descriptions, thumbs A/B x5). Fixed: 5 s black at 1:00 (need_pc
+  camera), two MC text overflows.
+- Ep12 v3 (no OLED) -> YAYIN/ep12 (5:48, 4 dubs fitted, 12 subs, chapters, izleme_720p + izleme_TR_720p).
+- Ep13 v3 (no OLED, comfort LED) -> YAYIN/ep13 (5:42, 4 dubs fitted, 12 subs, chapters, new thumbs C/D x5, previews).
+- Both episodes: top-down wiring shot with big pin labels + "Every connection" card; kit notes (3-pin buzzer board,
+  female-to-male wires); visible soft breath puff (parts_ep13.py).
+- Pipeline fixes: assemble.py clears stale overlay frames (old longer renders leaked OLED frames into Ep12), drops
+  shots the script no longer has, "real": "C0" opening clips, img: cards; chains check Blender logs for Traceback.
+- All 48 lesson sketches compile; Ep11/Ep15 tone() crash fix; Ep4 challenge restored.
+
+Waiting for the creator:
+1. Watch YAYIN/ep12 + YAYIN/ep13 (and uno01) - TR term lines need his ear (izleme_TR_720p.mp4).
+2. Film the opening clips (YAYIN/CEKIM_LISTESI_4ARALIK.md) -> footage/ep12/C0.mp4, footage/ep13/C0.mp4 -> then just
+   `assemble.py video/epXX` + `build.py video/epXX audio compose` + dub tracks again (the clip replaces s01-s03).
+3. Dates (1 episode/week each series).
+Still running/next: build/doorbell_v3.sh (Ep12 Shorts EN/TR without OLED, log build/doorbell_v3.log).
+Ep13 breathe Short (video/short3d/breathe, untracked agent files) still assumes the OLED - rework before use.
+
 # Update - 4 December 2026 night (read first)
 
 Creator decisions/feedback tonight: (1) watch time per view dropped since the 3D episodes -> analysis in
