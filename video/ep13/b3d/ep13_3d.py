@@ -220,10 +220,10 @@ top_tag("p_d27", "D27", F.hole(9, "j"), "#5b9cff", dx=-18, dy=-32)
 top_tag("p_d4", "D4", B.hole(8, "a"), "#f2c037", dx=-6, dy=18)
 top_tag("p_3v3", "3V3", B.hole(4, "a"), "#e5484d", dx=-14, dy=18)
 top_tag("p_gnd", "GND", B.hole(5, "a"), "#cbd5e1", dx=-2, dy=26)
-top_tag("t_plus", "+ → 3V3 line", dht["pins"][0], "#e5484d", dx=-10, dy=-16)
-top_tag("t_out", "out → D4", dht["pins"][1], "#f2c037", dx=0, dy=-26)
-top_tag("t_minus", "− → GND line", dht["pins"][2], "#cbd5e1", dx=12, dy=-16)
-TAGS["fm"]["top"] = DC + V((0, 30, 0))
+top_tag("t_plus", "+ → 3V3 line", dht["pins"][0], "#e5484d", dx=-30, dy=6)
+top_tag("t_out", "out → D4", dht["pins"][1], "#f2c037", dx=4, dy=-18)
+top_tag("t_minus", "− → GND line", dht["pins"][2], "#cbd5e1", dx=28, dy=4)
+TAGS["fm"]["top"] = DC + V((6, -46, 0))  # into the empty board area below the sensor
 
 # ---- v3 comfort light: comfort() of the sketch -> the LED color
 MOOD_COL = {"NICE": (0, 1, 0), "HOT": (1, 0, 0), "COLD": (0, 0, 1), "DAMP": (0.63, 0, 1), "DRY": (1, 0.63, 0)}
@@ -320,7 +320,7 @@ def base(t, temp=T0, hum=H0, phone=None, show_phone=True, wires=None, power=True
     dht["wet"](wet)
     dht["warm"](warm)
     dht["chip"](chip)
-    k.set_screen(None)  # v3: no OLED
+    # v3: no OLED object in the scene, so no k.set_screen()
     for n in LEDW:
         if wires is None:
             W[n]["draw"](1.0)
@@ -330,7 +330,8 @@ def base(t, temp=T0, hum=H0, phone=None, show_phone=True, wires=None, power=True
     rgb["set"](MOOD_COL[mood] if mood else (0, 0, 0), 1.0 if mood else 0.0)
     STATE["mood"] = mood
     vis(PHONE["group"], show_phone)
-    PHONE["set_screen"](phone_img(phone or PS.wstate(temp, hum)))
+    if show_phone:  # hidden phone: no screen image needed (led_comfort uses values the page images do not cover)
+        PHONE["set_screen"](phone_img(phone or PS.wstate(temp, hum)))
     PHONE["set_tap"](0.5, 0.5, 0.0, -1)
     BREATH["set"](*(breath or (0.0, 0.0)))
     PULSE["set"](*(pulses or (0.0, 0.0)))
@@ -442,8 +443,8 @@ def shot_spec(sh):
     if sid == "wire_top":         # v3: straight down; the LED wiring stays, then the DHT11 wires one by one
         tp, tm, to = wt("plus"), wt("minus"), wt("out")
         tbent = wt("Bent")
-        mid = (F.hole(5, "j") + B.hole(45, "a")) / 2 + V((8, 0, 0))
-        camf = cam_path([(0, mid + V((0, -1.0, 250)), mid), (dur, mid + V((0, -1.0, 236)), mid)])
+        mid = (F.hole(23, "a") + B.rail(43, "r", "-")) / 2 + V((14, 0, 0))  # both boards incl. the back power rails
+        camf = cam_path([(0, mid + V((0, -1.0, 330)), mid), (dur, mid + V((0, -1.0, 315)), mid)])
 
         def st(t):
             w = {n: 1.0 for n in LEDW + ("pwr_red", "pwr_blk")}
@@ -585,7 +586,6 @@ def shot_spec(sh):
             base(t, show_phone=False, bad_wire=bad, scr="noanswer" if bad else None)
             TAGS["wrong"]["set"](fade(t, 0.4, tfix - 0.2))
             TAGS["noans"]["set"](fade(t, 0.6, tfix - 0.1), 1.2)
-            TAGS["d4"]["set"](fade(t, tfix, dur + 1))
         return camf, st, sfx
 
     if sid == "trouble_heat":     # warm air rises from the ESP32 chip; the reading drops when the sensor gets room
