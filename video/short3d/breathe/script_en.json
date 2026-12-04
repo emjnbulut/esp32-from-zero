@@ -1,20 +1,51 @@
 {
  "project": "lessons/13-weather-station",
  "engine": "chatterbox",
- "draft": "2026-12-02: Episode 13 Short (curriculum v7/v8: 'Breathe on it: 40% -> 90%'); build like video/short3d/doorbell with the Ep 13 parts (video/b3d/parts_ep13.py, video/ep13/b3d/weather_card.py, phone_screens.py)",
- "before": {"l03": 0.4, "l05": 0.3, "l07": 0.4, "l08": 0.4},
+ "draft": "2026-12-04 v3: no OLED (kit OLED came unsoldered) - the Ep 13 v3 comfort LED (green NICE, purple DAMP) + phone page",
+ "before": {
+  "l03": 0.4,
+  "l05": 0.3,
+  "l07": 0.4,
+  "l08": 0.4
+ },
  "lead": 0.3,
  "tail": 1.6,
  "title": "I breathed on my ESP32 and my room hit 90% humidity",
  "lang": "en",
  "lines": [
-  {"id": "l01", "text": "I breathe on this little blue box... and the humidity jumps from forty to ninety percent.", "show": "Breathe on it: 40% → 90%"},
-  {"id": "l02", "text": "It's a DHT eleven: a cheap sensor that feels temperature and humidity."},
-  {"id": "l03", "text": "Inside, a tiny plate soaks up the water in my breath, and a little chip turns it into numbers."},
-  {"id": "l04", "text": "The ESP32 reads it every two seconds and draws a weather card on the screen."},
-  {"id": "l05", "text": "The face smiles when the room feels nice, and goes flat when it's too damp."},
-  {"id": "l06", "text": "The same numbers are on my phone, from the board's own Wi-Fi. No app, no router."},
-  {"id": "l07", "text": "Give it a minute, and the humidity slowly drops back down."},
-  {"id": "l08", "text": "How high can you get it? Follow the channel, and tell me your number in the comments.", "show": "Follow for more builds!"}
+  {
+   "id": "l01",
+   "text": "I breathe on this little blue box... and the humidity jumps from forty to ninety percent.",
+   "show": "Breathe on it: 40% → 90%"
+  },
+  {
+   "id": "l02",
+   "text": "It's a DHT eleven: a cheap sensor that feels temperature and humidity."
+  },
+  {
+   "id": "l03",
+   "text": "Inside, a tiny plate soaks up the water in my breath, and a little chip turns it into numbers."
+  },
+  {
+   "id": "l04",
+   "text": "The ESP32 reads it every two seconds, and a color light shows how the room feels."
+  },
+  {
+   "id": "l05",
+   "text": "Green when it's nice, purple when it's too damp."
+  },
+  {
+   "id": "l06",
+   "text": "The same numbers are on my phone, from the board's own Wi-Fi. No app, no router."
+  },
+  {
+   "id": "l07",
+   "text": "Give it a minute, and the humidity slowly drops back down."
+  },
+  {
+   "id": "l08",
+   "text": "How high can you get it? Follow the channel, and tell me your number in the comments.",
+   "show": "Follow for more builds!"
+  }
  ]
 }
