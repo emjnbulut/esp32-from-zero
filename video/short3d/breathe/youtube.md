@@ -10,9 +10,9 @@ Education, AI usage + paid promotion "No" as on every upload.
 Title: I breathed on my ESP32 and the humidity hit 90% 🌫️ #ESP32 #Arduino
 Alt title: How high can you push this humidity sensor with one breath? #ESP32 #Arduino
 
-One breath on a little blue DHT11 and the humidity on the OLED jumps from 40% to 90%. The sensor's plate soaks up the
-water in the air, a tiny chip turns it into numbers, and the ESP32 reads it every two seconds and draws a weather card:
-the face smiles when the room feels nice and goes flat when it's too damp. The same numbers show up on my phone from
+One breath on a little blue DHT11 and the humidity jumps from 40% to 90%. The sensor's plate soaks up the
+water in the air, a tiny chip turns it into numbers, and the ESP32 reads it every two seconds and lights a color LED:
+green when the room feels nice, purple when it's too damp. The same numbers show up on my phone from
 the board's own Wi-Fi, no app and no router. Give it a minute and the humidity slowly drops back down. How high can you
 get it? Tell me your number in the comments!
 
@@ -26,7 +26,7 @@ Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creat
 #ESP32 #Arduino #Electronics #Shorts
 
 Tags: ESP32, ESP32 project, ESP32 projects for beginners, Arduino, Arduino project, DHT11, DHT11 ESP32, ESP32 weather
-station, humidity sensor, temperature sensor, ESP32 web server, ESP32 OLED, weather station, DIY weather station,
+station, humidity sensor, temperature sensor, ESP32 web server, ESP32 RGB LED, weather station, DIY weather station,
 breadboard, DIY electronics, beginner electronics, learn electronics, ESP32 tutorial, 3D animation, Pin by Pin Lab,
 ESP32 From Zero
 
@@ -34,9 +34,9 @@ ESP32 From Zero
 Title: Nefesimle nemi %90'a çıkardım 🌫️ ESP32 hava istasyonu #ESP32 #Arduino
 Alt title: Tek nefesle bu nem sensörünü ne kadar yükseltebilirsin? #ESP32 #Arduino
 
-Küçük mavi DHT11'e bir nefes ver, OLED'deki nem %40'tan %90'a fırlasın. Sensörün plakası havadaki suyu emiyor, minicik
-bir çip bunu sayıya çeviriyor, ESP32 de iki saniyede bir okuyup ekrana bir hava kartı çiziyor: oda rahatsa surat
-gülümsüyor, fazla nemliyse yüzü düşüyor. Aynı sayılar telefonumda da var, kartın kendi Wi-Fi ağından; uygulama yok,
+Küçük mavi DHT11'e bir nefes ver, nem %40'tan %90'a fırlasın. Sensörün plakası havadaki suyu emiyor, minicik
+bir çip bunu sayıya çeviriyor, ESP32 de iki saniyede bir okuyup renkli bir LED yakıyor: oda rahatsa yeşil,
+fazla nemliyse mor. Aynı sayılar telefonumda da var, kartın kendi Wi-Fi ağından; uygulama yok,
 modem yok. Bir dakika bekleyince nem yavaş yavaş geri düşüyor. Sen kaça çıkarabilirsin? Sayını yorumlara yaz!
 
 13. bölümle kendin kur: EP13_URL
@@ -49,5 +49,5 @@ Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creat
 #ESP32 #Arduino #Elektronik #Shorts
 
 Etiketler: ESP32, ESP32 projeleri, ESP32 proje, Arduino, Arduino projeleri, DHT11, DHT11 ESP32, ESP32 hava istasyonu,
-nem sensörü, sıcaklık sensörü, ESP32 web sunucu, ESP32 OLED, hava istasyonu yapımı, breadboard, elektronik,
+nem sensörü, sıcaklık sensörü, ESP32 web sunucu, ESP32 RGB LED, hava istasyonu yapımı, breadboard, elektronik,
 elektronik projeler, yeni başlayanlar için elektronik, ESP32 dersleri, 3D animasyon, Pin by Pin Lab, ESP32 sıfırdan

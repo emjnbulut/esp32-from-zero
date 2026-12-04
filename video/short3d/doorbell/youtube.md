@@ -13,7 +13,7 @@ Alt title: How does my phone ring this doorbell with no internet? 🔔 #ESP32 #A
 Tap RING on the phone and a doorbell plays on the desk: ding dong. No app, no router, no internet: the ESP32 opens its
 own little Wi-Fi network (like a phone hotspot), the phone joins it and opens the board's own web page at 192.168.4.1.
 Every button on the page is a link; tap one and the link flies to the board, which rings the buzzer, changes the RGB
-LED's color and counts every command on the OLED screen. What would you control with your phone? Tell me in the
+LED's color, and the page itself counts every command. What would you control with your phone? Tell me in the
 comments!
 
 Build it with Episode 12: EP12_URL
@@ -27,7 +27,7 @@ Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creat
 
 Tags: ESP32, ESP32 project, ESP32 projects for beginners, Arduino, Arduino project, ESP32 web server, ESP32 access
 point, ESP32 softAP, control ESP32 from phone, ESP32 WiFi, WiFi doorbell, DIY doorbell, phone remote, no app,
-RGB LED, OLED display, passive buzzer, breadboard, DIY electronics, beginner electronics, learn electronics,
+RGB LED, passive buzzer, breadboard, DIY electronics, beginner electronics, learn electronics,
 ESP32 tutorial, 3D animation, Pin by Pin Lab, ESP32 From Zero
 
 ## Turkish
@@ -37,7 +37,7 @@ Alt title: İnternet olmadan telefonum bu zili nasıl çalıyor? 🔔 #ESP32 #Ar
 Telefonda RING'e dokun, masadaki kapı zili çalsın: ding dong. Uygulama yok, modem yok, internet yok: ESP32 kendi küçük
 Wi-Fi ağını açıyor (telefon erişim noktası gibi), telefon ona bağlanıp kartın kendi web sayfasını 192.168.4.1
 adresinde açıyor. Sayfadaki her düğme bir bağlantı; dokununca bağlantı karta uçuyor, kart buzzer'ı çalıyor, RGB LED'in
-rengini değiştiriyor ve OLED ekranda her komutu sayıyor. Telefonunla neyi kontrol ederdin? Yorumlara yaz!
+rengini değiştiriyor, sayfa da her komutu sayıyor. Telefonunla neyi kontrol ederdin? Yorumlara yaz!
 
 12. bölümle kendin kur: EP12_URL
 Kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
@@ -50,5 +50,5 @@ Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creat
 
 Etiketler: ESP32, ESP32 projeleri, ESP32 proje, Arduino, Arduino projeleri, ESP32 web sunucu, ESP32 erişim noktası,
 ESP32 softAP, telefondan ESP32 kontrol, ESP32 WiFi, WiFi kapı zili, kapı zili yapımı, telefon kumanda, uygulamasız,
-RGB LED, OLED ekran, buzzer, breadboard, elektronik, elektronik projeler, yeni başlayanlar için elektronik,
+RGB LED, buzzer, breadboard, elektronik, elektronik projeler, yeni başlayanlar için elektronik,
 ESP32 dersleri, 3D animasyon, Pin by Pin Lab, ESP32 sıfırdan

@@ -19,7 +19,7 @@
   "s13": "Sayfa hazır bir şablon, sadece yazıları ve renkleri değiştirin.",
   "s14": "Devre çok küçük: altıncı bölümün renkli LED'i ve onuncu bölümün bazırı. Bu sefer ekran yok.",
   "s15": "İşte tam yukarıdan. Bugün sadece öndeki breadbordu kullanıyoruz.",
-  "s15b": "Önce Ge En De pininden mavi çizgiye siyah kablo. O çizgi artık toprak.",
+  "s15b": "Önce Ge En De yazan pinden mavi çizgiye siyah kablo. Orası toprak.",
   "s15c": "Renkli LED: en uzun bacağından mavi çizgiye siyah bir kablo.",
   "s15d": "Her bacağa iki yüz yirmi omluk direnç. Kablolar: yirmi beş kırmızı, yirmi altı yeşil, yirmi yedi mavi.",
   "s15e": "Bazır: artı bacağına otuz iki numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Bazır küçük bir kartın üstündeyse yazılarına bakın: Es otuz ikiye, Ge En De mavi çizgiye.",

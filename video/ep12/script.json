@@ -142,8 +142,8 @@
    "id": "s15b",
    "vis": "b3d:wire_top",
    "text": "First, a black wire from a GND pin to the blue line. That line is now ground for everything.",
-   "tr": "Önce Ge En De pininden mavi çizgiye siyah kablo. O çizgi artık toprak.",
-   "dub": "Önce Ge En De pininden mavi çizgiye siyah kablo. O çizgi artık toprak."
+   "tr": "Önce Ge En De yazan pinden mavi çizgiye siyah kablo. Orası toprak.",
+   "dub": "Önce Ge En De yazan pinden mavi çizgiye siyah kablo. Orası toprak."
   },
   {
    "id": "s15c",

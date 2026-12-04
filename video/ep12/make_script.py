@@ -183,7 +183,7 @@ for _d in S:
 TR_FIT = {
     # v3 (4 Dec) fit for the new lines
     "s03": "Sayfa da her komutu sayıyor.",
-    "s15b": "Önce Ge En De pininden mavi çizgiye siyah kablo. O çizgi artık toprak.",
+    "s15b": "Önce Ge En De yazan pinden mavi çizgiye siyah kablo. Orası toprak.",
     "s15d": "Her bacağa iki yüz yirmi omluk direnç. Kablolar: yirmi beş kırmızı, yirmi altı yeşil, yirmi yedi mavi.",
     "s01": "Telefonda kırmızıya dokunuyorum... ışık kırmızı.",
     "s04": "Bugün kartın kumandası telefonunuz oluyor, tek yeni parça yok.",

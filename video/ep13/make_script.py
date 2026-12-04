@@ -183,12 +183,14 @@ TR_FIT = {
            "Sensör darbelerle konuşuyor, kütüphane sayıya çeviriyor. Farkı: kılavuzun kodu yüklerken programınıza "
            "kopyalanıyor.",
     "s16": "Tek kural: de ha te on bir yavaş konuşur. Milis zamanlayıcısı ona iki saniyede bir soruyor, daha sık değil.",
-    "s19": "Kural basit: yirmi yedi üstü sıcak, on sekiz altı soğuk, sonra nemli ya da kuru. Sayılar size kalmış.",
-    "s21": "Tek ek satır, sayfayı beş saniyede bir yeniliyor. Hiç dokunmanız gerekmiyor.",
+    "s19": "Basit bir kural: yirmi yedi üstü sıcak, on sekiz altı soğuk, sonra nemli ya da kuru. Sayılar size kalmış.",
+    "s21": "Fazladan bir satır, sayfayı beş saniyede bir yeniliyor. Hiç dokunmanız gerekmiyor.",
     "s22": "Nefes verin: nem kırk, altmış, doksana çıkıyor, ışık mora dönüyor. Bir dakikada yavaşça kuruyor.",
     "s25": "Sıra sizde: açılıştan beri en yüksek ve en düşük sıcaklığı telefon sayfasında gösterin.",
-    "s24": "Bir diğeri: sıcaklık biraz yüksek çıkıyor. Kart havayı ısıtıyor, sensörü biraz uzağa koyun. De ha te on bir "
-           "kaba bir sensör: artı eksi iki derece.",
+    "s24": "Bir diğeri: sıcaklık biraz yüksek çıkıyor. Kart çevresini ısıtıyor, sensörü biraz uzağa koyun. De ha te on "
+           "bir çok hassas değil: artı eksi iki derece.",
+    # 4 Dec Whisper scan: "tek satır" was heard as one word
+    "s14": "Kodda tek bir satır sensörü oluşturuyor: hangi pin, hangi model. Setap'ta de ha te nokta bigin onu uyandırıyor.",
 }
 for _d in S:
     if _d["id"] in TR_FIT:
