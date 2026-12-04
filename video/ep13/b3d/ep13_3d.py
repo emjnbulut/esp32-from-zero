@@ -373,9 +373,10 @@ def shot_spec(sh):
             TAGS["hval"]["set"](1.0, 1.5)
         return camf, st, sfx
 
-    if sid == "open_phone":       # phone + OLED side by side, both follow the same values
+    if sid == "open_phone":       # phone + comfort LED side by side, both follow the same values
         tb = -3.0
-        camf = cam_path([(0, DESK_P + V((10, 60, -40)), DESK_Q + V((30, -20, 0))), (dur, DESK_P + V((10, 60, -40)), DESK_Q + V((30, -20, 0)))])
+        # v3: frame the comfort LED (front-left) together with the phone page
+        camf = cam_path([(0, DESK_P + V((-14, 20, -10)), DESK_Q + V((4, -24, 0))), (dur, DESK_P + V((-14, 20, -10)), DESK_Q + V((4, -24, 0)))])
 
         def st(t):
             base(t, hum=hum_shown(t, tb), phone=page_state(t, tb))
@@ -631,15 +632,15 @@ if "--hero" in argv or "--hero2" in argv:
     # --hero2 -> ep13_hero2.png : OLED + the phone page showing the same values (thumbnail D)
     two = "--hero2" in argv
     if not two:
-        subj = OC * 0.4 + DC * 0.6 + V((0, 0, 4))
+        subj = DC + V((0, 0, 4))                # v3: the sensor and the breath (the LED sits far away now)
         aim = subj + V((-30, 0, 0))            # subject on the right half, the title goes on the left
-        base(0.0, hum=90, breath=(0.42, 1.0), show_phone=False)  # v3: the light is purple (DAMP)
+        base(0.0, hum=90, breath=(0.82, 1.0), show_phone=False)  # v3: the light is purple (DAMP)
         cam.location = (subj + V((34, -142, 74))) * MM
     else:
-        subj = OC * 0.45 + SCRC * 0.55
-        aim = subj + V((-70, 0, 0))
+        subj = SCRC * 0.8 + DC * 0.2            # v3: phone page + sensor on the right half
+        aim = subj + V((-55, 0, 0))
         base(0.0, hum=62, phone=PS.wstate(T0, 62))
-        cam.location = (subj + V((10, -300, 150))) * MM
+        cam.location = (subj + V((-10, -330, 160))) * MM
     tgt.location = aim * MM
     cam.data.dof.aperture_fstop = 9.0
     sc.render.image_settings.file_format = "PNG"

@@ -167,13 +167,57 @@ def _uv_sphere(r, u=16, v=10):
     return bm
 
 
+def _soft_puff_mat(name, color, strength):
+    """emission fading out towards the silhouette (a soft cloud, not a solid ball); Value node = overall opacity"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for nd in list(nt.nodes):
+        nt.nodes.remove(nd)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*_lin_hex(color), 1)
+    em.inputs["Strength"].default_value = strength
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    val = nt.nodes.new("ShaderNodeValue")
+    val.outputs[0].default_value = 0.0
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    pw = nt.nodes.new("ShaderNodeMath")
+    pw.operation = "POWER"
+    pw.inputs[1].default_value = 2.5
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    nt.links.new(lw.outputs["Facing"], inv.inputs[1])
+    nt.links.new(inv.outputs[0], pw.inputs[0])
+    nt.links.new(pw.outputs[0], mul.inputs[0])
+    nt.links.new(val.outputs[0], mul.inputs[1])
+    nt.links.new(mul.outputs[0], mix.inputs["Fac"])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    if hasattr(m, "surface_render_method"):
+        m.surface_render_method = "BLENDED"
+    return m, val
+
+
+def _lin_hex(h):
+    h = h.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+
+
 def breath(k, start, end, n=7, name="breath"):
     """a soft puff of warm, wet air: several glowing translucent blobs that travel start -> end and spread"""
     start, end = Vector(start), Vector(end)
     rnd = random.Random(7)
     puffs = []
     for i in range(n):
-        m, val = _emit_val_mat(f"{name}_m{i}", "#eaf8ff", 1.4)
+        m, val = _soft_puff_mat(f"{name}_m{i}", "#c4e8ff", 3.0)  # 4 Dec: soft-edged, bluer, brighter (vanished on the teal desk)
         ob = k.mesh(f"{name}_{i}", _uv_sphere(1.0, 20, 12), m, (0, 0, 0), None, smooth_shade=True)
         off = Vector((rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.6), rnd.uniform(-1, 1)))
         puffs.append((ob, val, off, rnd.uniform(0.0, 0.25)))
@@ -185,7 +229,7 @@ def breath(k, start, end, n=7, name="breath"):
             ob.location = p
             s = 3.0 + 5.0 * w
             ob.scale = (s, s, s * 0.8)
-            val.outputs[0].default_value = a * 0.5 * math.sin(math.pi * min(1.0, w * 1.15)) if 0 < w < 1 else 0.0
+            val.outputs[0].default_value = a * 0.8 * math.sin(math.pi * min(1.0, w * 1.15)) if 0 < w < 1 else 0.0
             ob.hide_render = val.outputs[0].default_value <= 0.002
     set(0.0, 0.0)
     return {"set": set}

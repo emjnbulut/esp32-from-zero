@@ -58,7 +58,7 @@ if not all(os.path.exists(os.path.join(PHONE_DIR, s + ".png")) for s in PS.STATE
 k = pbl.Kit(fps=FPS, res=(1080, 1920))
 k.desk()
 F, B = k.boards()
-esp = k.esp32(hot={"3V3", "GND", "D21", "D22", "D19", "D32", "D25", "D26", "D27"})
+esp = k.esp32(hot={"GND", "D32", "D25", "D26", "D27"})  # v3 (4 Dec): no OLED, no button
 usb = k.usb_cable()
 cam, tgt = k.camera(lens=26, fstop=18.0)
 oled = k.oled(B, (34, 35, 36, 37), "f")
@@ -98,7 +98,13 @@ PKT = p12.packet(k)
 k.lights(center=(0.045, -0.04, 0.0), key=2.2)
 k.glare(threshold=2.5)
 sc = k.scene
-IMG = {s: bpy.data.images.load(os.path.join(PHONE_DIR, s + ".png"), check_existing=True) for s in PS.STATES}
+class _LazyImages(dict):  # Ep12 v3 has 432 phone states (status line): load on demand
+    def __missing__(self, s):
+        self[s] = bpy.data.images.load(os.path.join(PHONE_DIR, s + ".png"), check_existing=True)
+        return self[s]
+
+
+IMG = _LazyImages()
 xray(0.0)
 
 OC = oled["center"]
@@ -117,6 +123,13 @@ TAGCOL = {"rgb": "#ff6b8b", "oled": "#2dd4bf", "buzzer": "#ff8a2a"}
 def vis(group, on):
     for o in [group] + list(group.children_recursive):
         o.hide_render = not on
+
+
+# v3 (4 Dec 2026, creator: the kit's OLED came unsoldered): front breadboard only - no OLED, no button, no back wires
+for _n in ("pwr_red", "pwr_blk", "oled_gnd", "oled_vcc", "scl", "sda", "btn", "btn_gnd"):
+    W[_n]["draw"](0.0)
+vis(oled["group"], False)
+vis(btn["group"], False)
 
 
 def tapw(key):
@@ -188,8 +201,7 @@ FSTOP = {"join": 14.0, "colors": 18.0}
 def apply(T):
     sid = ST.shot_at(T)["id"]
     btn["press"].location.z = PRESS_Z
-    scr, led = ST.device(T)
-    k.set_screen(scr)
+    scr, led = ST.device(T)  # scr = the page's status line now (v3), shown by the phone image
     rgb["set"](led, 1.0 if any(led) else 0.0)
     ph, pressed = ST.phone(T)
     PHONE["set_screen"](IMG[ph])

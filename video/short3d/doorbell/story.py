@@ -36,15 +36,15 @@ WORDS = {
            "wifi": ("l03", "Wi"), "own": ("l03", "own"), "hotspot": ("l03", "hotspot"),
            "joins": ("l04", "joins"), "opens": ("l04", "opens"), "page": ("l04", "page"),
            "link": ("l05", "link"), "ring": ("l05", "ring"), "air": ("l05", "air"), "plays": ("l06", "plays"),
-           "notes": ("l06", "notes"), "c1": ("l07", "color"), "c2": ("l07", "light"), "c3": ("l07", "screen"),
-           "counts": ("l07", "counts"), "light": ("l08", "light"), "screen": ("l08", "screen"),
+           "notes": ("l06", "notes"), "c1": ("l07", "color"), "c2": ("l07", "light"), "c3": ("l07", "page"),
+           "counts": ("l07", "counts"), "light": ("l08", "light"),
            "buzzer": ("l08", "buzzer"), "follow": ("l09", "Follow"), "comments": ("l09", "tell")},
     "tr": {"tap": ("l01", "dokunuyorum"), "app": ("l02", 0), "router": ("l02", 2), "internet": ("l02", 4),
            "wifi": ("l03", "Wi"), "own": ("l03", "kendi"), "hotspot": ("l03", "erişim"),
            "joins": ("l04", "bağlanıp"), "opens": ("l04", "açıyor"), "page": ("l04", "sayfasını"),
            "link": ("l05", "bağlantı"), "ring": ("l05", "dokununca"), "air": ("l05", "havadan"),
            "plays": ("l06", "buzzer"), "notes": ("l06", "nota"), "c1": ("l07", "Renk"), "c2": ("l07", "değiştiriyor"),
-           "c3": ("l07", "ekran"), "counts": ("l07", "sayıyor"), "light": ("l08", "ışık"), "screen": ("l08", "ekran"),
+           "c3": ("l07", "sayfa"), "counts": ("l07", "sayıyor"), "light": ("l08", "ışık"),
            "buzzer": ("l08", "buzzer"), "follow": ("l09", "takip"), "comments": ("l09", "yorumlara")},
 }
 
@@ -66,11 +66,12 @@ def show(top, big):
     return s
 
 
-SCR_READY = show("open 192.168.4.1", "READY")  # setup(): show(("open " + ip.toString()).c_str(), "READY")
+# v3 (4 Dec 2026): no OLED - the page's status line "ready" / "command #N: what" (phone image "<page>@<status>")
+SCR_READY = "ready"
 
 
 def scr_cmd(n, what):
-    return show("command #%d" % n, what)
+    return "%d-%s" % (n, what.lower().strip("!"))
 
 
 def norm(w):
@@ -150,7 +151,7 @@ class Story:
         self.RING = Cmd(t_tap, "ring", 1, fly=max(0.6, self.word("plays") - 0.05 - t_tap - 0.08))
         # colors: green #2, blue #3, red #4 (fast, the real speed)
         self.COLS = [Cmd(self.word("c1") + 0.05, "green", 2), Cmd(self.word("c2"), "blue", 3), Cmd(self.word("c3") - 0.1, "red", 4)]
-        self.PART_T = {"rgb": self.word("light"), "oled": self.word("screen"), "buzzer": self.word("buzzer")}
+        self.PART_T = {"rgb": self.word("light"), "buzzer": self.word("buzzer")}
         self.TAP = self.word("follow") + 0.1
         # join: Wi-Fi list -> tap the network on "joins" -> connected -> the address typed on "opens" -> the page
         self.J_TAP = self.word("joins") - 0.1
@@ -196,11 +197,12 @@ class Story:
                 return "wifi_connected", None
             if T < self.J_PAGE:
                 return "addr_type_%d" % max(0, min(11, int((T - self.J_TYPE) / 0.06) + 1)), None
-            return "page", None
+            return "page@ready", None
+        st = self.device(T)[0]
         for c in self.cmds(T):
             if c.t - 0.05 <= T < c.t + 0.35:
-                return "page_" + c.key, c.key
-        return "page", None
+                return "page_%s@%s" % (c.key, st), c.key
+        return "page@" + st, None
 
     def packet(self, T):
         """(command, u 0..1 along the phone -> antenna arc) or None"""
