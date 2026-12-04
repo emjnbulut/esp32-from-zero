@@ -255,16 +255,16 @@ def top_tag(name, text, at, color, dx=0.0, dy=-14.0, size=1.0):
     return tg
 
 
-top_tag("p_gnd", "GND pin", F.hole(5, "j"), "#cbd5e1", dx=-6, dy=16)
-top_tag("p_d25", "D25", F.hole(11, "j"), "#ff6b6b", dx=-2, dy=16)
-top_tag("p_d26", "D26", F.hole(10, "j"), "#2fbf71", dx=-10, dy=24)
-top_tag("p_d27", "D27", F.hole(9, "j"), "#5b9cff", dx=-18, dy=32)
-top_tag("p_d32", "D32", F.hole(13, "j"), "#ff8a2a", dx=6, dy=24)
-top_tag("t_blue", "blue line = GND", F.rail(18, "l", "-"), "#5b9cff", dx=0, dy=-12)
+top_tag("p_gnd", "GND pin", F.hole(5, "j"), "#cbd5e1", dx=-9.4, dy=8)
+top_tag("p_d25", "D25", F.hole(11, "j"), "#ff6b6b", dx=10.9, dy=8)
+top_tag("p_d26", "D26", F.hole(10, "j"), "#2fbf71", dx=2.9, dy=8)
+top_tag("p_d27", "D27", F.hole(9, "j"), "#5b9cff", dx=-5.2, dy=8)
+top_tag("p_d32", "D32", F.hole(13, "j"), "#ff8a2a", dx=16.3, dy=8)
+top_tag("t_blue", "blue line = GND", F.rail(17, "l", "-"), "#5b9cff", dx=0, dy=-12)
 top_tag("t_long", "longest leg", F.hole(23, "b"), "#e2e8f0", dx=4, dy=-16)
 top_tag("t_res", "220 Ω across the gap", (F.hole(22, "e") + F.hole(25, "f")) / 2, "#e9bd55", dx=24, dy=0)
-top_tag("t_plus", "+  (module: S)", F.hole(30, "c"), "#ff8a2a", dx=-4, dy=-18)
-top_tag("t_minus", "−  (module: GND)", F.hole(33, "c"), "#cbd5e1", dx=10, dy=-14)
+top_tag("t_plus", "+  (module: S)", F.hole(30, "c"), "#ff8a2a", dx=20, dy=6)
+top_tag("t_minus", "−  (module: GND)", F.hole(33, "c"), "#cbd5e1", dx=12, dy=-6)
 
 # ======================================================================= helpers
 PARTS = {"oled": oled["group"], "button": btn["group"], "buzzer": bz["group"], "rgb": rgb["group"]}
@@ -438,6 +438,7 @@ def shot_spec(sh):
 
     def base_state(t, scr, led=(0, 0, 0), phone="page", parts=ALL_P, wires=ALL_W, pull=0.0, pwr=True, show_phone=True,
                    router=False, board_rip=0.0):
+        xray(0.0)  # before show_parts: xray(0) un-hides the buzzer caps even when the buzzer is hidden
         show_parts(parts, wires)
         press_obj.location.z = PRESS_Z
         set_usb(pull)
@@ -449,7 +450,6 @@ def shot_spec(sh):
         rgb["set"](led, 1.0 if any(led) else 0.0)
         STATE["anchor"] = BZ
         set_rings(t, beeps)
-        xray(0.0)
         for tg in TAGS.values():
             tg["set"](0.0)
             tg["text"] = tg["text0"]
@@ -709,7 +709,7 @@ def shot_spec(sh):
     if sid == "try_red":
         c = Cmd(wt("red"), "red", 1, fly=wt("sets") - wt("red") - 0.08)
         c.events(sfx, beeps)
-        tcount = wt("counts")
+        tcount = wt("shows")  # v3: "the page shows command number one"
         camf = cam_path([(0, DESK_P + V((40, 40, -20)), DESK_Q + V((10, 0, 0))), (c.arrive - 0.6, DESK_P, DESK_Q),
                          (tcount - 0.6, *phone_cam(250, -30, 12)), (dur, *phone_cam(228, -18, 8))])
         return camf, lambda t: cmd_state(t, [c], SCR_READY), sfx
@@ -911,6 +911,7 @@ elif STILLS:
 prev = []
 ip = os.path.join(OUT, "shots.json")
 if os.path.exists(ip) and (ONLY or STILLS or FRAMES):
-    prev = [x for x in json.load(open(ip)) if x["id"] not in {i["id"] for i in index}]
+    prev = [x for x in json.load(open(ip)) if x["id"] not in {i["id"] for i in index}
+            and x["id"] in {sh["id"] for sh in SHOTS}]  # drop shots the script no longer has
 json.dump(sorted(prev + index, key=lambda x: x["start"]), open(ip, "w"), indent=1)
 print("shots:", len(index))

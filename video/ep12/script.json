@@ -29,8 +29,8 @@
    "id": "s03",
    "vis": "b3d:open_count",
    "text": "And the page on my phone counts every command it sends.",
-   "tr": "Telefondaki sayfa da gönderdiği her komutu sayıyor.",
-   "dub": "Telefondaki sayfa da gönderdiği her komutu sayıyor.",
+   "tr": "Sayfa da her komutu sayıyor.",
+   "dub": "Sayfa da her komutu sayıyor.",
    "real": "C0"
   },
   {
@@ -142,8 +142,8 @@
    "id": "s15b",
    "vis": "b3d:wire_top",
    "text": "First, a black wire from a GND pin to the blue line. That line is now ground for everything.",
-   "tr": "Önce bir GND pininden mavi çizgiye siyah bir kablo. O çizgi artık her şeyin toprağı.",
-   "dub": "Önce bir Ge En De pininden mavi çizgiye siyah bir kablo. O çizgi artık her şeyin toprağı."
+   "tr": "Önce Ge En De pininden mavi çizgiye siyah kablo. O çizgi artık toprak.",
+   "dub": "Önce Ge En De pininden mavi çizgiye siyah kablo. O çizgi artık toprak."
   },
   {
    "id": "s15c",
@@ -156,8 +156,8 @@
    "id": "s15d",
    "vis": "b3d:wire_top",
    "text": "Each color leg gets a two hundred twenty ohm resistor across the middle gap. Then three wires: red from pin twenty-five, green from twenty-six, blue from twenty-seven.",
-   "tr": "Her renk bacağına, ortadaki boşluğun üstünden iki yüz yirmi ohm'luk bir direnç. Sonra üç kablo: yirmi beşten kırmızı, yirmi altıdan yeşil, yirmi yediden mavi.",
-   "dub": "Her renk bacağına, ortadaki boşluğun üstünden iki yüz yirmi omluk bir direnç. Sonra üç kablo: yirmi beşten kırmızı, yirmi altıdan yeşil, yirmi yediden mavi."
+   "tr": "Her bacağa iki yüz yirmi omluk direnç. Kablolar: yirmi beş kırmızı, yirmi altı yeşil, yirmi yedi mavi.",
+   "dub": "Her bacağa iki yüz yirmi omluk direnç. Kablolar: yirmi beş kırmızı, yirmi altı yeşil, yirmi yedi mavi."
   },
   {
    "id": "s15e",

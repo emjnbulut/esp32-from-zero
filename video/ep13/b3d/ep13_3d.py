@@ -706,6 +706,7 @@ elif STILLS:
 prev = []
 ip = os.path.join(OUT, "shots.json")
 if os.path.exists(ip) and (ONLY or STILLS or FRAMES):
-    prev = [x for x in json.load(open(ip)) if x["id"] not in {i["id"] for i in index}]
+    prev = [x for x in json.load(open(ip)) if x["id"] not in {i["id"] for i in index}
+            and x["id"] in {sh["id"] for sh in SHOTS}]  # drop shots the script no longer has
 json.dump(sorted(prev + index, key=lambda x: x["start"]), open(ip, "w"), indent=1)
 print("shots:", len(index))

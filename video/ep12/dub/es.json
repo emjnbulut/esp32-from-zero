@@ -4,7 +4,7 @@
  "segments": {
   "s01": "Toco rojo y la luz se pone roja.",
   "s02": "Toco ring, suena el timbre. Sin app, cable ni Wi-Fi.",
-  "s03": "La página del celular cuenta cada comando.",
+  "s03": "Y la página cuenta todo.",
   "s04": "Hoy la placa tiene control, tu celular. Sin piezas nuevas.",
   "s05": "El ESP32 trae Wi-Fi. La antena es esta línea en zigzag.",
   "s06": "Lo normal es entrar al router. Hoy la placa abre su propia red, como el hotspot del celular.",
@@ -19,7 +19,7 @@
   "s12d": "Luego devuelve la página, y el control sigue ahí.",
   "s13": "La página es una plantilla lista. Solo cambias etiquetas y colores.",
   "s14": "Circuito pequeño, el LED de color del seis y el zumbador del diez. Sin pantalla.",
-  "s15": "Aquí, desde arriba. Hoy solo la protoboard de adelante.",
+  "s15": "Desde arriba. Solo la protoboard de adelante.",
   "s15b": "Primero, cable negro de un GND a la línea azul, la tierra de todo.",
   "s15c": "LED: pata larga, cable negro a la línea azul.",
   "s15d": "Cada pata, resistencia de doscientos veinte ohmios en el hueco. Tres cables, rojo veinticinco, verde veintiséis, azul veintisiete.",

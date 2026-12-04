@@ -19,13 +19,13 @@ Course source: https://github.com/emjnbulut/esp32-from-zero
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 Tap red, the light turns red
-0:27 The board opens its own Wi-Fi
+0:26 The board opens its own Wi-Fi
 1:06 The menu page and server.on()
-1:32 The loop and the order slip
-2:08 The circuit you already have
-2:33 Upload, join and tap
-3:22 The common problems
-3:47 Your turn
+1:31 The loop and the order slip
+2:07 The circuit you already have
+3:21 Upload, join and tap
+4:13 The common problems
+4:37 Your turn
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
@@ -47,13 +47,13 @@ Course source: https://github.com/emjnbulut/esp32-from-zero
 Tüm kurs oynatma listesi: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 Kırmızıya dokun, ışık kırmızı olsun
-0:27 Kart kendi Wi-Fi'ını açıyor
+0:26 Kart kendi Wi-Fi'ını açıyor
 1:06 Menü sayfası ve server.on()
-1:32 Döngü ve sipariş fişi
-2:08 Zaten elindeki devre
-2:33 Yükle, bağlan ve dokun
-3:22 Yaygın sorunlar
-3:47 Sıra sende
+1:31 Döngü ve sipariş fişi
+2:07 Zaten elindeki devre
+3:21 Yükle, bağlan ve dokun
+4:13 Yaygın sorunlar
+4:37 Sıra sende
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/

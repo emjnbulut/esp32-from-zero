@@ -244,6 +244,10 @@ PT_FIT = {
     "s02": "Toco ring, toca a campainha. Sem app, sem cabo.",
     "s04": "Hoje o celular vira controle, sem peça nova.",
     "s06": "Normalmente ela entra no roteador. Hoje a placa abre sua rede, como um hotspot.",
+    # v3 (4 Dec) fit for the new lines
+    "s03": "A página conta os comandos.",
+    "s15": "De cima. Só a protoboard da frente.",
+    "s19c": "Verde, azul, apagar. Cada toque, um comando, e o contador sobe.",
 }
 ES_FIT = {
     "s01": "Toco rojo y la luz se pone roja.",
@@ -251,6 +255,9 @@ ES_FIT = {
     "s12d": "Luego devuelve la página, y el control sigue ahí.",
     "s17": "Entra al Wi-Fi de la placa con la clave.",
     "s18": "Escribe la dirección y sale el control, con cuatro colores y ring.",
+    # v3 (4 Dec) fit for the new lines
+    "s03": "Y la página cuenta todo.",
+    "s15": "Desde arriba. Solo la protoboard de adelante.",
 }
 HI_FIT = {}
 FIT = {"hi": HI_FIT, "pt": PT_FIT, "es": ES_FIT}

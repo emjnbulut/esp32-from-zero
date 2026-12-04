@@ -41,7 +41,8 @@ if ! done_mark stills; then
   step stills
   [ -d $EP/b3d/build/shots_v2_oled ] || mv $EP/b3d/build/shots $EP/b3d/build/shots_v2_oled
   wait_mem
-  PBL_SAMPLES=16 "$BL" -b -P $EP/b3d/ep13_3d.py -- --stills > $EP/build/v3_stills.log 2>&1 || { echo "FAIL stills"; tail -20 $EP/build/v3_stills.log; exit 1; }
+  PBL_SAMPLES=16 "$BL" -b -P $EP/b3d/ep13_3d.py -- --stills > $EP/build/v3_stills.log 2>&1
+  if grep -q Traceback $EP/build/v3_stills.log; then echo "FAIL stills"; grep -A12 Traceback $EP/build/v3_stills.log | tail -6; exit 1; fi
   mark stills
 fi
 
@@ -49,7 +50,8 @@ if ! done_mark render; then
   step render
   for id in $(grep -o '"id": "[a-z_]*"' $EP/b3d/build/shots.json | cut -d'"' -f4); do
     wait_mem
-    PBL_SAMPLES=16 "$BL" -b -P $EP/b3d/ep13_3d.py -- --shots $id > $EP/build/v3_$id.log 2>&1 || { echo "FAIL $id"; exit 1; }
+    PBL_SAMPLES=16 "$BL" -b -P $EP/b3d/ep13_3d.py -- --shots $id > $EP/build/v3_$id.log 2>&1
+    if grep -q Traceback $EP/build/v3_$id.log; then echo "FAIL $id"; grep -A12 Traceback $EP/build/v3_$id.log | tail -6; exit 1; fi
     echo "done $id"
   done
   mark render

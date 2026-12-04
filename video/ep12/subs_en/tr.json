@@ -22,7 +22,7 @@
   "s15b": "Önce bir GND pininden mavi çizgiye siyah bir kablo. O çizgi artık her şeyin toprağı.",
   "s15c": "Renkli LED: en uzun bacağından mavi çizgiye siyah bir kablo.",
   "s15d": "Her renk bacağına, ortadaki boşluğun üstünden 220 ohm'luk bir direnç. Sonra üç kablo: 25'ten kırmızı, 26'dan yeşil, 27'den mavi.",
-  "s15e": "Buzzer: artı bacağına 32 numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Buzzer küçük bir kartın üstündeyse yazılarına bakın: S 32'ye, GND mavi çizgiye.",
+  "s15e": "Buzzer: artı bacağına 32 numaralı pinden bir kablo, eksi bacağı mavi çizgiye. Buzzer küçük bir kartın üstünde mi? Yazılarına bakın: S yazan pin 32'ye, GND mavi çizgiye.",
   "s15f": "Birlikte mi kuruyorsunuz? Burada durdurun: bütün bağlantılar bunlar.",
   "s16": "Yükleyin, kart ağını açıyor. Seri port ekranı da adresi yazıyor.",
   "s17": "Telefonda Wi-Fi ayarlarını açın ve şifresiyle kartın ağına bağlanın.",

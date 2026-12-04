@@ -104,6 +104,8 @@ def overlaid(ep: Path, d: Path) -> Path:
     done = sorted(out.glob("f_*.png")) if out.exists() else []
     if len(done) != len(list(d.glob("f_*.png"))) or min(p.stat().st_mtime for p in done) < newest:
         out.mkdir(parents=True, exist_ok=True)
+        for old in out.glob("f_*.png"):  # a shorter re-render must not inherit the old render's extra frames
+            old.unlink()
         subprocess.run([sys.executable, str(ROOT / "video" / "b3d" / "overlay.py"), str(d), str(ovj), str(out)], check=True)
     return out
 
