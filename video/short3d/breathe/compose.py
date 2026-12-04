@@ -390,7 +390,7 @@ def ui(img, d, st, t, anc, caps):
         pill(d, CX, 350, lab, font(UI, int(60 * sc)), INK, "#ffb547" if damp else "#3ddc84", a, pad=(46, 16))
     elif sid == "phone":
         a, _ = appear(t, 0.1, sh["end"] - 0.1)
-        pill(d, CX, 150, TXT["same"] + f":  {dv['oled']}%  /  {dv['page']}%", font(UI, 44), INK, TEAL, a, pad=(36, 14))
+        pill(d, CX, 150, TXT["same"], font(UI, 44), INK, TEAL, a, pad=(36, 14))  # the page lags up to 5 s: no numbers here
         pill(d, CX, 240, TXT["reload5"], font(UI, 36), WHITE, "#2b3a5c", a * 0.95)
         if dv["reload"]:
             text(d, (CX, 330), "↻", font(SYM, 100), GOLD, 0.95, stroke=6)

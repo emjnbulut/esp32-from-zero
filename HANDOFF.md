@@ -16,8 +16,8 @@ Waiting for the creator:
 2. Film the opening clips (YAYIN/CEKIM_LISTESI_4ARALIK.md) -> footage/ep12/C0.mp4, footage/ep13/C0.mp4 -> then just
    `assemble.py video/epXX` + `build.py video/epXX audio compose` + dub tracks again (the clip replaces s01-s03).
 3. Dates (1 episode/week each series).
-Still running/next: build/doorbell_v3.sh (Ep12 Shorts EN/TR without OLED, log build/doorbell_v3.log).
-Ep13 breathe Short (video/short3d/breathe, untracked agent files) still assumes the OLED - rework before use.
+Shorts done too (no OLED): Ep12 doorbell EN 45.5 s / TR 45.5 s -> YAYIN/ep12/shorts; Ep13 breathe EN 48.5 s /
+TR 46.9 s -> YAYIN/ep13/shorts (comfort LED green -> purple, phone page; youtube.md texts from the agent: review).
 
 # Update - 4 December 2026 night (read first)
 
