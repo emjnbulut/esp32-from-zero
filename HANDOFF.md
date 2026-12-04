@@ -1,3 +1,12 @@
+# Update - 4 December 2026 noon (read first)
+
+YouTube: Ep12 v3 `U6xyZDmtq6o` SCHEDULED 4 Dec 17:00 (full package: 12 subs/titles, 4 dubs + per-language C thumbs,
+A/B C vs D, end screen from Ep11, playlist, AI/paid = Hayir). Doorbell Shorts SCHEDULED: TR `510Xv2RxiRw` 5 Dec 17:00,
+EN `TdfF-Ya6seA` 6 Dec 22:00.
+TODO (only possible once Ep12 is public, picker does not list private videos): Related video = Ep12 on both doorbell
+Shorts; Ep11 (g_RVr4su9hI) end screen video element -> Ep12. Open videos from the channel content list, not by URL.
+Next upload: Ep13 (YAYIN/ep13, links to Ep12 already filled) + breathe Shorts (YAYIN/ep13/shorts) when Emin gives a date.
+
 # Update - 4 December 2026 morning (read first)
 
 DONE overnight (creator asleep), all pushed:
